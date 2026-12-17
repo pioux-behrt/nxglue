@@ -1,0 +1,8 @@
+# keep list (fixture)
+f_7000000010  # by name
+0x700000004c
+7000000088	extra column
+  f_7000000184	# indented
+f_70000001c0  # by name
+not_an_address
+

@@ -1,0 +1,10 @@
+# Hat Trick game values (core/rt cheats format; CONTRACTS core/port 6.6, 6.7). The cheats rows are hook rows of
+# runtime/hooks.tsv on main build 3ca12dfaaf9c82da (1.0.0) only, on the game's own functions (retail names, by hand),
+# kept bodies (runtime/hle_keep.txt: every call, direct or not, reaches the row). Off by default; benches leave them off.
+#build_id	3ca12dfaaf9c82da
+#section game
+#id	page	type	label	choices	default	persist	apply	help
+text_speed	gameplay	enum	Text speed	0=Normal,1=Fast,2=Instant	0	yes	hook	Dialogue text: the game's speed, 3x, or a whole page at once
+inf_health	cheats	toggle	Unlimited health	-	0	yes	hook	Hits take no health (a fall or a crush still costs a life)
+coins_keep	cheats	toggle	Coins never go down	-	0	yes	hook	Buying things and losing coins costs nothing
+coin_gain	cheats	enum	Coin pickups	100=Normal,200=Double,500=Times five,1000=Times ten	100	yes	hook	Multiplies the coins each pickup gives (the count stops at 9999)

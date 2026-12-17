@@ -1,0 +1,4 @@
+# tools/deny-words-front.txt: words that may not appear under src/front (make seam-check): the front reaches devices only
+# through the output layer. Whole words, case-sensitive; "re:" lines are patterns.
+SDL
+re:SDL_[A-Za-z]+

@@ -1,0 +1,16 @@
+# Hat Trick hook rows (core/rt CONTRACTS 16; Super Mario Odyssey 1.0.0 main, build 3ca12dfaaf9c82da).
+# Game render size (CONTRACTS 16.1 scale_at_patch; gfx-host CONTRACTS 1.29): al::ViewRenderer::drawView turns the view's
+# viewport and its render buffer's area into the scene size it passes to al::RenderVariables (the G-buffer and the 3D
+# passes are made at that size); the game's composite then draws the scene into the 1600x900 frame buffer, where the
+# layouts (UI) are drawn at full size. Its two patch rows (tools/game_patches.tsv) scale that size by the pick's
+# fraction of 1600x900 (nxrt_game_size_scale), so only the scene shrinks; the ladder stops at 1600x900. Applied at
+# start (GAME_SIZE_APPLY = restart): one fraction per run.
+#build	site	expect	kind	arg	name
+3ca12dfaaf9c82da	-	-	scale_at_patch	base=1600x900 min=0.25	drawView scene size
+# Cheats (values rows inf_health, coins_keep, coin_gain): the game's own functions, kept bodies (runtime/hle_keep.txt),
+# so the row sees every call. PlayerHitPointData::damage takes one health off (skip: no hit costs health);
+# GameDataFunction::subCoin(writer, n) takes coins away (skip: nothing is paid); GameDataFunction::addCoin(writer, n)
+# adds a pickup's coins (w1 scaled; GameDataFile::addCoin clamps the count to 9999).
+3ca12dfaaf9c82da	_ZN18PlayerHitPointData6damageEv	b9400c08,51000508	skip_if	inf_health	unlimited health
+3ca12dfaaf9c82da	_ZN16GameDataFunction7subCoinE20GameDataHolderWriteri	f9401000,4b0103e1	skip_if	coins_keep	coins never go down
+3ca12dfaaf9c82da	_ZN16GameDataFunction7addCoinE20GameDataHolderWriteri	f9401000,17ffdcee	scale_arg	coin_gain arg=w1 min=1	coin pickups

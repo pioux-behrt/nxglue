@@ -1,0 +1,36 @@
+NXGLUE_ABI 3
+NxglueHooks size 136
+NxglueHooks.quit_requested 8
+NxglueHooks.menu_quit 16
+NxglueHooks.reboot_requested 24
+NxglueHooks.event_filter 32
+NxglueHooks.menu_event 40
+NxglueHooks.window_event 48
+NxglueHooks.input_event 56
+NxglueHooks.hotplug 64
+NxglueHooks.tick 72
+NxglueHooks.window_requests 80
+NxglueHooks.frame 88
+NxglueHooks.quit_save 96
+NxglueHooks.quit_stop_outputs 104
+NxglueHooks.quit_backend 112
+NxglueHooks.terminate 120
+NxglueHooks.log 128
+NxglueConfig size 176
+NxglueConfig.abi 4
+NxglueConfig.app_name 8
+NxglueConfig.wait_ms 16
+NxglueConfig.drain_ms 20
+NxglueConfig.quit_watchdog_ms 24
+NxglueConfig.ctx 32
+NxglueConfig.hooks 40
+NxglueWindowConfig size 24
+NxglueWindowConfig.flags 4
+NxglueWindowConfig.w 8
+NxglueWindowConfig.h 12
+NxglueWindowConfig.title 16
+NxglueStats size 40
+NxglueStats.rounds 8
+NxglueStats.events 16
+NxglueStats.drains_cut 24
+NxglueStats.max_round_ns 32

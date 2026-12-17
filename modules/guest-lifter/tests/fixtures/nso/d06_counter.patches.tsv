@@ -1,0 +1,7 @@
+# fixture patches (d06_counter.nso)
+
+964e8f23d9f0ce26	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+964e8f23d9f0ce26	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+964e8f23d9f0ce26	0x700000001c	0x54ffffe1	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+964e8f23d9f0ce26	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+0000000000000000	0x10	-	not this build

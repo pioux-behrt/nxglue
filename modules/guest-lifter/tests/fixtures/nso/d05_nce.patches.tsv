@@ -1,0 +1,9 @@
+# fixture patches (d05_nce.nso)
+
+06f4d0824ce344cf	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+06f4d0824ce344cf	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+06f4d0824ce344cf	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+06f4d0824ce344cf	0x7000000068	0x54fffe21	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+06f4d0824ce344cf	0x7000000148	0x35ffffa3	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+06f4d0824ce344cf	0x700000017c	0x54000061	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

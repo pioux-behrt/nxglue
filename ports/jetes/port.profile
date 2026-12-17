@@ -1,0 +1,12 @@
+# ports/jetes/port.profile: a planned port (owner 12-14). Data only: no code, not built, no ship.tsv row.
+# Title id and version are the target from the player's own dump (base + newest owned update); the names are ours
+# (French: Les dés sont jetés). M0 line: research/switch-planned-20261214.md.
+[port]
+status = planned
+name = Die Is Cast
+guest = a64
+title_id = 010036B0034E4000
+
+[builds]
+# version = the target game version (display version, or the title version vN where the display version is read at M1)
+version = 1.0.0

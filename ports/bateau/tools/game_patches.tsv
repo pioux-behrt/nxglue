@@ -1,0 +1,2 @@
+# Dreamboat (Kirby's Return to Dream Land Deluxe 1.0.0, main build fa24ea3c3a512c07): instruction patches (guest-lifter
+# patch data: build, address, expected word, C statement in place of that instruction). None: guestlifter.profile patches = none.

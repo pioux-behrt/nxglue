@@ -1,0 +1,33 @@
+# "served by" expectations for a reves run (tools/served_by.sh of the nxglue monorepo).
+# Owner 11-20: "all library methods executed, never local copies in ports". Every service below is the library's: a
+# port copy that answers one instead fails the check (and core/rt's `[sm] WARN ... shadows provider` line fails it too).
+# The deleted copies themselves: .nxglue-deleted.tsv (tools/dup_check.py --deny-only).
+# audio-host through sys-host (core/rt's bridge provider): the renderer and audio out
+service audren:u provider sys-host
+service audout:u provider sys-host
+# sys-host's platform layer (runtime/platform.h binds it), with this port's prefix
+line ^\[syshost\] platform layer: sys-host abi [0-9]+ \(prefix REVES,
+# the libraries' banners
+line ^\[syshost\] sys-host [0-9.]+ abi [0-9]+
+line ^\[inputhost\] input-host [0-9.]+ abi [0-9]+
+line ^\[gfx-host\] [0-9]
+# H2-lite port delete P2 (services list acc,am,time,pctl,aoc,caps,nim; runtime/services/acc.c, am.c, misc.c, time.c deleted)
+service acc:u0 provider sys-host
+service appletOE provider sys-host
+service apm provider sys-host
+service lm provider sys-host
+service time:u provider sys-host
+service time:a provider sys-host
+service time:s provider sys-host
+service pctl provider sys-host
+service pctl:s provider sys-host
+service pctl:a provider sys-host
+service pctl:r provider sys-host
+service aoc:u provider sys-host
+service caps:u provider sys-host
+service caps:su provider sys-host
+service nim:eca provider sys-host
+# fs-open-hook (services list +fs,hid,set; runtime/services/fs.c, hid_set.c deleted)
+service fsp-srv provider sys-host
+service hid provider sys-host
+service set provider sys-host

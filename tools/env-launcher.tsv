@@ -1,0 +1,17 @@
+# tools/env-launcher.tsv: the launcher settings read from the environment by raw getenv (no settings table row; one env
+# prefix, S2L F1): NXGLUE_<X> is the only spelling, for every port. tools/check-env-names.sh reads this list.
+# name	reader	meaning
+NXGLUE_DATA_ROOT	sys-host paths + plat, core/port --data-root	the data root folder
+NXGLUE_DATA_XDG	sys-host paths + plat	1: the XDG data folder (~/.local/share) on Linux
+NXGLUE_PCORE	sys-host plat (Linux)	0: no big-core pinning of the host's critical threads
+NXGLUE_PCORE_GUEST	sys-host plat (Linux)	0: guest threads on all cores
+NXGLUE_AFFINITY	sys-host plat (Windows)	a processor mask (tests: fewer cores)
+NXGLUE_GAMEDATA	core/port setup, core/rt romfs bridge	the game data source override (folder, an image, a description file)
+NXGLUE_FFMPEG_DIR	sys-host movie	the bundled FFmpeg folders (':'-separated)
+NXGLUE_FFMPEG_SYSTEM_DIRS	sys-host movie	the system FFmpeg folders (tests)
+NXGLUE_LOG_FILE	shared/logpolicy	the log file (0: none, 1: the standard file, else a path)
+NXGLUE_LOG_APPEND	shared/logpolicy	1: append to the log file, no rotation
+NXGLUE_PROFILE	shared/profile	the port profile file (empty or none: no profile)
+NXGLUE_SETUP_HEADLESS	sys-host setup	the first-launch setup without a window
+NXGLUE_WRITE_TRACKING	sys-host plat (Linux), gfx-host heap import	page write tracking: auto (default), kernel, soft, off
+NXGLUE_BENCH	sys-host plat, gfx-host pacers	bench only: off (default), unlocked, uncap, uncap:<hz>, uncap:immediate (faster than real time)

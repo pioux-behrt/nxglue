@@ -1,0 +1,9 @@
+# nxglue SDK bundle: syshost. SPDX-License-Identifier: MIT
+prefix=${pcfiledir}/../..
+includedir=${prefix}/include
+libdir=${prefix}/lib
+Name: nxglue-syshost
+Description: nxglue SDK bundle part syshost
+Version: @VERSION@
+Cflags: -I${includedir}/sys-host -I${includedir}/audio-host -I${includedir}/settings
+Libs: -Wl,--start-group ${libdir}/libsyshost_objs.a ${libdir}/libaudiohost.a ${libdir}/libaudiohost_core.a -Wl,--end-group

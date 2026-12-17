@@ -1,0 +1,24 @@
+# audio-host settings kinds (owner 11-21 profile-consolidation step 1, C1): one row per src/settings/settings.tsv name.
+# kind: player (a menu / ini row the player sets) | profile (a game fact a port sets) | device (a driver default)
+#       | switch (an off switch or toggle of a landed behaviour) | tune (a size or budget) | diag (log, test, measurement).
+# A port default or nxglue.profile value is meant for player / profile / tune rows (tools/settings_kinds.py warns,
+# release 1). Seeded from the 11-20 audit (research/profile-consolidation-20261120.md Appendix A); rows added
+# since then were classified by name and are marked in the queue note. Check: make check row settings-kinds.
+# name	kind
+NXGLUE_DEBUG_LOG:audio_log	diag
+NXGLUE_DEBUG_TEST:no_aux	diag
+NXGLUE_DEBUG_TEST:no_delay	diag
+NXGLUE_DEBUG_TEST:reverb_toggle	diag
+NXGLUE_DEBUG_TEST:audio_solo	diag
+NXGLUE_DEBUG_TEST:audio_lockstep	diag
+NXGLUE_DEBUG_LOG:audio_hash	diag
+NXGLUE_AUDIO_RT	player
+AUDIOHOST_AUDREN_WORK_BUFFER	profile
+NXGLUE_DEBUG_TEST:hwopus	diag
+NXGLUE_DEBUG_LOG:hwopus_log	diag
+NXGLUE_AUDIO_API	player
+NXGLUE_AUDIO_LATENCY	player
+NXGLUE_AUDIO_CACHE	player
+NXGLUE_DEBUG_TEST:audio_wav	diag
+NXGLUE_DEBUG_TEST:audio_test_switch	diag
+NXGLUE_AUDIO_SURROUND	player	since=2026-12-02	ref=proposals/audio-host/20261201-3dnw-surround.md

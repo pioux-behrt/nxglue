@@ -1,0 +1,19 @@
+# gfxhost-variants 1
+# title 0100bc0018138000
+# exe dd6e822bc7b59517
+# lib 0.2.3-dev.1216+gff2c626bf570
+# records 13
+# tour 1
+G vs=289dab638485a6af fs=7a18f1f3e1a1ba66 f=0 a=22,18022,50025,5802e,7802e s=4c/0 c=38 d=35 n=1 m=f b=1 B=0002060206010100 k=0 t=2 p=1
+G vs=289dab638485a6af fs=7a18f1f3e1a1ba66 f=0 a=22,18022,50025,5802e,7802e s=4c/0 c=3f d=35 n=1 m=f b=1 B=0002060206010100 k=0 t=2 p=1
+G vs=3fd2a9f5a9d67f63 fs=485bdb11ccaa17e8 f=0 a=22,50025,5802e s=4c/0 c=38 d=35 n=1 m=f b=1 B=0005060506010100 k=0 t=2 p=1
+G vs=3fd2a9f5a9d67f63 fs=485bdb11ccaa17e8 f=0 a=22,50025,5802e s=4c/0 c=3f d=35 n=1 m=f b=1 B=0005060506010100 k=0 t=2 p=1
+G vs=6ccc9bb7474fb7cd fs=15b5d6189d5156a2 f=0 a=22,18016 s=14/0 c=38 d=35 n=1 m=f b=0 B= k=0 t=2 p=1
+G vs=6ccc9bb7474fb7cd fs=15b5d6189d5156a2 f=0 a=22,18016 s=14/0 c=3f d=0 n=1 m=f b=0 B= k=0 t=2 p=1
+G vs=6ccc9bb7474fb7cd fs=3cadbb58aab5640c f=0 a=22,18016 s=14/0 c=38 d=35 n=1 m=f b=0 B= k=0 t=2 p=1
+G vs=6ccc9bb7474fb7cd fs=3cadbb58aab5640c f=0 a=22,18016 s=14/0 c=3f d=0 n=1 m=f b=0 B= k=0 t=2 p=1
+G vs=6ccc9bb7474fb7cd fs=7a40f8cd81a8d2a5 f=0 a=22,18016 s=14/0 c=25 d=0 n=1 m=f b=0 B= k=0 t=2 p=1
+G vs=8ffe70abed1e7808 fs=11992e3e59a66beb f=0 a=22,18022,50025,5802e,7802e s=4c/0 c=38 d=35 n=1 m=f b=1 B=0002060206010100 k=0 t=2 p=1
+G vs=923e019aee55b1ac fs=b0d3543dffb46935 f=0 a=22,18016 s=14/0 c= d=35 n=1 m=0 b=0 B= k=0 t=2 p=1
+G vs=b9bdb2fe5053d674 fs=f335e5776755f6e2 f=0 a=22,50025,5802e s=4c/0 c=38 d=35 n=1 m=f b=1 B=0002060206010100 k=0 t=2 p=1
+G vs=b9bdb2fe5053d674 fs=f335e5776755f6e2 f=0 a=22,50025,5802e s=4c/0 c=3f d=35 n=1 m=f b=1 B=0002060206010100 k=0 t=2 p=1

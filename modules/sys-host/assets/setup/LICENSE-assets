@@ -1,0 +1,13 @@
+The setup screen's background loop (setup_bg.nxbg) and music loop (setup_loop.ogg)
+
+Copyright (c) 2026 nxglue contributors.
+Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/ ; full text in LICENSES/CC-BY-4.0.txt at the top of the repository.
+
+Both are our own procedural work (art "v17d", music "r12_all", setup flow S4, 11-19): no game material, no samples or
+images from anyone else. Attribution line, as sys-host gives it (SYSHOST_SETUP_ASSET_CREDIT):
+  nxglue art and music, nxglue contributors, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+setup_bg.nxbg: 384x216, 16 frames x 333 ms (loops), packed by tools/art/mksetupbg.py (format in that file). Text-safe
+  rectangle x 58, y 130, w 268, h 81 (the dark band); a 4:3 screen shows x 48..336.
+setup_loop.ogg: Ogg Vorbis, 48 kHz stereo, 3,072,000 frames (64 s), loops sample-exactly from its first frame to its last.

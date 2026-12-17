@@ -1,0 +1,10 @@
+# Petrified Jelly hook rows (core/rt CONTRACTS 16; Luigi's Mansion 3 1.4.0 main, build 79e5950ffa85acf6).
+# Game render size (CONTRACTS 16.1 scale_at_patch; gfx-host CONTRACTS 1.29) through the game's own dynamic resolution:
+# the game keeps its 1920x1080 docked base, display buffers and UI; it already renders the scene into a smaller step
+# view over each scene target and its own composite samples it back up to 1920x1080, where the UI is drawn. Three
+# patch rows (tools/game_patches.tsv): the read of the frame's scale in the per-frame update (every path) is capped at
+# the pick's fraction of 1920x1080 and stored back (nxrt_game_size_cap_f32; with the game's DRS on, the lower of the
+# two); the two loads of the step-view floor (retail 5/6, 1600x900) take the fraction when it is lower
+# (nxrt_game_size_floor_f32), so a step exists for every scale used. Applied at start (GAME_SIZE_APPLY = restart).
+#build	site	expect	kind	arg	name
+79e5950ffa85acf6	-	-	scale_at_patch	base=1920x1080 min=0.25 floor=0.8333333	dynamic-resolution scale

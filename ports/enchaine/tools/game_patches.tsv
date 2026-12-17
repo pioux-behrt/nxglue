@@ -1,0 +1,2 @@
+# Chain Reaction (Astral Chain 1.0.1, main build 4b159f0f7a360669): instruction patches (guest-lifter patch data: build,
+# address, expected word, C statement in place of that instruction). None: guestlifter.profile patches = none.

@@ -1,0 +1,13 @@
+# fixture patches (d01_calls.nso)
+
+355232ae8c14eb8a	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+355232ae8c14eb8a	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+355232ae8c14eb8a	0x7000000024	-	/* 0x7000000024: patched out ($$) */
+355232ae8c14eb8a	0x7000000040	-	{ c->x[30] = 0x7000000044ull; ${fname 0x7000000010}(c); }  /* patched bl */
+355232ae8c14eb8a	0x700000004c	0x97fffff1	{ c->x[30] = 0x7000000050ull; ${fname 0x7000000010}(c); }  /* patched bl */
+355232ae8c14eb8a	0x700000006c	-	{ c->x[30] = 0x7000000070ull; ${fname 0x700000001c}(c); }  /* patched bl */
+355232ae8c14eb8a	0x7000000084	0x54000169	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+355232ae8c14eb8a	0x700000009c	0x97fffff8	{ c->x[30] = 0x70000000a0ull; ${fname 0x700000007c}(c); }  /* patched bl */
+355232ae8c14eb8a	0x70000000c0	0x540001a3	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+355232ae8c14eb8a	0x7000000224	0xb4000113	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

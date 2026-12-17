@@ -1,0 +1,3 @@
+# shared/logpolicy/COPIES.tsv: where tools/sync_shared.sh keeps byte-identical copies of the log policy (owner 12-03 core-log).
+# source (in shared/logpolicy)	copy (in a module)	state: synced | pending <sha256 of the copy as it is now>
+nxglue_logpolicy.h	modules/sys-host/src/plat/nxglue_logpolicy.h	synced

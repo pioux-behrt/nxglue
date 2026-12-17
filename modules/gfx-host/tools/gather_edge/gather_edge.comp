@@ -1,0 +1,16 @@
+#version 450
+// gather_edge: textureGather at coordinates around a texel centre (the 2x2 footprint's decision point).
+layout(local_size_x = 64) in;
+layout(set = 0, binding = 0) uniform sampler2D tex;
+layout(std430, set = 0, binding = 1) buffer Out { vec4 r[]; } o;
+layout(push_constant) uniform P { float nudge; float step; int n; int axis; } p;
+void main() {
+    int k = int(gl_GlobalInvocationID.x);
+    if (k >= p.n) return;
+    float d = float(k - p.n / 2) * p.step;   // texels from the centre of texel 8
+    vec2 t = vec2(8.25, 8.25);
+    if (p.axis == 0) t.x = 8.5 + d; else t.y = 8.5 + d;
+    vec2 uv = t / 16.0;
+    uv += vec2(p.nudge) / vec2(textureSize(tex, 0));
+    o.r[k] = textureGather(tex, uv, 0);
+}

@@ -1,0 +1,262 @@
+#!/bin/bash
+# @@GENERATED@@
+# GENERATED FILE: do not edit by hand. Change the generator inputs (the port's nxglue.profile [launcher] table, the
+# gen-launcher.sh flags, a bench body) and regenerate; a hand fix here is lost at the next package or deploy (owner 12-07).
+# The nxglue launcher template (tools/launcher/port-launcher.sh.in, shipped in the SDK bundle): one launcher shape for every
+# port, target (desktop Linux / ROCKNIX / Batocera) and kind (play / test / bench / appimage = the AppImage's AppRun).
+#   <launcher> [args...]   run the game (args go to the game; bench kind: to the bench body). A launcher of an app's port
+#                          (L_PORT_CODE, the [launcher] port key) runs the app with --port <code>; the app package's own
+#                          AppRun (no port) takes "--port <code>" as its first arguments (also after --check).
+#   <launcher> --check     self-check, no game run and no visible window: binary + settings file (via the binary's own
+#                          --list-settings), data / log folders writable, Vulkan sees the intended GPU, a hidden SDL window
+#                          + Vulkan surface can be made on this display, HDR colour spaces offered when hdr = on.
+#                          Last line "launcher-check OK" (rc 0), "launcher-check FAIL <reason>" (rc 1), or "launcher-check
+#                          NODISPLAY <reason>" (rc 2: all else right, but this box has no display session / no output now).
+# Environment the launcher sets is player/launcher only (display socket, GPU device choice for the Vulkan loader, the
+# settings file path, controls); library settings come from the port's ini, never from here.
+
+# ---- values (generated) ----
+@@VALUES@@
+# ---- end of values ----
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+case $L_GAMEDIR in /*) GAMEDIR=$L_GAMEDIR ;; *) GAMEDIR=$HERE/$L_GAMEDIR ;; esac
+GAMEDIR=${GAMEDIR%/.}
+# appimage kind (the AppRun): the binary picks its own data root (sys-host portable default: next to the AppImage file), so
+# the launcher passes none; --check learns it from the binary's --list-settings
+APPIMAGE_KIND=0; [ "$L_KIND" = appimage ] && APPIMAGE_KIND=1
+PORTS=$(cd "$HERE/$L_PORTS" 2>/dev/null && pwd)   # the board's ports folder (holds .rock5/portenv.sh)
+DATA=$GAMEDIR/$L_DATA; [ "${L_DATA#/}" != "$L_DATA" ] && DATA=$L_DATA
+BD=$L_BINDIR; [ "$L_KIND" = bench ] && BD=${BENCH_BIN:-$L_BINDIR}   # (bench kind: the bench run picks its build with BENCH_BIN)
+BIN=$GAMEDIR/$BD; [ "${BD#/}" != "$BD" ] && BIN=$BD
+EXE=$BIN/$L_EXE
+PROBE=$GAMEDIR/$L_PROBE; [ "${L_PROBE#/}" != "$L_PROBE" ] && PROBE=$L_PROBE
+INI=""; [ -n "$L_INI_FILE" ] && { case $L_INI_FILE in /*) INI=$L_INI_FILE ;; *) INI=$GAMEDIR/$L_INI_FILE ;; esac; }
+SAVE=""; [ -n "$L_SAVE" ] && { case $L_SAVE in /*) SAVE=$L_SAVE ;; *) SAVE=$GAMEDIR/$L_SAVE ;; esac; }
+CHECK=0; [ "${1:-}" = --check ] && { CHECK=1; shift; }
+# the app's port unit (ports-in-monorepo U2): every run of the binary below names it (--port), so one app serves many launchers
+PORTARG=(); [ -n "$L_PORT_CODE" ] && PORTARG=(--port "$L_PORT_CODE")
+if [ -z "$L_PORT_CODE" ] && [ "${1:-}" = --port ] && [ $# -ge 2 ]; then PORTARG=(--port "$2"); shift 2; fi
+ck_fail() { echo "launcher-check FAIL $*"; exit 1; }
+say() { echo "[launcher] $*"; }
+
+# ---- which OS: a desktop launcher on a board, or a board launcher on a desktop, fails loudly. ROCKNIX <-> Batocera is allowed
+# (a dual-boot board shares one ports folder; every OS difference below is decided at run time) and only noted. ----
+if [ -e /usr/share/batocera ]; then OS=batocera
+elif [ -e /etc/rocknix-release ] || grep -qsiE '^(ID|NAME|OS_NAME)="?rocknix' /etc/os-release || [ -e /storage/.config/rocknix ]; then OS=rocknix
+else OS=desktop; fi
+if [ "$OS" != "$L_TARGET" ] && { [ "$OS" = desktop ] || [ "$L_TARGET" = desktop ]; }; then
+  [ $CHECK = 1 ] && ck_fail "generated for $L_TARGET, this box is $OS (regenerate with --target $OS)"
+  say "generated for $L_TARGET but this box is $OS: refusing (regenerate with gen-launcher.sh --target $OS)"; exit 3
+fi
+[ "$OS" != "$L_TARGET" ] && say "note: generated for $L_TARGET, running on $OS (dual-boot board: run-time OS choices apply)"
+say "$L_PORT $L_KIND launcher, target $L_TARGET, gamedir $GAMEDIR"
+
+# ---- board environment: PortMaster controls ($GPTOKEYB), per-OS caches (portenv.sh, shared by every launcher on the board) ----
+if [ "$OS" != desktop ] && [ -f "$PORTS/.rock5/portenv.sh" ]; then . "$PORTS/.rock5/portenv.sh" >/dev/null 2>&1; fi
+
+# ---- display: a launch from ssh / cron / a file manager has no display variables; use the logged-in session's socket ----
+# Runtime dirs: desktop /run/user/<uid>, ROCKNIX /var/run/0-runtime-dir, Batocera /var/run (12-07 live reads).
+# A set WAYLAND_DISPLAY whose socket is gone (an ssh login profile names wayland-1 with no compositor up) is looked up again too.
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ "${WAYLAND_DISPLAY#/}" = "$WAYLAND_DISPLAY" ] && [ ! -S "${XDG_RUNTIME_DIR:-/nonexistent}/$WAYLAND_DISPLAY" ]; then
+  unset WAYLAND_DISPLAY
+fi
+# same for DISPLAY (ROCKNIX portenv exports DISPLAY=:0.0 with no X server up): kept only when its X socket exists
+if [ -n "${DISPLAY:-}" ]; then
+  xn=${DISPLAY#*:}; xn=${xn%%.*}
+  case $DISPLAY in :*) [ -e "${NXGLUE_LAUNCH_X11DIR:-/tmp/.X11-unix}/X$xn" ] || unset DISPLAY ;; esac   # (dir override: tests)
+fi
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ]; then
+  for rd in ${XDG_RUNTIME_DIR:-} ${NXGLUE_LAUNCH_RUNDIRS-/run/user/$(id -u) /var/run/0-runtime-dir /var/run /run}; do   # (override: tests)
+    for s in "$rd"/wayland-[0-9]*; do
+      case $s in *.lock) continue ;; esac
+      [ -S "$s" ] && { export XDG_RUNTIME_DIR=$rd WAYLAND_DISPLAY=${s##*/}; break 2; }
+    done
+  done
+  [ -n "${WAYLAND_DISPLAY:-}" ] && say "display: session socket $XDG_RUNTIME_DIR/$WAYLAND_DISPLAY (none was set)"
+fi
+HAVE_DISPLAY=0; [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] && HAVE_DISPLAY=1
+if [ "$OS" != desktop ]; then
+  export SDL_VIDEO_DRIVER=wayland SDL_VIDEODRIVER=wayland
+  # ROCKNIX ships RenderDoc; its implicit layer drops VK_KHR_wayland_surface (libmali's only surface type)
+  export DISABLE_VULKAN_RENDERDOC_CAPTURE_1_44=1; unset ENABLE_VULKAN_RENDERDOC_CAPTURE
+fi
+
+# ---- libraries: the package's own lib/ first ----
+LIBD=$GAMEDIR/lib; [ $APPIMAGE_KIND = 1 ] && [ -d "$GAMEDIR/../lib" ] && LIBD=$GAMEDIR/../lib   # (AppDir: usr/lib next to usr/bin)
+export LD_LIBRARY_PATH="$LIBD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# libmali (ROCKNIX): not a registered system ICD on ROCKNIX, so it is named where it is installed, only when it is there.
+# The --check below shows which device that gives (must match L_GPU when one is set).
+if [ "$OS" = rocknix ] && [ "$L_LIBMALI" = yes ] && [ -f /storage/libmali-g29/mali.json ]; then
+  export LD_LIBRARY_PATH=/storage/libmali-g29:$LD_LIBRARY_PATH VK_DRIVER_FILES=/storage/libmali-g29/mali.json
+  unset VK_ICD_FILENAMES
+fi
+
+# ---- GPU: by device name or vendor:device, resolved on this box through the probe (Mesa device-select layer) ----
+GPU_SEL=""
+if [ -n "$L_GPU" ]; then
+  if [ -x "$PROBE" ]; then
+    GPU_SEL=$("$PROBE" --list 2>/dev/null | awk -v w="$L_GPU" '
+      $1 == "dev" { id = $3; name = $0; sub(/^dev [0-9]+ [0-9a-f:]+ /, "", name); sub(/ \| driver .*/, "", name)
+                    if (tolower(id) == tolower(w) || index(tolower(name), tolower(w))) { print id; exit } }')
+  fi
+  if [ -z "$GPU_SEL" ]; then
+    [ $CHECK = 1 ] && { "$PROBE" --list 2>&1 | grep '^dev '; ck_fail "GPU '$L_GPU' not found by Vulkan on this box"; }
+    say "GPU '$L_GPU' not found by Vulkan here (probe $PROBE): refusing to start on another GPU"; exit 3
+  fi
+  export MESA_VK_DEVICE_SELECT=$GPU_SEL MESA_VK_DEVICE_SELECT_FORCE_DEFAULT_DEVICE=1
+  say "gpu: '$L_GPU' = $GPU_SEL (MESA_VK_DEVICE_SELECT)"
+fi
+
+# ---- launcher-level paths for the game: settings file, scratch saves (test kind) ----
+PFX=$L_PREFIX
+[ -n "$INI" ] && export "${PFX}_SETTINGS=$INI"
+[ -n "$SAVE" ] && { mkdir -p "$SAVE"; export "${PFX}_SAVE_DIR=$SAVE"; }
+[ -n "$L_FONT" ] && [ -z "$(eval echo "\${${PFX}_FONT:-}")" ] && {
+  case $L_FONT in /*) f=$L_FONT ;; *) f=$GAMEDIR/$L_FONT ;; esac; [ -f "$f" ] && export "${PFX}_FONT=$f"; }
+if [ "$OS" != desktop ] && [ -z "$(eval echo "\${${PFX}_FONT:-}")" ]; then
+  for f in /usr/share/fonts/dejavu/DejaVuSans.ttf /usr/share/fonts/liberation/LiberationSans-Regular.ttf; do
+    [ -f "$f" ] && { export "${PFX}_FONT=$f"; break; }; done
+fi
+[ $APPIMAGE_KIND = 1 ] && DATA=""   # (learnt from the binary in --check)
+GAME_LOG=$DATA/$L_GAME_LOG   # where the game writes its own log (nxglue log policy: <data root>/logs/<exe>.log)
+
+# ---- --check ----
+if [ $CHECK = 1 ]; then
+  [ -x "$EXE" ] || ck_fail "no executable $EXE"
+  echo "check exe $EXE"
+  if [ $APPIMAGE_KIND = 1 ]; then
+    ls_out=$(SDL_VIDEO_DRIVER=offscreen SDL_VIDEODRIVER=offscreen timeout 30 "$EXE" "${PORTARG[@]}" --list-settings 2>&1); rc=$?
+    DATA=$(echo "$ls_out" | sed -n 's/^\[paths\] data: \(.*\) (.*/\1/p' | head -1)
+    [ $rc = 0 ] || { echo "$ls_out" | tail -5; ck_fail "$L_EXE --list-settings rc $rc"; }
+    if [ -n "$DATA" ]; then GAME_LOG=$DATA/$L_GAME_LOG; echo "check data root $DATA (the binary's own choice)"
+    else echo "check data root: not printed in list mode by this binary (its own log has it): data / log folder checks skipped"; fi
+  fi
+  [ $APPIMAGE_KIND = 1 ] && [ -z "$DATA" ] || [ -d "$DATA" ] || ck_fail "no data folder $DATA"
+  [ -n "$L_ARG" ] && { [ -e "$DATA/$L_ARG" ] || ck_fail "no game files $DATA/$L_ARG"; }
+  [ -n "$INI" ] && { [ -f "$INI" ] || ck_fail "settings file $INI missing"; }
+  if [ "$L_GAME_LIST" = yes ]; then
+    # the app's game list (no port): the play command line itself (as RUN below) + --list-settings must open the list
+    # mode (the list's unit answers, no window) with the launcher's data root; no port prefix or settings file to compare
+    if [ $APPIMAGE_KIND = 0 ]; then
+      glr=("$EXE" "${PORTARG[@]}" --data-root "$DATA"); [ -n "$L_ARG" ] && glr+=("$L_ARG")
+      ls_out=$(cd "$DATA" && SDL_VIDEO_DRIVER=offscreen SDL_VIDEODRIVER=offscreen timeout 30 "${glr[@]}" --list-settings 2>&1); rc=$?
+    fi
+    [ $rc = 0 ] || { echo "$ls_out" | tail -5; ck_fail "$L_EXE (game list command line) --list-settings rc $rc"; }
+    echo "$ls_out" | grep -q '^\[games\] the game list' || { echo "$ls_out" | tail -5; ck_fail "$L_EXE did not open the game list"; }
+    pdata=$(echo "$ls_out" | sed -n 's/^\[paths\] data: \(.*\) (.*/\1/p' | head -1)
+    echo "check game list: $(echo "$ls_out" | grep -m1 '^\[games\] the game list')"
+    [ $APPIMAGE_KIND = 1 ] || [ -z "$pdata" ] || [ "$(cd "$pdata" 2>/dev/null && pwd -P)" = "$(cd "$DATA" && pwd -P)" ] ||
+      ck_fail "game list data root $pdata, launcher expects $DATA"
+    gl_out=$(cd "${DATA:-.}" && SDL_VIDEO_DRIVER=offscreen SDL_VIDEODRIVER=offscreen timeout 30 "$EXE" --games 2>&1); rc=$?
+    [ $rc = 0 ] || { echo "$gl_out" | tail -5; ck_fail "$L_EXE --games rc $rc"; }
+    echo "$gl_out" | grep -q '^# ports in this executable' || ck_fail "$L_EXE --games printed no port list"
+    echo "check games: $(echo "$gl_out" | sed -n '1p;2p' | tr '\n' ' ')"
+  else
+  [ $APPIMAGE_KIND = 1 ] || { ls_out=$(cd "$DATA" && SDL_VIDEO_DRIVER=offscreen SDL_VIDEODRIVER=offscreen timeout 30 "$EXE" "${PORTARG[@]}" --data-root "$DATA" --list-settings 2>&1); rc=$?; }
+  [ $rc = 0 ] || { echo "$ls_out" | tail -5; ck_fail "$L_EXE --list-settings rc $rc"; }
+  pdata=$(echo "$ls_out" | sed -n 's/^\[paths\] data: \(.*\) (.*/\1/p' | head -1)
+  pini=$(echo "$ls_out" | sed -n 's/^# settings: \([^;]*\);.*/\1/p' | head -1)
+  ppfx=$(echo "$ls_out" | sed -n 's/.*(prefix \([A-Z0-9_]*\),.*/\1/p' | head -1)
+  echo "check binary prefix ${ppfx:-?} data ${pdata:-?} settings ${pini:-?}"
+  # (the app package's AppRun has no port of its own: the --port it was given decides the prefix and the settings file)
+  APPRUN_ANY=0; [ -z "$L_PORT_CODE" ] && [ ${#PORTARG[@]} -gt 0 ] && APPRUN_ANY=1
+  [ -z "$ppfx" ] || [ "$ppfx" = "$PFX" ] || [ $APPRUN_ANY = 1 ] || ck_fail "binary prefix $ppfx, launcher generated for $PFX"
+  [ -n "$pini" ] || ck_fail "binary printed no settings file (--list-settings)"
+  if [ -n "$INI" ]; then
+    [ "$pini" = "$INI" ] || ck_fail "binary reads settings $pini, launcher points at $INI"
+  else
+    [ "${pini##*/}" = "$L_INI" ] || [ $APPRUN_ANY = 1 ] || ck_fail "binary settings file ${pini##*/}, launcher generated for $L_INI (stale launcher?)"
+  fi
+  if [ -f "$pini" ] || [ -f "$DATA/$pini" ]; then
+    n=$(echo "$ls_out" | grep -c '# ini;'); [ "$n" -gt 0 ] || ck_fail "settings file $pini exists but no value was read from it"
+    echo "check settings parsed: $n values from $pini"
+  else
+    echo "check settings: $pini not written yet (defaults; the game writes it)"
+  fi
+  # (compared resolved: ROCKNIX /storage/roms is a link to /storage/emmc/roms)
+  [ -n "$pdata" ] && [ "$(cd "$pdata" 2>/dev/null && pwd -P)" != "$(cd "$DATA" && pwd -P)" ] && ck_fail "binary data root $pdata, launcher expects $DATA"
+  fi
+  if [ -n "$DATA" ]; then
+    mkdir -p "$DATA/logs" 2>/dev/null; t=$DATA/logs/.launcher-check.$$
+    ( : > "$t" ) 2>/dev/null && rm -f "$t" || ck_fail "log folder $DATA/logs not writable"
+    echo "check log $GAME_LOG (folder writable)"
+  fi
+  hdr=$(echo "$ls_out" | awk '$1 == "hdr" && $2 == "=" { print $3; exit }')
+  [ -x "$PROBE" ] || ck_fail "no display probe $PROBE (deploy it with the launcher)"
+  wa=(); [ -n "$GPU_SEL" ] && wa=(--want "$GPU_SEL"); [ -z "$GPU_SEL" ] && [ -n "$L_GPU" ] && wa=(--want "$L_GPU")
+  pargs=("${wa[@]}")
+  [ "$hdr" = on ] && pargs+=(--hdr)
+  echo "check hdr setting ${hdr:-unknown}"
+  # NODISPLAY (exit 2): everything the launcher controls is right, but this box has no display session, or one with no output
+  # (a board with its screen off). A box state, not a launcher fault; reported apart from FAIL.
+  ck_nodisplay() { echo "launcher-check NODISPLAY $*"; exit 2; }
+  if [ "$L_KIND" = bench ]; then
+    # bench kind: the bench body starts its own headless compositor, so the session display does not matter: GPU only
+    echo "check display: not used (bench body starts its own headless compositor): GPU only"
+    pargs=(--list "${wa[@]}")
+  elif [ $HAVE_DISPLAY = 0 ]; then
+    (cd "${DATA:-.}" && timeout 30 "$PROBE" --list "${wa[@]}" | grep -E "^(dev|probe gpu|probe want)")
+    ck_nodisplay "no display session on this box (no Wayland socket, no X socket): the game cannot open a window here now"
+  fi
+  (cd "${DATA:-.}" && timeout 30 "$PROBE" "${pargs[@]}"); prc=$?
+  [ $prc = 3 ] && ck_nodisplay "the display session has no usable output (screen off or not connected?): see probe lines above"
+  [ $prc = 0 ] || ck_fail "display/Vulkan probe rc $prc (see probe lines above)"
+  echo "launcher-check OK"
+  exit 0
+fi
+
+if [ $APPIMAGE_KIND = 1 ]; then
+  # appimage kind: the game alone (its own data root and log); the AppImage runtime forwards signals and the exit code
+  [ -x "$EXE" ] || { say "missing $EXE"; exit 127; }
+  exec "$EXE" "${PORTARG[@]}" "$@"
+fi
+if [ "$L_KIND" = bench ]; then
+  # bench kind: the generated values above (EXE, GAME_LOG, GPU, display) + the bench body (nxglue-ops bench/board/<body>),
+  # which keeps its own logging (bench-lib.sh). The body reads LAUNCH_EXE / LAUNCH_GAME_LOG instead of guessing paths.
+  export LAUNCH_EXE=$EXE LAUNCH_GAME_LOG=$GAME_LOG LAUNCH_GAME_LOG_REL=$L_GAME_LOG   # (_REL: under a scratch data root)
+  # ---- bench body (generated from nxglue-ops; do not edit here) ----
+@@BENCH_BODY@@
+  # ---- end of bench body ----
+  exit $?
+fi
+
+# ---- logs: this launcher's output per run under the data's logs/, newest $L_KEEP_LOGS kept; board ES users read gamedir/log.txt ----
+mkdir -p "$DATA/logs"
+RUNID=$L_TAG-$(date +%m%d-%H%M%S)
+LLOG=$DATA/logs/launch-$RUNID.txt
+if [ "$OS" != desktop ]; then exec > >(tee "$GAMEDIR/log.txt" "$LLOG") 2>&1; else exec > >(tee "$LLOG") 2>&1; fi
+ls -t "$DATA"/logs/launch-"$L_TAG"-*.txt 2>/dev/null | tail -n +"$((L_KEEP_LOGS + 1))" | xargs -r rm -f
+say "launcher log $LLOG; game log $GAME_LOG"
+
+# ---- run ----
+GPTK_PID=""; GAME_PID=""
+# kill_pid_tree PID: TERM a process and the children it started, by PID only (gptokeyb forks; no pattern kills)
+kill_pid_tree() {
+  local pid=$1 s line rest c
+  [ -n "$pid" ] && [ -d "/proc/$pid" ] || return 0
+  for s in /proc/[0-9]*/stat; do
+    read -r line < "$s" 2>/dev/null || continue
+    rest=${line##*) }; set -- $rest
+    [ "$2" = "$pid" ] && { c=${s#/proc/}; kill -TERM "${c%/stat}" 2>/dev/null; }
+  done
+  kill -TERM "$pid" 2>/dev/null
+}
+cleanup() {
+  trap "" PIPE
+  [ -n "$GAME_PID" ] && [ -d "/proc/$GAME_PID" ] && { kill -TERM "$GAME_PID" 2>/dev/null; wait "$GAME_PID" 2>/dev/null; }
+  [ -n "$GPTK_PID" ] && { kill_pid_tree "$GPTK_PID"; wait "$GPTK_PID" 2>/dev/null; GPTK_PID=""; }
+}
+trap cleanup EXIT; trap 'exit 143' TERM; trap 'exit 130' INT; trap 'exit 129' HUP
+[ -x "$EXE" ] || { say "missing $EXE"; exit 127; }
+# per-OS driver pipeline caches (portenv.sh per_os_cache: a cache built by another OS's driver is set aside, not loaded)
+if [ "$OS" != desktop ] && [ -n "$L_CACHES" ] && command -v per_os_cache >/dev/null 2>&1; then per_os_cache "$DATA/cache" $L_CACHES; fi
+[ "$L_CORE_DUMPS" = yes ] && ulimit -c unlimited 2>/dev/null
+if [ "$OS" != desktop ] && [ -n "${GPTOKEYB:-}" ] && [ "$L_KIND" = play ]; then $GPTOKEYB "$L_EXE" & GPTK_PID=$!; fi
+cd "$DATA" || exit 2
+RUN=("$EXE" "${PORTARG[@]}" --data-root "$DATA"); [ -n "$L_ARG" ] && RUN+=("$L_ARG"); RUN+=("$@")
+"${RUN[@]}" &
+GAME_PID=$!
+wait "$GAME_PID"; RC=$?; GAME_PID=""
+say "$L_EXE exit code $RC"
+exit "$RC"

@@ -1,0 +1,7 @@
+# fixture patches (f08_sys_misc.nso)
+
+e0bf885993b0b6b4	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+e0bf885993b0b6b4	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+e0bf885993b0b6b4	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+e0bf885993b0b6b4	0x7000000064	0xb4000040	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

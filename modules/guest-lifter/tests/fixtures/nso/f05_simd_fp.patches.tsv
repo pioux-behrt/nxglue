@@ -1,0 +1,6 @@
+# fixture patches (f05_simd_fp.nso)
+
+eb96222b0c4312b1	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+eb96222b0c4312b1	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+eb96222b0c4312b1	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+0000000000000000	0x10	-	not this build

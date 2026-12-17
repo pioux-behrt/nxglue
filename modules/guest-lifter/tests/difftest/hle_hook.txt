@@ -1,0 +1,2 @@
+# tests/difftest: the fixture function d07_hle replaces with a host body (gen.py --hle; NCE replace hook)
+d07_hook_target

@@ -1,0 +1,4 @@
+// core/port/windows/nxglue.rc: the resources of nxglue.exe (the app link of a Windows SDK bundle, mk/nxglue-port.mk).
+// SPDX-License-Identifier: MIT
+// 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID, 24 = RT_MANIFEST (numbers: no Windows header needed)
+1 24 "nxglue.manifest"

@@ -1,0 +1,6 @@
+# fixture patches (f09_cold_giant.nso)
+
+bf6da1af0167823c	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+bf6da1af0167823c	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+bf6da1af0167823c	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+0000000000000000	0x10	-	not this build

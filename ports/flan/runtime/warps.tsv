@@ -1,0 +1,16 @@
+# Petrified Jelly (flan) level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own
+# labels and the backend's point (one of the game's own level entries, runtime/flan_warp.c: the game's level lookup and
+# its gameplay restart); the backend reports the entry on arrival. The game restarts gameplay in that level (from the
+# title or in play). The backend reads the first 110 entries of the game list (cases 1-8): later floors need it widened.
+#build_id	79e5950ffa85acf6
+#id	label	point	scene	needs	help
+lobby	Lobby	Hotel_Case_01_02__Lobby	Hotel_Case_01_02__Lobby	-	Lobby: gameplay restarts there (the game's own level entry)
+guest_rooms	Guest rooms	Hotel_Case_02_1__Guest_Rooms	Hotel_Case_02_1__Guest_Rooms	-	Guest rooms: gameplay restarts there (the game's own level entry)
+mall	Shopping floor	Hotel_Case_03_1__Mall	Hotel_Case_03_1__Mall	-	Shopping floor: gameplay restarts there (the game's own level entry)
+restaurant	Restaurant	Hotel_Case_04_2__Restaurant	Hotel_Case_04_2__Restaurant	-	Restaurant: gameplay restarts there (the game's own level entry)
+concert_hall	Concert hall	Hotel_Case_05_01__Concert_Hall	Hotel_Case_05_01__Concert_Hall	-	Concert hall: gameplay restarts there (the game's own level entry)
+concert_boss	Concert hall, stage fight	Hotel_Case_05_08__Concert_Hall___Pianist_Main	Hotel_Case_05_08__Concert_Hall___Pianist_Main	-	Concert hall, stage fight: gameplay restarts there (the game's own level entry)
+castle	Castle floor	Hotel_Case_06_1__Castle	Hotel_Case_06_1__Castle	-	Castle floor: gameplay restarts there (the game's own level entry)
+castle_dragon	Castle floor, dragon room	Hotel_Case_06_6__Castle_DragonRoom	Hotel_Case_06_6__Castle_DragonRoom	-	Castle floor, dragon room: gameplay restarts there (the game's own level entry)
+gardens	Garden floor	Hotel_Case_07_03__Gardens	Hotel_Case_07_03__Gardens	-	Garden floor: gameplay restarts there (the game's own level entry)
+studio	Film studio	Hotel_Case_08_01__Start_of_Studio_Case	Hotel_Case_08_01__Start_of_Studio_Case	-	Film studio: gameplay restarts there (the game's own level entry)

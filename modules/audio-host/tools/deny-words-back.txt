@@ -1,0 +1,24 @@
+# tools/deny-words-back.txt: words that may not appear under src/back (make seam-check): outputs know streams, not consoles.
+# effects, sinks and codecs, never a console, its services, its memory model or a game. Whole words, case-sensitive;
+# "re:" lines are patterns. Lines starting with '#' are comments.
+# console services and IPC shapes
+audren
+audout
+audin
+hwopus
+IAudioRenderer
+IAudioOut
+IAudioDevice
+IHardwareOpusDecoder
+Horizon
+HIPC
+CMIF
+svc
+nn
+Nintendo
+Switch
+guest
+Guest
+re:REV[0-9]+
+re:nn::[A-Za-z_]+
+# games and ports (profile values carry game behaviour): a private overlay list ($NXGLUE_DENY_OVERLAY/audio-host/<this file name>)

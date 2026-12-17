@@ -1,0 +1,5 @@
+# settings: x.ini
+[gfx]  # port
+movie_audio                  = 1              # ini; player, game
+movie_audio                  = 0              # ini; player, game
+MovieAudio                   = 0              # ini; player, game

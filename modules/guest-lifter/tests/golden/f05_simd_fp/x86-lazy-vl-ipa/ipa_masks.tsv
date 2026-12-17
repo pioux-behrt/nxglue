@@ -1,0 +1,2 @@
+# address	may-read before write	may-write	must-write (guest registers, through direct calls; * = all)
+7000000010	x1,v0-v1	x0,x2,v0-v6	x0,x2

@@ -1,0 +1,3 @@
+# copy to ~/.config/sdkmap/ports.tsv (or set SDKMAP_PORTS). Tab-separated: port, dump module folder (main, sdk, ...),
+# sdkbind.local dir of a build (or -), port source dir with the IPC service handlers (or -). Paths: local only.
+# example	~/example-game/exefs	~/example/build/sdkbind.local	~/example/src/runtime/services

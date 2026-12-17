@@ -1,0 +1,7 @@
+# fixture patches (c01_crash.nso)
+
+6701466fe5484a4f	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+6701466fe5484a4f	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+6701466fe5484a4f	0x7000000024	-	{ c->x[30] = 0x7000000028ull; ${fname 0x7000000010}(c); }  /* patched bl */
+6701466fe5484a4f	0x7000000028	-	/* 0x7000000028: patched out ($$) */
+0000000000000000	0x10	-	not this build

@@ -1,0 +1,17 @@
+# src/back/profiles.tsv: the output profile table (compiled in: the Makefile turns it into build/gen/profiles.inc).
+# Rows match device facts; "*" matches anything; the most specific row wins (most fields named; a tie: the later row).
+# Knobs: api ("sdl" = SDL's own driver order, "sdl:<list>" = these SDL drivers in order, "null"), period (requested
+# device period, frames at 48 kHz; 0 = the device's own; with audio_latency = auto it is the fallback when the
+# calibration finds no stable period, and what low / safe start from), target (queue target frames; 0 = the front's
+# rule, 2 periods + 1 block), grow (1 = one period step up on runtime underruns, saved), extra_ms (added to the target).
+# No port names. Board names only in the note column. Seeded from the AH1 census (2026-11-19).
+# os	id	soc	server	transport	api	period	target	grow	extra_ms	note
+*	*	*	*	*	sdl	0	0	1	0	default: SDL's own driver order (WASAPI, CoreAudio, AAudio)
+linux	*	*	*	*	sdl:pipewire,pulseaudio	1024	0	1	0	Linux: never SDL's alsa driver (it bypasses the server; 44100 on every board read)
+linux	*	*	pipewire	*	sdl:pipewire,pulseaudio	1024	0	1	0	PipeWire 48000 / quantum 1024, min 32 max 2048 (RK3588 boards, x86 desktops)
+linux	*	*	pulseaudio	*	sdl:pipewire,pulseaudio	1024	0	1	0	PulseAudio (or pipewire-pulse when the native socket is missing)
+linux	*	*	*	dummy	sdl:pipewire,pulseaudio	1024	0	0	0	a server's dummy sink (no hardware output; one QCS6490 board's default): nothing to calibrate
+*	*	*	*	bluetooth	sdl	0	0	1	40	Bluetooth: extra queue for the link (not exercised on any board yet)
+linux	*	*	*	bluetooth	sdl:pipewire,pulseaudio	1024	0	1	40	Bluetooth on Linux
+*	*	*	*	network	sdl	0	0	1	60	a network sink (AirPlay / RAOP: one x86 desktop's default): extra queue
+linux	*	*	*	network	sdl:pipewire,pulseaudio	1024	0	1	60	a network sink on Linux

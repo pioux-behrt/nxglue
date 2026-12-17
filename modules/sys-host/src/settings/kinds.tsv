@@ -1,0 +1,38 @@
+# sys-host settings kinds (owner 11-21 profile-consolidation step 1, C1): one row per src/settings/settings.tsv name.
+# kind: player (a menu / ini row the player sets) | profile (a game fact a port sets) | device (a driver default)
+#       | switch (an off switch or toggle of a landed behaviour) | tune (a size or budget) | diag (log, test, measurement).
+# A port default or nxglue.profile value is meant for player / profile / tune rows (tools/settings_kinds.py warns,
+# release 1). Seeded from the 11-20 audit (research/profile-consolidation-20261120.md Appendix A); rows added
+# since then were classified by name and are marked in the queue note. Check: make check row settings-kinds.
+# name	kind
+NXGLUE_DEBUG_TEST:strict	diag
+NXGLUE_FONT	player	since=2026-12-11	ref=proposals/multi/20261211-s2l-f1d.md
+NXGLUE_FONT_DIR	player
+NXGLUE_FONT_SOURCE	player
+NXGLUE_VOLUME	player
+NXGLUE_AUDIO_DEVICE	player
+NXGLUE_REVERB	player
+NXGLUE_MOVIE_AUDIO	player
+NXGLUE_GAME_LANGUAGE	player
+NXGLUE_REGION	player
+NXGLUE_SETUP_JOBS	player
+NXGLUE_BUTTON_PROMPTS	player
+NXGLUE_SAVE_BACKUPS	player
+NXGLUE_DEBUG_TEST:sysdata_standin	diag
+NXGLUE_DEBUG_TEST:sysdata_standin_ids	diag
+NXGLUE_DEBUG_TEST:irs	diag
+NXGLUE_AMIIBO_DIR	player
+NXGLUE_AMIIBO	player
+NXGLUE_AMIIBO_TAP	player
+NXGLUE_DEBUG_TEST:mods_tier	diag
+NXGLUE_MODS_DIR	player
+NXGLUE_DEBUG_TEST:mod_mem_watch	diag	since=2026-12-01	ref=proposals/core-rt/20261201-nxmod-mem.md	not-enum=a different switch from NXGLUE_DEBUG_TEST:mod_hooks: it gates polled reads (watch/hud), hooks gate the M4 registry; each own opt-in
+NXGLUE_DEBUG_TEST:mod_hooks	diag	since=2026-12-01	ref=proposals/core-rt/20261201-nxmod-mem.md	not-enum=a different switch from NXGLUE_DEBUG_TEST:mod_mem_watch: it gates the M4 hook registry (guest code hooks), not memory reads; each own opt-in
+NXGLUE_DEBUG_TEST:services	diag	since=2026-11-30	ref=proposals/sys-host/20261130-template-services.md
+NXGLUE_SAVE_DIR	player	since=2026-11-30	ref=proposals/sys-host/20261130-template-services.md
+NXGLUE_USER_NAME	player	since=2026-12-05	ref=proposals/sys-host/20261206-user-name.md (menu row, owner 12-06; was profile)
+NXGLUE_DEBUG_FACT:display_w	diag	since=2026-12-05	ref=proposals/sys-host/20261205-h2-lite.md
+NXGLUE_SYSDATA_DIR	player	since=2026-12-05	ref=proposals/sys-host/20261205-h2-lite.md
+SYSHOST_LOG_FILES	diag	since=2026-12-06	ref=proposals/sys-host/20261206-fs-open-hook.md
+NXGLUE_GOVERNOR	player	since=2026-12-12	ref=proposals/sys-host/20261212-ingame-governors.md
+NXGLUE_DEBUG_TEST:gov_root	diag	since=2026-12-12	ref=proposals/sys-host/20261212-ingame-governors.md

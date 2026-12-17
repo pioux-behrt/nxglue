@@ -1,0 +1,23 @@
+# Wound Up level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (a scene id of the game's own scene files, runtime/bloc_warp.c, written by hand one by one) and the scene
+# the backend reports on arrival (the same id). The game's own scene change request from the title menu (300 frames
+# after the title menu starts) loads that level.
+#build_id	37ce685a99f0bc0f
+#id	label	point	scene	needs	help
+w1_1	World 1 level 1	World01-01c	World01-01c	-	World 1, the first level (the standard bench level)
+w1_boss	World 1 boss	World01-DK	World01-DK	-	World 1, the boss level
+w2_1	World 2 level 1	World02-01c	World02-01c	-	World 2, the first level
+w2_boss	World 2 boss	World02-DK	World02-DK	-	World 2, the boss level
+w3_1	World 3 level 1	World03-01c	World03-01c	-	World 3, the first level
+w3_boss	World 3 boss	World03-DK	World03-DK	-	World 3, the boss level
+w4_1	World 4 level 1	World04-01c	World04-01c	-	World 4, the first level
+w4_boss	World 4 boss	World04-DK	World04-DK	-	World 4, the boss level
+w5_1	World 5 level 1	World05-01c	World05-01c	-	World 5, the first level
+w5_boss	World 5 boss	World05-DK	World05-DK	-	World 5, the boss level
+w6_1	World 6 level 1	World06-01c	World06-01c	-	World 6, the first level
+w6_boss	World 6 boss	World06-DK	World06-DK	-	World 6, the boss level
+w7_1	World 7 level 1	World07-01c	World07-01c	-	World 7, the first level
+w7_boss	World 7 boss	World07-DK	World07-DK	-	World 7, the boss level
+w8_1	World 8 level 1	World08-01c	World08-01c	-	World 8, the first level
+w8_boss	World 8 boss	World08-DK	World08-DK	-	World 8, the boss level
+final_stage	Final stage	WorldDK	WorldDK	-	The last world: a night rooftop stage

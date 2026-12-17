@@ -1,0 +1,26 @@
+# "served by" expectations for a estoc run (tools/served_by.sh of the nxglue monorepo; `make served-by-check LOG=<game.log>`).
+# Owner 11-20: "all library methods executed, never local copies in ports". Every service below is the library's: a
+# port copy that answers one instead fails the check (and core/rt's `[sm] WARN ... shadows provider` line fails it too).
+# Listed: only the services this port's x86 run log shows answered by sys-host (proposals/multi/20261210-served-by-all.md).
+# sys-host's platform layer (runtime/platform.h binds it), with this port's prefix
+line ^\[syshost\] platform layer: sys-host abi [0-9]+ \(prefix ESTOC,
+# the libraries' banners
+line ^\[syshost\] sys-host [0-9.]+ abi [0-9]+
+line ^\[inputhost\] input-host [0-9.]+ abi [0-9]+
+line ^\[gfx-host\] [0-9]
+# services answered by the library's sys-host provider in the run log
+service acc:u0 provider sys-host
+service aoc:u provider sys-host
+service apm provider sys-host
+service appletOE provider sys-host
+service audout:u provider sys-host
+service audren:u provider sys-host
+service fsp-srv provider sys-host
+service hid provider sys-host
+service lm provider sys-host
+service pctl provider sys-host
+service pctl:a provider sys-host
+service pctl:r provider sys-host
+service pctl:s provider sys-host
+service prepo:u provider sys-host
+service time:u provider sys-host

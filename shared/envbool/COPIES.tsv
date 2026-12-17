@@ -1,0 +1,6 @@
+# shared/envbool/COPIES.tsv: where tools/sync_shared.sh keeps byte-identical copies of the boolean-setting parser.
+# source (in shared/envbool)	copy (in a module)	state: synced | pending <sha256 of the copy as it is now>
+nxglue_envbool.h	modules/gfx-host/src/nvn/nxglue_envbool.h	synced
+nxglue_envbool.h	modules/sys-host/src/front/nxglue_envbool.h	synced
+nxglue_envbool.h	modules/audio-host/src/front/nxglue_envbool.h	synced
+nxglue_envbool.h	modules/audio-host/src/back/nxglue_envbool.h	synced

@@ -1,0 +1,6 @@
+# tools/ci/apt-packages.txt: the Ubuntu 24.04 runner packages release.yml and deps-check.yml install (build tools only)
+cmake ninja-build pkg-config zstd xz-utils curl make patch file binutils gcc g++ clang lld llvm python3
+libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxfixes-dev libxss-dev libxtst-dev libxrender-dev libdecor-0-dev
+libwayland-dev libwayland-bin wayland-protocols libxkbcommon-dev libdrm-dev libgbm-dev libasound2-dev libpulse-dev libudev-dev
+libpipewire-0.3-dev libdbus-1-dev libibus-1.0-dev libegl-dev libgles-dev libgl-dev
+libvulkan1 libvulkan-dev

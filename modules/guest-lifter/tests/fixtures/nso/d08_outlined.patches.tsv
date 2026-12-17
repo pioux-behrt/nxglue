@@ -1,0 +1,10 @@
+# fixture patches (d08_outlined.nso)
+
+b5164779b2acccbb	0x7000000024	-	/* 0x7000000024: patched out ($$) */
+b5164779b2acccbb	0x7000000038	-	/* 0x7000000038: patched out ($$) */
+b5164779b2acccbb	0x700000003c	-	/* 0x700000003c: patched out ($$) */
+b5164779b2acccbb	0x7000000044	-	{ c->x[30] = 0x7000000048ull; ${fname 0x700000002c}(c); }  /* patched bl */
+b5164779b2acccbb	0x7000000078	0x97fffff9	{ c->x[30] = 0x700000007cull; ${fname 0x700000005c}(c); }  /* patched bl */
+b5164779b2acccbb	0x7000000084	-	{ c->x[30] = 0x7000000088ull; ${fname 0x7000000064}(c); }  /* patched bl */
+b5164779b2acccbb	0x70000000ac	0x97ffffdb	{ c->x[30] = 0x70000000b0ull; ${fname 0x7000000018}(c); }  /* patched bl */
+0000000000000000	0x10	-	not this build

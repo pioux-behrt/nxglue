@@ -1,0 +1,5 @@
+# settings: x.ini
+[video]  # gfxhost
+fullscreen                   = 0              # default; player, display; env NXGLUE_FULLSCREEN
+[game]  # port
+movie_audio                  = 1              # ini; player, game; legacy

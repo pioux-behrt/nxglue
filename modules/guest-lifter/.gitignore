@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/build/
+*.tmp
+# local name tables (address tables from a dump): never committed
+libsig*.tsv
+llm*.tsv

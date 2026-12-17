@@ -1,0 +1,19 @@
+# Shadow Play level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend point <level>/<entry> (runtime/ombres_warp.c: the destination of the game's own opening level-jump command,
+# names as the level files use them, picked by hand one by one) and the level the backend reports on arrival. A pick
+# starts the game at that place with no input and no save file: play on a save you can spare.
+#build_id	9f221e1afa65ba54
+#id	label	point	scene	needs	help
+village	Home village	Field/F_SouthernVillage001_008	Field	-	Outside the hero's house (the standard bench point)
+home	Hero's house	LinkHouse/LinkHouse_001	LinkHouse	-	Inside the house
+castle_gate	Castle gate	Field/F_HyruleCastle001_001	Field	-	The castle town gate
+castle	Castle hall	HyruleCastle/HyruleCastle_001	HyruleCastle	-	The throne hall road inside the castle
+church	Chapel	Church/Church_001	Church	-	The chapel by the plains
+fog_forest	Fog forest	DekuTreeArea/DekuTreeArea_001Start	DekuTreeArea	-	The forest of the great tree
+lake	Lake	Field/F_HyruleLake_001	Field	-	The lake shore
+ranch	Ranch	Ranch/Ranch_001	Ranch	-	The ranch house
+mountain_town	Mountain town	GoronVillage/GoronVillage_001	GoronVillage	-	A house in the volcano town
+desert_palace	Desert palace	GerudoPalace/GerudoPalace_001	GerudoPalace	-	The desert town palace
+dungeon_1	Dungeon 1	L_Dungeon001/L_Dungeon001_001	L_Dungeon001	-	Dungeon 1 entrance
+dungeon_3	Dungeon 3	L_Dungeon003/L_Dungeon003_001	L_Dungeon003	-	Dungeon 3 entrance
+dungeon_5	Dungeon 5	L_Dungeon005/L_Dungeon005_001	L_Dungeon005	-	Dungeon 5 entrance

@@ -1,0 +1,170 @@
+#! lang=es status=draft reviewer=- reviewed=-
+%1$s Reverting in %2$d s	%1$s Revirtiendo en %2$d s	d	
+(%1$d-%2$d of %3$d)	(%1$d-%2$d de %3$d)	d	
+(after a restart and a game code rebuild)	(tras reiniciar y recompilar el código del juego)	d	
+(after a restart)	(tras reiniciar)	d	
+(not here)	(no aquí)	d	
+(peek: hidden while Y is held)	(vistazo: oculto mientras se mantiene Y)	d	
+* applies after a restart	* se aplica tras reiniciar	d	
+* applies after a restart  # also rebuilds game code	* se aplica tras reiniciar  # también recompila el código del juego	d	
++0.5	+0.5	d	
++1 (softer)	+1 (más suave)	d	
+-0.5	-0.5	d	
+-1 (sharper)	-1 (más nítido)	d	
+0 (default: the game's), sharper (-1) or sharp (-0.5): more detail and texture reads, soft (+0.5) or softer (+1): less (a number from the environment: that bias, -4 .. 4), added to the game's bias of the samplers the Anisotropic filtering row changes (linear, mipmapped, no compare) and clamped to the device's maxSamplerLodBias. Applied when a sampler is made, never per draw.	0 (por defecto: el del juego), más nítido (-1) o nítido (-0.5): se leen más detalles y textura; suave (+0.5) o más suave (+1): menos (un número del entorno: ese sesgo, -4 .. 4), sumado al sesgo del juego en los muestreadores que cambia la fila Filtrado anisotrópico (lineales, con mipmaps, sin comparación) y limitado al maxSamplerLodBias del dispositivo. Se aplica al crear un muestreador, nunca en cada dibujo.	d	
+1 (default) or 0 for a window. Stored only: the window is the port's, which reads the stored value (its aggregator's video.fullscreen, or the list's get) before it opens the window; the port's own window / hidden test switches still win.	1 (por defecto) o 0 para ventana. Solo se guarda: la ventana es del port, que lee el valor guardado (el video.fullscreen de su agregador, o el get de la lista) antes de abrir la ventana; los interruptores propios de ventana / de prueba ocultos del port siguen mandando.	d	
+1 (default: the game's sizes), 0.5 (half: potato) or 2 (double: ultra; any of 0.25 .. 4 from the environment). Depth targets the game makes at power-of-two sizes of 1024 or more on both axes (2D or 2D array, one sample, NVN's render-target flag; NXGLUE_DEBUG_TEST:shadow_targets replaces the size rule) are allocated and drawn at that scale, with their passes' viewports and scissors scaled; a colour target of the same size drawn with one joins it. Targets past the device's maxImageDimension2D stay as they are.	1 (por defecto: los tamaños del juego), 0.5 (mitad: patata) o 2 (doble: ultra; cualquier valor de 0.25 .. 4 desde el entorno). Los destinos de profundidad que el juego crea con tamaños potencia de dos de 1024 o más en ambos ejes (2D o matriz 2D, una muestra, indicador de destino de render de NVN; NXGLUE_DEBUG_TEST:shadow_targets sustituye la regla de tamaño) se reservan y dibujan a esa escala, con los viewports y scissors de sus pasadas escalados; un destino de color del mismo tamaño dibujado junto con uno se une a él. Los destinos que superan el maxImageDimension2D del dispositivo se quedan como están.	d	
+1080p	1080p	d	
+120 fps	120 fps	d	
+1440p	1440p	d	
+16x	16x	d	
+2160p	2160p	d	
+25% of display	25% de la pantalla	d	
+2x	2x	d	
+30 fps	30 fps	d	
+3240p	3240p	d	
+40 fps	40 fps	d	
+4320p	4320p	d	
+45 fps	45 fps	d	
+4x	4x	d	
+50% of display	50% de la pantalla	d	
+540p	540p	d	
+60 fps	60 fps	d	
+720p	720p	d	
+75% of display	75% de la pantalla	d	
+8x	8x	d	
+; restart needed:	; hace falta reiniciar:	d	
+> Advanced	> Avanzado	d	
+A keep  B revert	A conservar  B revertir	d	
+Adaptive	Adaptativo	d	
+Adaptive performance	Rendimiento adaptativo	d	
+Advanced	Avanzado	d	
+All three	Los tres	d	
+Always	Siempre	d	
+Anisotropic filtering	Filtrado anisotrópico	d	
+Anti-aliasing	Suavizado de bordes	d	
+Auto	Auto	d	
+Auto (%1$s)	Auto (%1$s)	d	
+Auto: %1$s	Auto: %1$s	d	
+Auto: %1$s (skips %2$s: known bad here)	Auto: %1$s (omite %2$s: falla aquí)	d	
+BC1-BC7 textures decoded on the CPU on upload (bcdec) into RGBA8 / R8 / RG8 (SNORM for signed BC4 / BC5) / RGBA16F (BC6H) images: auto (default) only where the device cannot sample the BC format; force: every BC texture (tests on BC GPUs); off: never (an unsupported BC format stays empty). Copies of decoded textures back to a buffer give the guest's blocks from guest memory while no GPU copy wrote the texture, otherwise they are skipped (no re-encode).	Texturas BC1-BC7 decodificadas en la CPU al subirlas (bcdec) a imágenes RGBA8 / R8 / RG8 (SNORM para BC4 / BC5 con signo) / RGBA16F (BC6H): auto (por defecto) solo donde el dispositivo no puede muestrear el formato BC; force: todas las texturas BC (pruebas en GPU con BC); off: nunca (un formato BC no compatible queda vacío). Las copias de texturas decodificadas a un búfer devuelven los bloques de la memoria del invitado mientras ninguna copia de GPU haya escrito la textura; si no, se omiten (sin recodificar).	d	
+Back + Start	Back + Start	d	
+Bilinear	Bilineal	d	
+Bottom left	Abajo izquierda	d	
+Bottom right	Abajo derecha	d	
+By resolution	Seguir resolución	d	
+CPU GHz	CPU GHz	d	
+CPU boost while playing	Impulso de CPU al jugar	d	
+Console	Consola	d	
+Console size	Tamaño de consola	d	
+Controls	Controles	d	
+Debug	Depuración	d	
+Decode BC textures	Decodificar texturas BC	d	
+Display	Pantalla	d	
+Double	Doble	d	
+Ends the game. Press A twice.	Cierra el juego. Pulsa A dos veces.	d	
+FPS	FPS	d	
+FSR 1	FSR 1	d	
+Fast	Rápido	d	
+Favor frame rate	Priorizar fluidez	d	
+Favor resolution	Priorizar resolución	d	
+Follow game	Seguir al juego	d	
+Frame rate	Tasa de fotogramas	d	
+Frame time	Tiempo de fotograma	d	
+Full	Completo	d	
+Fullscreen	Pantalla completa	d	
+GPU	GPU	d	
+GPU MHz	GPU MHz	d	
+GPU heap MB	Heap GPU MB	d	
+Game	Juego	d	
+Game detail size	Tamaño de detalle	d	
+Game's dynamic resolution	Res. dinám. juego	ds	
+Game's dynamic resolution	Resolución dinámica del juego	d	
+HUD corner	Esquina del HUD	d	
+HUD game thread	Hilo del juego (HUD)	d	
+Half	Mitad	d	
+Heavy scene size	Tamaño de escena pesada	d	
+Help: %1$s	Ayuda: %1$s	d	
+Hold Start	Mantener Start	d	
+Keep %1$s: %2$s?	¿Conservar %1$s: %2$s?	d	
+L/R tabs  A apply  B back  hold Y peek	L/R pestañas  A aplicar  B atrás  Y vistazo	d	
+L/R tabs  A apply  B close  hold Y peek	L/R pestañas  A aplicar  B cerrar  Y vistazo	d	
+L3 + R3, Hold Start	L3 + R3, mantener Start	d	
+L3 + R3, Hold Start	L3+R3, Start	ds	
+Large	Grande	d	
+Locked: %1$s	Bloqueado: %1$s	d	
+Locked: set by %1$s	Bloqueado: fijado por %1$s	d	
+Locked: set on the command line	Bloqueado: fijado en la línea de comandos	d	
+Match display	Igualar pantalla	d	
+Medium	Medio	d	
+Menu button	Botón del menú	d	
+Menu language	Idioma del menú	d	
+More settings for this page.	Más ajustes de esta página.	d	
+Native	Nativo	d	
+Never	Nunca	d	
+Off	No	d	
+On	Sí	d	
+Overlay size	Tamaño del overlay	d	
+Performance	Rendimiento	d	
+Performance overlay (HUD)	Overlay de rendimiento (HUD)	d	
+Performance overlay (HUD)	Overlay rend.	ds	
+Press again to confirm	Pulsa otra vez para confirmar	d	
+Press again to confirm	¿Confirmar?	ds	
+Quit game	Salir del juego	d	
+Render skip	Omitir renderizado	d	
+Resolution	Resolución	d	
+Restart needed: %1$s	Hace falta reiniciar: %1$s	d	
+Restart to apply: %1$s	Reinicia para aplicar: %1$s	d	
+Restore defaults	Restaurar valores	d	
+Reverting in %1$d s	Revirtiendo en %1$d s	d	
+SMAA	SMAA	d	
+Safe	Seguro	d	
+Saved: %1$s (not here)	Guardado: %1$s (no aquí)	d	
+Sets this tab's settings back to their defaults. Press A twice.	Restablece los ajustes de esta página a sus valores por defecto. Pulsa A dos veces.	d	
+Shadow map size	Tamaño del shadow map	d	
+Small	Pequeño	d	
+Standard	Estándar	d	
+Start hold time	Tiempo de pulsación Start	d	
+Stick deadzone	Zona muerta de sticks	d	
+System	Sistema	d	
+Texture LOD bias	Sesgo LOD de texturas	d	
+Top left	Arriba izquierda	d	
+Top right	Arriba derecha	d	
+Unlocked	Sin límite	d	
+Upscaler	Reescalador	d	
+Vsync	Vsync	d	
+Vsync %1$s is known bad here (Auto avoids it)	Vsync %1$s falla aquí (Auto lo evita)	d	
+Vsync %1$s is not offered: %2$s in use	Vsync %1$s no disponible: se usa %2$s	d	
+Vsync here: %1$s	Vsync aquí: %1$s	d	
+Vsync here: %1$s (no %2$s)	Vsync aquí: %1$s (sin %2$s)	d	
+\# applies after a restart that rebuilds the game code	\# se aplica tras un reinicio que recompila el código del juego	d	
+a discrete GPU before an integrated one before the rest, the lowest index first, that the library can use (Vulkan 1.3, or 1.2 with the 1.3 extensions) with a presenting queue. Every device and the choice with its reason are logged ("[vk] gpu", "[vk] chosen gpu"). Wins over the menu's GPU row (audience: user; Display page, restart only, shown when there are two devices or more and the port binds it to its own ini key, saved as the device name; the row is then locked).	una GPU dedicada antes que una integrada antes que el resto, el índice más bajo primero, que la biblioteca pueda usar (Vulkan 1.3, o 1.2 con las extensiones de 1.3) con una cola de presentación. Cada dispositivo y la elección con su motivo se registran en el log ("[vk] gpu", "[vk] chosen gpu"). Tiene prioridad sobre la fila GPU del menú (público: usuario; página Pantalla, solo al reiniciar, visible con dos dispositivos o más y cuando el port la enlaza a su propia clave del ini, guardada como nombre del dispositivo; entonces la fila queda bloqueada).	d	
+a part of the thread's name (as the port names it, PORT-BASELINE item 5); empty = the heaviest guest thread that is not the library's.	parte del nombre del hilo (tal como lo nombra el port, PORT-BASELINE punto 5); vacío = el hilo invitado más pesado que no sea de la biblioteca.	d	
+auto (default) on desktop Linux only (not ROCKNIX, Batocera, the Steam Deck, on battery or without a session D-Bus): Feral GameMode RegisterGame if it is there, else a power-profiles-daemon / tuned-ppd HoldProfile(performance), released at exit (and by the daemon when the process ends); off: never. One [perf-hold] log line names the method. No-op elsewhere.	auto (por defecto) solo en Linux de escritorio (no en ROCKNIX, Batocera, Steam Deck, con batería o sin D-Bus de sesión): RegisterGame de Feral GameMode si está, si no un HoldProfile(performance) de power-profiles-daemon / tuned-ppd, liberado al salir (y por el demonio al terminar el proceso); off: nunca. Una línea de log [perf-hold] indica el método. Sin efecto en otros sistemas.	d	
+auto (default: the display's refresh rate where the port's timing class allows it, stepping down one even divisor of the refresh at a time while the GPU can't keep up and back up after a long stable spell), native (the game's own rate, from its present interval), 30, 40, 45, 60, 120 (that rate, at most the display's refresh; the menu offers only rates up to the refresh) or unlocked (no wait but a 2 ms floor). Only for a port that declared GFXHOST_FR_LIBRARY_PACES (gfxhost_frame_rate_declare) with a time-based or mixed class: there it is the one frame-rate row and replaces the Frame rate cap row (a stored fps_cap is read as fps_target until fps_target is stored); otherwise hidden and the port paces itself.	auto (por defecto: la tasa de refresco de la pantalla donde la clase de ritmo del port lo permita, bajando un divisor par de la tasa cada vez que la GPU no da abasto y subiendo de nuevo tras un largo periodo estable), native (el ritmo propio del juego, según su intervalo de presentación), 30, 40, 45, 60, 120 (esa tasa, como máximo la de la pantalla; el menú solo ofrece tasas hasta la tasa de refresco) o unlocked (sin espera salvo un mínimo de 2 ms). Solo para un port que declaró GFXHOST_FR_LIBRARY_PACES (gfxhost_frame_rate_declare) con una clase basada en tiempo o mixta: entonces es la única fila de tasa de fotogramas y sustituye la fila Límite de fotogramas (un fps_cap guardado se lee como fps_target hasta que se guarde fps_target); si no, queda oculta y el port marca su propio ritmo.	d	
+auto, fifo (on), fifo_relaxed (adaptive), mailbox (fast) or immediate (off). auto: mailbox, then fifo_relaxed, then fifo, skipping modes known bad on this system (ROCKNIX Weston + libmali: fifo ~1 fps), then immediate if nothing else; a mode the surface does not offer gets auto's pick. Unset: the Vsync row's value (the port saves it), default auto; fifo with frame interpolation.	auto, fifo (on), fifo_relaxed (adaptive), mailbox (fast) o immediate (off). auto: mailbox, luego fifo_relaxed, luego fifo, omitiendo los modos que se sabe que fallan en este sistema (ROCKNIX Weston + libmali: fifo ~1 fps), luego immediate si no hay otro; un modo que la superficie no ofrece recibe la elección de auto. Sin definir: el valor de la fila Vsync (el port lo guarda), por defecto auto; fifo con interpolación de fotogramas.	d	
+cache hits	aciertos caché	d	
+could not start the build thread	no se pudo iniciar el hilo de compilación	d	
+each choice names the scene lines the player gets (CONTRACTS 1.29). auto (the default): the device default, Console on integrated GPUs and boards, Match display on discrete ones (the menu shows which); console: the game's docked size scaled so its UI fills the window (the v0.2.x match picture); display: the scene at the window's own lines (Match display; the v0.2.x text match from the ini or a port default is migrated once to auto, from the env or menu it is Match display); 75%, 50% or 25% of the window; 540p..4320p fixed lines (1x..8x: N x 1080 lines); dynamic (the v0.2.x choice) loads as auto with Adaptive performance's render scale lever on (NXGLUE_ADAPTIVE, logged once). The library splits the lines into the game size (the port's GFXHOST_GAME_SIZES ladder) and its own scale, so the two never multiply. Set, it wins over the port's GFXHOST_OPT_RES_MODE; a port that fetches the settings lists hands the value to the library (CONTRACTS 1.20).	cada opción indica las líneas de escena que recibe el jugador (CONTRACTS 1.29). auto (por defecto): el valor por defecto del dispositivo, Consola en GPU integradas y placas, Igualar pantalla en las dedicadas (el menú muestra cuál); console: el tamaño docked del juego escalado para que su interfaz llene la ventana (la imagen de coincidencia de la v0.2.x); display: la escena con las líneas propias de la ventana (Igualar pantalla; la coincidencia de texto de la v0.2.x desde el ini o un valor del port se migra una vez a auto, desde el entorno o el menú es Igualar pantalla); 75%, 50% o 25% de la ventana; 540p..4320p líneas fijas (1x..8x: N x 1080 líneas); dynamic (la opción de la v0.2.x) se carga como auto con la palanca de escala de renderizado del Rendimiento adaptativo activada (NXGLUE_ADAPTIVE, registrado una vez). La biblioteca reparte las líneas entre el tamaño del juego (la escalera GFXHOST_GAME_SIZES del port) y su propia escala, de modo que nunca se multiplican. Si se define, manda sobre el GFXHOST_OPT_RES_MODE del port; un port que obtiene las listas de ajustes entrega el valor a la biblioteca (CONTRACTS 1.20).	d	
+fixed for now	fijo por ahora	d	
+fps (1%lo)	fps (1%baj)	d	
+frame ms	fotograma ms	d	
+game (default: the game's own value), off, or 2x / 4x / 8x / 16x (clamped to the device's maxSamplerAnisotropy; nothing changes without the samplerAnisotropy feature), for samplers that filter linearly through mip levels and do not compare; depth-compare (shadow) and nearest-filtered samplers keep the game's value. Applied when a sampler is made, never per draw.	game (por defecto: el valor del juego), off, o 2x / 4x / 8x / 16x (limitado al maxSamplerAnisotropy del dispositivo; no cambia nada sin la función samplerAnisotropy), para muestreadores que filtran linealmente entre niveles de mip y no comparan; los muestreadores de comparación de profundidad (sombras) y de filtro al más cercano conservan el valor del juego. Se aplica al crear un muestreador, nunca en cada dibujo.	d	
+game ms	juego ms	d	
+lock	bloqueo	d	
+off (default) or smaa. Set, it wins over the port's GFXHOST_OPT_ANTIALIAS.	off (por defecto) o smaa. Si se define, manda sobre el GFXHOST_OPT_ANTIALIAS del port.	d	
+off; fps = one line "60.0 fps"; frametime = a table of avg / p99 / max for frame ms, game-thread ms, render-thread ms and GPU ms, plus the fps average and 1% low and a (B) mark on the limiting row (GPU ms, game ms or render ms); full = that and draws / passes / flushes per frame, upload MB/s, feedback copies, shader compiles, texture counts (live, new/s, reused/s), RSS, Vulkan heap, render and output size, DRS and scaler state, driver, CPU GHz, GPU MHz and temperature (the last three from sysfs where present). full and frametime also draw a frame-time graph right of the timing rows (four lines: frame, game, render and GPU ms, coloured as the row labels, the frame line red where a frame is a spike; dashed limit lines at 16.7 and 33.3 ms). Drawn after the game image and before the port overlay; off costs one branch per present.	off; fps = una línea "60.0 fps"; frametime = una tabla de media / p99 / máx de fotograma ms, hilo del juego ms, hilo de render ms y GPU ms, más la media de fps y el 1% bajo y una marca (B) en la fila limitante (GPU ms, juego ms o render ms); full = eso y draws / pasadas / flushes por fotograma, MB/s subidos, copias de retorno, compilaciones de shaders, cuentas de texturas (vivas, nuevas/s, reutilizadas/s), RSS, heap de Vulkan, tamaños de render y salida, estado del DRS y del reescalador, driver, CPU GHz, GPU MHz y temperatura (los tres últimos de sysfs donde existan). full y frametime dibujan además una gráfica de tiempos de fotograma a la derecha de las filas de medición (cuatro líneas: fotograma, juego, render y GPU ms, coloreadas como las etiquetas de fila, la línea de fotograma en rojo donde hay un pico; líneas límite discontinuas en 16.7 y 33.3 ms). Se dibuja después de la imagen del juego y antes del overlay del port; off cuesta un salto por presentación.	d	
+one|Defaults restored: %1$d changed	Valores restablecidos: %1$d cambiado	d	
+other|Defaults restored: %1$d changed	Valores restablecidos: %1$d cambiados	d	
+render ms	render ms	d	
+small is the font ladder rung for the window height, medium one rung up, large two (beyond the top rung the top font at the next whole scale; the Overlay scale row can fix the scale); the in-game menu keeps height / 360.	small es el peldaño de la escalera de fuentes para la altura de la ventana, medium uno más, large dos (más allá del peldaño superior: la fuente superior a la siguiente escala entera; la fila Escala del overlay puede fijar la escala); el menú en juego conserva altura / 360.	d	
+temp C	temp C	d	
+tex live	tex vivas	d	
+tex new/s	tex nuevas/s	d	
+the build failed	la compilación falló	d	
+the build finished, but the game code is still missing or stale	la compilación terminó, pero el código del juego sigue ausente o desfasado	d	
+the language of the menu, the loading screen and the notices. Auto follows the OS language; a language whose text has not shipped yet shows English. The translations are unreviewed drafts so far.	el idioma del menú, de la pantalla de carga y de los avisos. Auto sigue el idioma del sistema; un idioma cuyo texto aún no se ha publicado muestra inglés. Por ahora las traducciones son borradores sin revisar.	d	
+top-left (library default). Order: the environment, then the player's choice (menu or ini), then the port's default (its profile), then the library default. Where the overlay and the notice stack (toasts) share a corner, the notices start beside the overlay box, clear of it.	arriba izquierda (valor de la biblioteca). Orden: el entorno, luego la elección del jugador (menú o ini), luego el valor por defecto del port (su perfil), luego el de la biblioteca. Cuando el overlay y la pila de avisos (toasts) comparten esquina, los avisos empiezan junto a la caja del overlay, sin taparla.	d	
+upload MB/s	subida MB/s	d	
+what gives first when frames do not fit. framerate (default, Favor frame rate): the render scale goes down first, to its floor (1/3 of the Resolution row's lines, never under 540 lines), then the frame rate one rung of the Frame rate row's Auto ladder (whose longer period lets the scale climb back); resolution (Favor resolution): the frame rate goes down first, to 30 fps (or native when lower), then the scale, then 20 fps where the port's timing allows; off: nothing moves (Frame rate = Auto stays at its top rung, the scale is the row's). Frames late with the GPU inside its budget (CPU-bound): the frame rate only, one note. The render scale lever runs only where the port enabled it (GFXHOST_ADAPTIVE_LEVERS) and the game's own dynamic resolution is off; the frame-rate lever only with Frame rate = Auto on a port the library paces. Benches pin it off (NXGLUE_ADAPTIVE=off).	qué cede primero cuando los fotogramas no caben. framerate (por defecto, Priorizar fluidez): primero baja la escala de renderizado, hasta su mínimo (1/3 de las líneas de la fila Resolución, nunca por debajo de 540 líneas), luego la tasa de fotogramas un peldaño de la escalera Auto de la fila Tasa de fotogramas (cuyo periodo más largo deja subir la escala de nuevo); resolution (Priorizar resolución): primero baja la tasa de fotogramas, hasta 30 fps (o native si es menor), luego la escala, luego 20 fps donde el ritmo del port lo permita; off: nada se mueve (Tasa de fotogramas = Auto se queda en su peldaño superior, la escala es la de la fila). Fotogramas tardíos con la GPU dentro de su presupuesto (limitado por CPU): solo la tasa de fotogramas, con un aviso. La palanca de escala de renderizado solo funciona donde el port la activó (GFXHOST_ADAPTIVE_LEVERS) y la resolución dinámica propia del juego está desactivada; la de tasa de fotogramas solo con Tasa de fotogramas = Auto en un port que la biblioteca marca. Los benchmarks la desactivan (NXGLUE_ADAPTIVE=off).	d	
+with a frame rate cap of 30 fps or less the game keeps its full tick rate and only one tick in floor(60 / cap) is drawn and presented (30 fps: 2, 20: 3, 15: 4); for games that step once per presented frame, which a cap otherwise slows down. off (default): nothing skipped; safe: strict (every input of a history target runs each tick); fast: small history targets (exposure, statistics) may read the last drawn tick's scene, about half the draws dropped. No cap or a cap above 30 (40, 45, 60: n would be 1): nothing skipped. Refused (one log line) while frame interpolation is on.	con un límite de fotogramas de 30 fps o menos el juego mantiene su frecuencia de ticks completa y solo se dibuja y presenta un tick de cada floor(60 / límite) (30 fps: 2, 20: 3, 15: 4); para juegos que avanzan un paso por fotograma presentado, algo que un límite ralentiza. off (por defecto): no se omite nada; safe: estricto (cada entrada de un destino de historial se ejecuta en cada tick); fast: los destinos de historial pequeños (exposición, estadísticas) pueden leer la escena del último tick dibujado, con aproximadamente la mitad de los dibujos suprimidos. Sin límite o con un límite superior a 30 (40, 45, 60: n sería 1): no se omite nada. Rechazado (una línea de log) mientras la interpolación de fotogramas esté activada.	d	

@@ -1,0 +1,12 @@
+|
+| Display  Graphics  [Audio]  Controls  Gameplay
+| Accessibility  About
+| ------------------------------------------------------
+>   Audio output                 Kopfh?rer ? USB
+|   Volume                       1.00
+|    = Kopfh?rer ? USB Audio Device with a very lon
+|
+| Restart to apply: *Language, #Frame skip
+| Help: A test row
+| L/R tabs  A apply  B close  hold Y peek
+|

@@ -1,0 +1,27 @@
+|
+| Display  Graphics  Audio  Controls  [Gameplay]
+| Accessibility  About
+| ------------------------------------------------------
+| (23-38 of 48)
+|   Row 16                       0
+|   Row 17                       0
+|   Row 18                       0
+|   Row 19                       0
+|   Row 20                       0
+|   Row 21                       0
+|   Row 22                       0
+|   Row 23                       0
+|   Row 24                       0
+|   Row 25                       0
+|   Row 26                       0
+|   Row 27                       0
+|   Row 28                       0
+|   Row 29                       0
+|   Row 30                       0
+>   Row 31                       0
+|
+| * applies after a restart
+| Restart to apply: *Language, #Frame skip
+| Help: A test row
+| L/R tabs  A apply  B close  hold Y peek
+|

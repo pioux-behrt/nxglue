@@ -1,0 +1,7 @@
+[vk] t=10.0 s frame 600 draws 12 passes 2
+[warp] armed: lv1 (entry 1:2 "LevelOne") from frame 0
+[warp] requested: lv1 (1:2) at frame 1450: test
+[warp] scene start: LevelOne at frame 1720
+[warp] scene changed: lv1 -> LevelOne at frame 1720 (requested at 1450): ok
+[route] arrived play scene=LevelOne frame=1720
+[vk] t=40.0 s frame 2400 draws 900 passes 14

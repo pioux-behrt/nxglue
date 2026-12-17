@@ -1,0 +1,7 @@
+# the C files tools/i18n_scan.sh reads for menu, HUD, toast and setup-screen text (relative to the module)
+src/nvn/menu.c
+src/nvn/hud_text.c
+src/nvn/toast.c
+src/nvn/setup.c
+src/nvn/vulkan/hud.c
+src/nvn/pass_classes.c

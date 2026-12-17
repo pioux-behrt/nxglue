@@ -1,0 +1,2 @@
+e1ce42874caeec6fbc15ac680721917fb518d609dd6a17e5a34edcb9ef05dec7  include/gfxhost.h declarations (gcc -fpreprocessed -dD -E -P | tr -s ' \n')
+28d5086400987a0ef681cf2f38572ea95a7705b19d8dd7b3cae711b8000ac967  include/gfxhost_entry.h declarations (gcc -fpreprocessed -dD -E -P | tr -s ' \n')

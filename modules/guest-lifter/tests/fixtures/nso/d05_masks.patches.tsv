@@ -1,0 +1,16 @@
+# fixture patches (d05_masks.nso)
+
+7a664ac82069739f	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+7a664ac82069739f	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+7a664ac82069739f	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+7a664ac82069739f	0x7000000024	-	{ c->x[30] = 0x7000000028ull; ${fname 0x7000000010}(c); }  /* patched bl */
+7a664ac82069739f	0x7000000038	0x36000040	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+7a664ac82069739f	0x7000000050	0x97fffffa	{ c->x[30] = 0x7000000054ull; ${fname 0x7000000038}(c); }  /* patched bl */
+7a664ac82069739f	0x7000000074	-	{ c->x[30] = 0x7000000078ull; ${fname 0x7000000060}(c); }  /* patched bl */
+7a664ac82069739f	0x700000008c	0x97fffff7	{ c->x[30] = 0x7000000090ull; ${fname 0x7000000068}(c); }  /* patched bl */
+7a664ac82069739f	0x70000000ac	0xb4000060	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+7a664ac82069739f	0x70000000c4	0xb4000060	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+7a664ac82069739f	0x70000000f8	0xb4000100	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+7a664ac82069739f	0x70000001e0	0x54ffff85	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+7a664ac82069739f	0x7000000248	0x36080061	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

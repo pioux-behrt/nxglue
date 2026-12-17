@@ -1,0 +1,75 @@
+# tools/deny-words.txt: words that may not appear anywhere under src/back/ (make seam-check). The Horizon front end
+# ships this list; a second front end would add its own. One word per line, matched case-sensitively as a whole word
+# (neighbours are not letters, digits or '_'). Lines starting with '#' are comments.
+# service names (the ports' SERVICE() registry and sub-objects)
+sm:
+audren
+audren:u
+audout
+audout:u
+audctl
+IAudioRenderer
+IAudioOut
+fsp-srv
+appletOE
+appletAE
+hid
+hid:sys
+npad
+Npad
+nifm
+bsd
+sfdnsres
+ldn
+pctl
+aoc:u
+acc:u0
+set:sys
+time:u
+time:s
+time:a
+apm
+caps:u
+nim:eca
+nfp
+swkbd
+vi:m
+# console, SDK and IPC shapes
+Horizon
+HIPC
+CMIF
+TIPC
+SFCI
+svc
+SVC
+nn::
+nn_
+nvn
+NVN
+Maxwell
+IpcReq
+IpcResp
+IpcBuf
+KSession
+Service
+SharedFont
+SharedFontType
+bfttf
+NintendoExt
+RomFS
+romfs
+ExeFS
+exefs
+NSO
+NRO
+NPDM
+Nintendo
+Switch
+# the library's public (Horizon-facing) API: the back end never sees it
+syshost.h
+SyshostReq
+SyshostResp
+SyshostHost
+SyshostInstance
+SyshostConfig
+syshost_service_open

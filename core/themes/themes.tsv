@@ -1,0 +1,6 @@
+# core/themes/themes.tsv: the theme asset rows (owner 11-28 two themes; 11-29 the AAA loading loop). The FILES are not in git:
+# they are staged outside the repo (a local assets folder, one subfolder per theme) and reach a private build only through
+# BUILDSLOT_SYNC / GAMERUN_SYNC, installed as <exe folder>/<file> (the library theme pack: ports supply no theme file). Nothing in the build installs or packages them yet; a
+# package / release step must refuse any row with licence_pending=1. Credits: core/themes/CREDITS.md.
+# theme	slot	file	sha256	bytes	licence_pending	fallback	reader
+aaa	loading	themes/aaa/loading-loop.webm	f3fa048d0582a700f2a386f19c0cf6695b4ae7a2a5974a947411eee9d3ccb9c5	4158336	1	pixel	core/binders/nxglue_setup.h (gfxhost_screen_theme picks it; syshost_paths_resource finds it; syshost_movie_loop_*, gfxhost_screen_bg_stream)

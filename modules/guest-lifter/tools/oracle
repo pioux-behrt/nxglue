@@ -1,0 +1,696 @@
+#!/usr/bin/env python3
+"""tools/oracle: the guest-lifter behaviour oracle, generator A vs generator B. SPDX-License-Identifier: MIT
+
+Judges a generator change (a refactor, a speed fix, a rewrite in another language) by behaviour instead of byte
+identity (docs/oracle.md). Three layers, one command:
+
+  oracle difftest  --gen-b G [--gen-a G] [-- difftest args]   per function: the fixtures lifted by A and by B, run on the
+                   same seeded states (tests/difftest --gen-b --ab-only; on aarch64 the @native arms make the real CPU
+                   the reference of B too)
+  oracle decisions --gen-b G [--gen-a G] [--nso F --base A [--arch a64|a32] [--gen-args '...']]
+                   the analysis decisions (function list and boundaries, jump tables, non-ABI set, register-local form,
+                   hot/cold split) dumped by both generators (--decisions) and compared as data (tools/oracle_decisions.py)
+                   on every fixture under three option sets, or on one module
+  oracle module    --gen-b G [--gen-a G] --port P --site S [--secs N] [--tag T] [--steps gen,build,run,compare] [--no-a2]
+                   a whole port: the port's own `make gen` with each generator (a GUESTLIFTER_PY shim), the decisions of
+                   every game module compared, the game built and run once per arm plus a second A run (the noise
+                   floor), then the SVC traces (core/rt trace_replay B for a core/rt port, the text trace otherwise) and
+                   the frames compared. B passes when it differs from A no more than A differs from itself.
+  oracle insn      --lift-b L [--lift-a L] [-- idiff args]   per instruction, a64 and a32: every sampled encoding lifted by
+                   lifter A and lifter B (the lift-one protocol, glgen lift-one), both compiled into one harness and run
+                   on the same seeded states (tests/oracle/idiff.py); the gate of a rewritten lifter before its generator
+  oracle difftest32 --gen-b G [--gen-a G]   per function, A32: the A32 C of A and B on the a32 fixtures against each
+                   other and against the AArch32 CPU (tests/difftest/difftest32.py; qemu-arm, or a board by DT_RUNNER_ARM)
+  oracle all       --gen-b G [--lift-b L] [--ports P,...] [--site S]   insn (when a lifter B is known) + difftest +
+                   difftest32 + decisions (+ module per port when --site is given)
+  oracle selftest  [--ports P,... --site S]   A vs A must pass, tests/oracle/broken_gen.sh must fail, on every layer run
+
+A lifter L is a guest-lifter tree (its glgen: `build/glgen-cpp lift-one`), a .py file or a command serving lift-one
+(`L --arch A --simd S`, JSON lines out). `all` without --lift-b uses G's own glgen lift-one when G is a tree (the broken
+generator's twin tests/oracle/broken_lift_one.py for selftest), else the insn layer is SKIPPED.
+A generator G is a guest-lifter tree (its glgen, build/glgen-cpp: a64, and `glgen a32`; tests/glgen_tree.py builds it
+with make first), a .py driver (run with --py) or a shell-quoted command; it takes glgen's arguments and writes glgen's
+files. No layer runs the Python generator or lifter (guestlifter/*.py). A .py file or a command learns the
+guest arch from GL_GUEST_ARCH (a64 | a32). It should write `--decisions FILE` (guestlifter/decisions.py schema); one
+that has no such option is detected (a tree or .py without the string) and its decisions layer is SKIPPED, not passed.
+Exit 0 = every layer run passed (or, for selftest, behaved as expected), 1 = a failure, 2 = a usage or setup error.
+Game modules, their generated code, traces and frames stay in the work folders: never commit them."""
+import argparse
+import json
+import os
+import re
+import shlex
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+TESTS = os.path.join(ROOT, 'tests')
+sys.path.insert(0, TESTS)
+sys.path.insert(0, HERE)
+import oracle_decisions  # noqa: E402
+import oracle_trace  # noqa: E402
+from glgen_tree import has_lift_one, is_tree, tree_glgen  # noqa: E402
+
+BROKEN = os.path.join(TESTS, 'oracle', 'broken_gen.sh')
+BROKEN_LIFT = os.path.join(TESTS, 'oracle', 'broken_lift_one.py')
+DEFAULT_PY = os.environ.get('GUESTLIFTER_PY') or next(
+    (p for p in (os.path.expanduser('~/nounicorn/venv-nouc/bin/python'),) if os.path.exists(p)), sys.executable)
+# fixture decisions: option sets every generator must agree on (a64; a32 has the struct form only)
+A64_SETS = [('mem', ['--simd', 'c']), ('lazy-vl', ['--simd', 'c', '--regs', 'lazy', '--vlocal']),
+            ('lazy-ipa-cold', ['--simd', 'c', '--regs', 'lazy', '--ipa-masks', '--cold-lines', '40'])]
+
+
+def tree_glgen(tree):
+    """A guest-lifter tree's glgen (its build/glgen-cpp, built when absent)."""
+    g = os.path.join(os.path.abspath(tree), 'build', 'glgen-cpp')
+    if not os.path.isfile(g):
+        r = subprocess.run(['make', '-s', '-C', os.path.abspath(tree), 'build/glgen-cpp'], stdin=subprocess.DEVNULL)
+        if r.returncode or not os.path.isfile(g):
+            sys.exit(f'oracle: could not build {g}')
+    return g
+
+
+class Gen:
+    """One generator spec, as commands per guest arch."""
+    def __init__(self, spec, py):
+        self.spec, self.py = spec, py
+        if os.path.isdir(spec):
+            d = os.path.abspath(spec)
+            g = tree_glgen(d)  # (the tree's glgen; never its Python generator)
+            self.cmd = {'a64': [g], 'a32': [g, 'a32']}
+            self.files = {}
+            self.dec = {'a64'}  # (glgen a64 writes --decisions; glgen a32 refuses it: its decisions layer is SKIPPED)
+            self.label = d
+        elif spec.endswith('.py') and os.path.isfile(spec):
+            p = os.path.abspath(spec)
+            self.cmd = {'a64': [py, p], 'a32': [py, p]}
+            self.files = {'a64': p, 'a32': p}
+            self.label = p
+        else:
+            self.cmd = {'a64': shlex.split(spec), 'a32': shlex.split(spec)}
+            self.files = {}
+            self.label = spec
+
+    def has_decisions(self, arch):
+        if getattr(self, 'dec', None) is not None:
+            return arch in self.dec
+        f = self.files.get(arch)
+        if not f:
+            return os.environ.get('ORACLE_DECISIONS', '1') != '0'  # (a command: assumed; ORACLE_DECISIONS=0 says no)
+        try:
+            return '--decisions' in open(f).read()
+        except OSError:
+            return False
+
+    def paths(self):
+        """Files and folders a build slot must copy (BUILDSLOT_SYNC)."""
+        if os.path.isdir(self.spec):
+            return [os.path.abspath(self.spec)]
+        out = [os.path.dirname(f) for f in set(self.files.values())]
+        if self.files and os.path.samefile(os.path.dirname(list(self.files.values())[0]), os.path.join(TESTS, 'oracle')):
+            out.append(ROOT)  # (broken_gen.sh runs this tree's glgen)
+        return out
+
+
+def run_gen(g, arch, nso, base, outdir, args, dec=None):
+    pp = os.environ.get('PYTHONPATH')
+    env = dict(os.environ, PYTHONPATH=os.path.join(TESTS, 'stubs') + (os.pathsep + pp if pp else ''), GL_GUEST_ARCH=arch)
+    extra = ['--decisions', dec] if dec and g.has_decisions(arch) else []
+    r = subprocess.run(g.cmd[arch] + ['main', nso, hex(base), outdir] + args + extra, env=env, capture_output=True,
+                       text=True, stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise RuntimeError(f'generator {g.label} ({arch}) {" ".join(args)}: rc {r.returncode}: {r.stderr[-1200:]}')
+    return bool(extra)
+
+
+def say(*a):
+    print(*a, flush=True)
+
+
+# ---------------------------------------------------------------- layer 1: difftest
+def cmd_difftest(o, gb=None):
+    gb = gb or o.gen_b
+    cmd = [o.py, os.path.join(TESTS, 'difftest', 'difftest.py'), '--py', o.py, '--gen-b', gb, '--ab-only']
+    if o.gen_a:
+        cmd += ['--gen-a', o.gen_a]
+    cmd += list(o.rest or [])
+    say(f'oracle difftest: {" ".join(shlex.quote(c) for c in cmd)}')
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    lines = r.stdout.splitlines()
+    for l in lines:
+        if re.match(r'^\S+~B\S*\s+vs ', l) or l.startswith(('difftest:', 'ERROR')) or (l.startswith('    ') and '~B' in l):
+            say('  ' + l)
+    if r.returncode not in (0, 1):
+        say(r.stderr[-1500:])
+    res = 'PASS' if r.returncode == 0 else 'FAIL'
+    say(f'oracle difftest: {res}')
+    return r.returncode == 0
+
+
+def lifter_for(o, gb):
+    """The lift-one lifter that goes with generator gb (None: unknown, the insn layer is skipped)."""
+    if o.lift_b:
+        return o.lift_b
+    if is_tree(gb):
+        if has_lift_one(gb):
+            return gb  # (its glgen lift-one)
+        say(f'oracle insn: generator B tree {gb} has no glgen lift-one (an older tree)')
+        return None
+    if os.path.isfile(gb) and os.path.abspath(gb) == BROKEN:
+        return BROKEN_LIFT
+    return None
+
+
+# ---------------------------------------------------------------- layer 0: per instruction (idiff)
+def cmd_insn(o, lb=None):
+    lb = lb or o.lift_b
+    if not lb:
+        say('oracle insn: SKIPPED (no lifter B: give --lift-b)')
+        return None
+    la = o.lift_a
+    if not la and o.gen_a and is_tree(o.gen_a):  # (lifter A = generator A's own glgen lift-one, not this tool's tree)
+        if not has_lift_one(o.gen_a):
+            say(f'oracle insn: SKIPPED (generator A tree {o.gen_a} has no glgen lift-one: give --lift-a)')
+            return None
+        la = o.gen_a
+    ok = True
+    for arch in ('a64', 'a32'):
+        cmd = [o.py, os.path.join(TESTS, 'oracle', 'idiff.py'), '--py', o.py, '--arch', arch, '--lift-b', lb]
+        if la:
+            cmd += ['--lift-a', la]
+        cmd += list(o.rest or []) if o.command == 'insn' else []
+        say(f'oracle insn: {" ".join(shlex.quote(c) for c in cmd)}')
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        for l in r.stdout.splitlines():
+            say('  ' + l)
+        if r.returncode not in (0, 1):
+            say(r.stderr[-1500:])
+        ok &= r.returncode == 0
+    say(f'oracle insn: {"PASS" if ok else "FAIL"}')
+    return ok
+
+
+# ---------------------------------------------------------------- layer 1b: A32 per function (difftest32)
+def cmd_difftest32(o, gb=None):
+    gb = gb or o.gen_b
+    cmd = [o.py, os.path.join(TESTS, 'difftest', 'difftest32.py'), '--py', o.py, '--gen-b', gb, '--ab-only']
+    if o.gen_a:
+        cmd += ['--gen-a', o.gen_a]
+    cmd += list(o.rest or []) if o.command == 'difftest32' else []
+    say(f'oracle difftest32: {" ".join(shlex.quote(c) for c in cmd)}')
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    for l in r.stdout.splitlines():
+        if '~B' in l or l.startswith(('difftest32:', '    ')):
+            say('  ' + l)
+    if r.returncode not in (0, 1):
+        say(r.stderr[-1500:])
+    say(f'oracle difftest32: {"PASS" if r.returncode == 0 else "FAIL"}')
+    return r.returncode == 0
+
+
+# ---------------------------------------------------------------- layer 2: decisions
+def fixture_units(work):
+    import mknso
+    import mknso32
+    fx = os.path.join(TESTS, 'fixtures')
+    units = []
+    for f in sorted(os.listdir(fx)):
+        if f[0] in 'fd' and f[1:3].isdigit() and f.endswith('.s'):
+            n = os.path.join(work, f[:-2] + '.nso')
+            mknso.build(os.path.join(fx, f), n)
+            units.append((f[:-2], 'a64', n, 0x7000000000))
+    a32 = os.path.join(fx, 'a32')
+    for f in sorted(os.listdir(a32)) if os.path.isdir(a32) else []:
+        if f.endswith('.s'):
+            n = os.path.join(work, 'a32-' + f[:-2] + '.nso')
+            try:
+                mknso32.build(os.path.join(a32, f), n)
+            except Exception as e:  # noqa: BLE001
+                say(f'  a32 fixture {f}: not built ({e}); skipped')
+                continue
+            units.append(('a32-' + f[:-2], 'a32', n, None))
+    return units
+
+
+def a32_base(nso):
+    """mknso32 images load at the address their tests use (tests/test_golden32.py)."""
+    t = open(os.path.join(TESTS, 'test_golden32.py')).read()
+    m = re.search(r'BASE\s*=\s*["\']?(0x[0-9a-fA-F]+)', t)
+    return int(m.group(1), 16) if m else 0x400000
+
+
+def cmd_decisions(o, gb=None):
+    ga, gb = Gen(o.gen_a or ROOT, o.py), Gen(gb or o.gen_b, o.py)
+    work = tempfile.mkdtemp(prefix='gl-oracle-dec-', dir=o.work_tmp)
+    bad = skipped = n = 0
+    try:
+        if o.nso:
+            arch = o.arch
+            units = [(os.path.basename(o.nso), arch, os.path.abspath(o.nso), o.base)]
+            sets = [('given', shlex.split(o.gen_args or ''))]
+        else:
+            units = fixture_units(work)
+            sets = None
+        for name, arch, nso, base in units:
+            if base is None:
+                base = a32_base(nso)
+            for sname, args in (sets or (A64_SETS if arch == 'a64' else [('mem', [])])):
+                if not ga.has_decisions(arch):
+                    skipped += 1
+                    say(f'  {name} [{sname}]: SKIPPED (generator A writes no {arch} --decisions)')
+                    continue
+                d = os.path.join(work, f'{name}-{sname}')
+                da, db = d + '-A.json', d + '-B.json'
+                run_gen(ga, arch, nso, base, d + '-A', args, da)
+                okb = run_gen(gb, arch, nso, base, d + '-B', args, db)
+                if not os.path.exists(da):
+                    raise RuntimeError(f'generator A ({ga.label}) wrote no decisions')
+                if not okb or not os.path.exists(db):
+                    skipped += 1
+                    say(f'  {name} [{sname}]: SKIPPED (generator B writes no --decisions)')
+                    continue
+                n += 1
+                lines = []
+                k = oracle_decisions.compare(oracle_decisions.load(da), oracle_decisions.load(db), out=lines.append)
+                if k:
+                    bad += 1
+                    say(f'  {name} [{sname}]: DIFF ({k} categories)')
+                    for l in lines:
+                        if 'DIFF' in l or l.startswith('    ') or 'option' in l:
+                            say('    ' + l)
+                elif o.v:
+                    say(f'  {name} [{sname}]: same')
+    finally:
+        if not o.keep:
+            shutil.rmtree(work, ignore_errors=True)
+        else:
+            say(f'oracle decisions: work kept in {work}')
+    res = 'FAIL' if bad else ('SKIPPED' if not n else 'PASS')
+    say(f'oracle decisions: {n} compared, {bad} differ, {skipped} skipped: {res}')
+    return None if res == 'SKIPPED' else not bad
+
+
+# ---------------------------------------------------------------- layer 3: whole-module runs
+def shim(path, g, py, decdir):
+    """GUESTLIFTER_PY stand-in for a port's `make gen`: gen.py / gen32.py calls go to generator g (+ --decisions)."""
+    lines = ['#!/bin/sh', f'# tools/oracle generator shim: {g.label}', 'case "$1" in',
+             '  */guestlifter/gen.py) A=a64;;', '  */guestlifter/a32/gen32.py) A=a32;;',
+             f'  *) exec {shlex.quote(py)} "$@";;', 'esac', 'shift', f'mkdir -p {shlex.quote(decdir)}']
+    for arch in ('a64', 'a32'):
+        dec = f' --decisions {shlex.quote(decdir)}/"$1".decisions.json' if g.has_decisions(arch) else ''
+        lines.append(f'[ $A = {arch} ] && GL_GUEST_ARCH={arch} exec {" ".join(shlex.quote(c) for c in g.cmd[arch])} "$@"{dec}')
+    lines.append('exit 2')
+    open(path, 'w').write('\n'.join(lines) + '\n')
+    os.chmod(path, 0o755)
+
+
+def site_call(o, *args, env=None, log=None):
+    cmd = [o.site, o.port] + [str(a) for a in args]
+    say(f'  site: {" ".join(cmd)}' + (f' > {log}' if log else ''))
+    with open(log, 'w') if log else open(os.devnull, 'w') as f:
+        r = subprocess.run(cmd, env=dict(os.environ, **(env or {})), stdout=f if log else subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True, stdin=subprocess.DEVNULL)
+    return r.returncode, (open(log).read() if log else r.stdout)
+
+
+def site_info(o):
+    rc, out = site_call(o, 'info')
+    if rc:
+        raise RuntimeError(f'site {o.site} {o.port} info: rc {rc}: {out[-500:]}')
+    return dict(l.split('=', 1) for l in out.splitlines() if '=' in l)
+
+
+# deterministic SVC classes (no timing in their count or order on one guest thread): memory 0x01-0x06, 0x2C/0x2D,
+# handle life cycle 0x08 (CreateThread) 0x09 (StartThread) 0x15 0x16 0x1F 0x45, GetInfo 0x29 (id 11 random)
+DET_SVC = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x08, 0x09, 0x15, 0x16, 0x1F, 0x29, 0x2C, 0x2D, 0x45}
+_DUMP_SVC = re.compile(r'^\s*[\d.]+ ms t(\d+)\s+svc ([0-9a-f]+) \(([0-9a-f]+) ([0-9a-f]+)')
+_DUMP_IPC = re.compile(r'^\s*[\d.]+ ms t(\d+)\s+ipc (\S+) type (\d+) cmd (\d+)')
+_TEXT_SVC = re.compile(r'\[svc\] ([0-9a-f]+)\(([0-9a-f]+), ([0-9a-f]+)')
+
+
+def trace_seqs(o, info, path):
+    """{thread: [event]} of the deterministic events, threads in order of first appearance (0 = host, dropped)."""
+    seqs = {}
+    if info.get('trace') == 'rt':
+        r = subprocess.run([info['trace_replay'], 'dump', path], capture_output=True, text=True, errors='replace')
+        for l in r.stdout.splitlines():
+            m = _DUMP_SVC.match(l)
+            if m:
+                t, imm, x1 = int(m.group(1)), int(m.group(2), 16), int(m.group(4), 16)
+                if t and imm in DET_SVC and not (imm == 0x29 and x1 == 11):
+                    seqs.setdefault(t, []).append(f'svc {imm:02x}')
+                continue
+            m = _DUMP_IPC.match(l)
+            if m and int(m.group(1)):
+                seqs.setdefault(int(m.group(1)), []).append(f'ipc {m.group(2)} {m.group(3)}/{m.group(4)}')
+    else:  # text trace "[svc] imm(x0, x1, ...)": one sequence (no thread ids)
+        for l in open(path, errors='replace'):
+            m = _TEXT_SVC.search(l)
+            if m:
+                imm, x1 = int(m.group(1), 16), int(m.group(3), 16)
+                if imm in DET_SVC and not (imm == 0x29 and x1 == 11):
+                    seqs.setdefault(1, []).append(f'svc {imm:02x}')
+    return list(seqs.values())
+
+
+def seq_diff(a, b):
+    """(diverging threads, compared events, thread count delta, first divergence text): each matched thread compared over
+    the shorter of its two sequences (a run is stopped at a wall-clock time, so one may simply be further on)."""
+    div, cmp_n, first = 0, 0, ''
+    for i, (p, q) in enumerate(zip(a, b)):
+        n = min(len(p), len(q))
+        k = next((j for j in range(n) if p[j] != q[j]), n)
+        cmp_n += k
+        if k < n:
+            div += 1
+            first = first or f'thread #{i} event {k}: {p[k]} vs {q[k]}'
+    return div, cmp_n, abs(len(a) - len(b)), first
+
+
+def png_luma(path):
+    """Mean luma per 8x8 block of an 8-bit RGB/RGBA PNG (no imaging library), as a flat list."""
+    d = open(path, 'rb').read()
+    if d[:8] != b'\x89PNG\r\n\x1a\n':
+        raise ValueError('not a PNG')
+    i, idat, w = 8, b'', None
+    while i < len(d):
+        n, typ = struct.unpack('>I4s', d[i:i + 8])
+        body = d[i + 8:i + 8 + n]
+        if typ == b'IHDR':
+            w, h, depth, ctype = struct.unpack('>IIBB', body[:10])
+            if depth != 8 or ctype not in (2, 6):
+                raise ValueError(f'PNG depth {depth} colour type {ctype}')
+            bpp = 3 if ctype == 2 else 4
+        elif typ == b'IDAT':
+            idat += body
+        i += 12 + n
+    raw = zlib.decompress(idat)
+    stride = w * bpp
+    prev = bytearray(stride)
+    bw, bh = (w + 7) // 8, (h + 7) // 8
+    acc = [0] * (bw * bh)
+    for y in range(h):
+        f = raw[y * (stride + 1)]
+        line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        if f == 1:
+            for x in range(bpp, stride):
+                line[x] = (line[x] + line[x - bpp]) & 255
+        elif f == 2:
+            for x in range(stride):
+                line[x] = (line[x] + prev[x]) & 255
+        elif f == 3:
+            for x in range(stride):
+                line[x] = (line[x] + (((line[x - bpp] if x >= bpp else 0) + prev[x]) >> 1)) & 255
+        elif f == 4:
+            for x in range(stride):
+                a_ = line[x - bpp] if x >= bpp else 0
+                b_, c_ = prev[x], (prev[x - bpp] if x >= bpp else 0)
+                p = a_ + b_ - c_
+                pa, pb, pc = abs(p - a_), abs(p - b_), abs(p - c_)
+                line[x] = (line[x] + (a_ if pa <= pb and pa <= pc else b_ if pb <= pc else c_)) & 255
+        row = (y // 8) * bw
+        for x in range(0, stride, bpp):
+            acc[row + x // bpp // 8] += line[x] * 299 + line[x + 1] * 587 + line[x + 2] * 114
+        prev = line
+    return [v / 64000.0 for v in acc]
+
+
+def frame_diff(a, b):
+    """Mean absolute difference of 8x8-block luma (0-255) between two PNGs; None when they cannot be compared."""
+    try:
+        la, lb = png_luma(a), png_luma(b)
+    except (OSError, ValueError, zlib.error) as e:
+        say(f'    frame {os.path.basename(a)}: {e}')
+        return None
+    if len(la) != len(lb):
+        return None
+    return sum(abs(x - y) for x, y in zip(la, lb)) / len(la)
+
+
+def run_result(d):
+    r = {}
+    p = os.path.join(d, 'result.txt')
+    if os.path.exists(p):
+        for l in open(p):
+            if '=' in l:
+                k, v = l.strip().split('=', 1)
+                r[k] = v
+    return r
+
+
+def cmd_module(o, gb=None, tag=None, reuse_a=None):
+    gb_spec = gb or o.gen_b
+    ga, gbg = Gen(o.gen_a or ROOT, o.py), Gen(gb_spec, o.py)
+    info = site_info(o)
+    tree = info['tree']
+    tag = tag or o.tag or 'ab'
+    W = os.path.join(tree, 'oracle-work', tag)
+    os.makedirs(W, exist_ok=True)
+    say(f'oracle module {o.port}: tree {tree}, work {W}, trace {info.get("trace")}')
+    say(f'  A = {ga.label}\n  B = {gbg.label}')
+    steps = set(o.steps.split(','))
+    arms = [('A', ga), ('B', gbg)]
+    runs = ['A', 'B'] + ([] if o.no_a2 else ['A2'])
+    if reuse_a:  # (selftest: arm A and its noise run come from the A vs A work folder, built and run once)
+        for n in ('gen-A', 'dec-A', 'bin-A', 'run-A', 'run-A2'):
+            p = os.path.join(W, n)
+            if os.path.islink(p) or os.path.exists(p):
+                shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+            if os.path.exists(os.path.join(reuse_a, n)):
+                os.symlink(os.path.join(reuse_a, n), p)
+        arms = [('B', gbg)]
+        runs_todo = ['B']
+    else:
+        runs_todo = runs
+    py = info.get('py', o.py)
+    ok = True
+    if 'gen' in steps:
+        for arm, g in arms:
+            gd, dd = os.path.join(W, f'gen-{arm}'), os.path.join(W, f'dec-{arm}')
+            shutil.rmtree(gd, ignore_errors=True)
+            shutil.rmtree(dd, ignore_errors=True)
+            sh = os.path.join(W, f'shim-{arm}.sh')
+            shim(sh, g, py, dd)
+            rc, out = site_call(o, 'gen', gd, sh, env={'ORACLE_SYNC': ' '.join(g.paths())},
+                                log=os.path.join(W, f'gen-{arm}.log'))
+            if rc:
+                say(f'  gen {arm}: FAIL rc {rc}: ' + ' | '.join(out.strip().splitlines()[-4:]))
+                return False
+            say(f'  gen {arm}: ok')
+    if 'build' in steps:
+        for arm, _ in arms:
+            rc, out = site_call(o, 'build', os.path.join(W, f'gen-{arm}'), os.path.join(W, f'bin-{arm}'),
+                                log=os.path.join(W, f'build-{arm}.log'))
+            if rc:
+                say(f'  build {arm}: FAIL rc {rc}: ' + ' | '.join(out.strip().splitlines()[-4:]))
+                return False
+            say(f'  build {arm}: ok')
+    if 'run' in steps:
+        for run in runs_todo:
+            arm = run[0]
+            rd = os.path.join(W, f'run-{run}')
+            shutil.rmtree(rd, ignore_errors=True)
+            os.makedirs(rd)
+            rc, out = site_call(o, 'run', os.path.join(W, f'bin-{arm}'), rd, o.secs, log=os.path.join(W, f'run-{run}.log'))
+            say(f'  run {run}: rc {rc} ' + ' '.join(f'{k}={v}' for k, v in run_result(rd).items()))
+    if 'compare' not in steps:
+        return True
+    # decisions of every game module
+    da, db = os.path.join(W, 'dec-A'), os.path.join(W, 'dec-B')
+    if not gbg.has_decisions('a32' if info.get('arch') == 'a32' else 'a64') or not os.path.isdir(db) or not os.listdir(db) \
+            or not os.path.isdir(da) or not os.listdir(da):
+        say('  decisions: SKIPPED (generator A or B wrote none)')
+    else:
+        old = sys.stdout
+        import io
+        sys.stdout = buf = io.StringIO()
+        try:
+            k = oracle_decisions.main([da, db, '--dirs', '-q'])
+        finally:
+            sys.stdout = old
+        for l in buf.getvalue().splitlines():
+            say('    ' + l)
+        say(f'  decisions: {"PASS" if k == 0 else "FAIL"}')
+        ok &= k == 0
+    # generated code (informational): identical output is trivially the same behaviour
+    ga_d, gb_d = os.path.join(W, 'gen-A'), os.path.join(W, 'gen-B')
+    if os.path.isdir(ga_d) and os.path.isdir(gb_d):
+        r = subprocess.run(['diff', '-rq', ga_d, gb_d], capture_output=True, text=True)
+        nd = len([l for l in r.stdout.splitlines() if l.strip()])
+        say(f'  generated code: {"identical" if nd == 0 else f"{nd} file(s) differ"} (informational)')
+    # runs
+    res = {r: run_result(os.path.join(W, f'run-{r}')) for r in runs}
+    for r in runs:
+        rr = res[r]
+        healthy = rr.get('rc') == '0' and rr.get('fatal', '0') == '0'
+        if not healthy:
+            say(f'  run {r}: UNHEALTHY ' + ' '.join(f'{k}={v}' for k, v in rr.items()))
+            if r != 'A2':
+                ok = False
+    tr = {r: os.path.join(W, f'run-{r}', 'trace.bin' if info.get('trace') == 'rt' else 'trace.txt') for r in runs}
+    if all(os.path.exists(tr[r]) for r in ('A', 'B')):
+        seq = {r: trace_seqs(o, info, tr[r]) for r in runs if os.path.exists(tr[r])}
+        if info.get('trace') == 'rt':
+            for r in runs[1:]:
+                if os.path.exists(tr[r]):
+                    p = subprocess.run([info['trace_replay'], 'B', tr['A'], tr[r]], capture_output=True, text=True)
+                    last = (p.stdout.strip().splitlines() or ['?'])[-1]
+                    say(f'  trace_replay B A {r}: rc {p.returncode}: {last} (strict, every SVC: informational)')
+        if info.get('trace') == 'rt':
+            dB = seq_diff(seq['A'], seq['B'])
+            say(f'  trace det A~B: {dB[0]} diverging thread(s), {dB[1]} events equal, thread count delta {dB[2]}'
+                + (f'; first: {dB[3]}' if dB[3] else ''))
+            if 'A2' in seq:
+                d2 = seq_diff(seq['A'], seq['A2'])
+                say(f'  trace det A~A2 (noise): {d2[0]} diverging thread(s), {d2[1]} events equal, thread count delta {d2[2]}'
+                    + (f'; first: {d2[3]}' if d2[3] else ''))
+            else:
+                d2 = None
+            tok, why = oracle_trace.trace_ok(dB, d2, o.min_events)
+            say(f'  trace: {"PASS" if tok else "FAIL"}' + (f' ({why})' if why else ''))
+        else:
+            # text trace has no thread ids: the interleaving of threads is a race, so compare the share of each
+            # deterministic SVC in the run instead (a lost or extra call class moves its share)
+            def shares(x):
+                ev = [e for q in x for e in q]
+                c = {}
+                for e in ev:
+                    c[e] = c.get(e, 0) + 1
+                return {k: v / max(1, len(ev)) for k, v in c.items()}, len(ev)
+            def hdiff(x, y):
+                return max((abs(x.get(k, 0) - y.get(k, 0)) for k in set(x) | set(y)), default=0)
+            sa, na = shares(seq['A'])
+            sb, nb = shares(seq['B'])
+            hb = hdiff(sa, sb)
+            lim = o.share_floor
+            if 'A2' in seq:
+                s2, _ = shares(seq['A2'])
+                h2 = hdiff(sa, s2)
+                lim = max(lim, 2 * h2)
+                say(f'  trace share A~A2 (noise): max SVC share delta {h2:.4f}')
+            say(f'  trace share A~B: max SVC share delta {hb:.4f} limit {lim:.4f} ({na} / {nb} events)')
+            tok = hb <= lim and min(na, nb) >= min(o.min_events, 50)  # A32 port: only ~100 of 150k lines are deterministic SVCs
+            say(f'  trace: {"PASS" if tok else "FAIL"}')
+        ok &= tok
+    else:
+        say('  trace: MISSING (' + ', '.join(r for r in ('A', 'B') if not os.path.exists(tr[r])) + ')')
+        ok = False
+    # frames: same frame numbers in every run
+    fr = {r: os.path.join(W, f'run-{r}', 'frames') for r in runs}
+    names = sorted(set(os.listdir(fr['A'])) & set(os.listdir(fr['B']))) if all(os.path.isdir(fr[r]) for r in ('A', 'B')) else []
+    names = [n for n in names if n.endswith('.png')]
+    if not names:
+        say('  frames: MISSING (no frame in both A and B)')
+        ok = False
+    else:
+        fok = True
+        # game timing differs run to run (a shot at a fixed frame number lands on different game time): a frame
+        # with no A2 twin takes the largest A~A2 noise seen in this module
+        noise_max = max((d for d in (frame_diff(os.path.join(fr['A'], n), os.path.join(fr['A2'], n))
+                                     for n in names if 'A2' in fr and os.path.exists(os.path.join(fr['A2'], n))) if d is not None), default=0)
+        for n in names:
+            b = frame_diff(os.path.join(fr['A'], n), os.path.join(fr['B'], n))
+            a2 = frame_diff(os.path.join(fr['A'], n), os.path.join(fr['A2'], n)) if 'A2' in fr and os.path.exists(os.path.join(fr['A2'], n)) else None
+            lim = max(o.frame_floor, 2 * (a2 if a2 is not None else noise_max)) if (a2 is not None or noise_max) else o.frame_floor
+            good = b is not None and b <= lim
+            fok &= good
+            say(f'    {n}: A~B {b if b is None else round(b, 2)}  A~A2 {a2 if a2 is None else round(a2, 2)}  limit {lim:.2f}  {"ok" if good else "DIFF"}')
+        only = sorted(set(os.listdir(fr['A'])) ^ set(os.listdir(fr['B'])))
+        if only:
+            say(f'    frames in one run only: {" ".join(only[:6])}')
+            fok &= len(only) <= (len(set(os.listdir(fr['A'])) ^ set(os.listdir(fr['A2']))) if 'A2' in fr and os.path.isdir(fr['A2']) else 0)
+        say(f'  frames: {"PASS" if fok else "FAIL"} ({len(names)} compared)')
+        ok &= fok
+    say(f'oracle module {o.port}: {"PASS" if ok else "FAIL"}')
+    return ok
+
+
+# ---------------------------------------------------------------- all / selftest
+def cmd_all(o, gb=None, tag=None, reuse=None):
+    gb = gb or o.gen_b
+    res = {'insn': cmd_insn(o, lifter_for(o, gb)), 'difftest': cmd_difftest(o, gb), 'difftest32': cmd_difftest32(o, gb),
+           'decisions': cmd_decisions(o, gb)}
+    for p in (o.ports.split(',') if o.ports else []):
+        if not o.site:
+            say('oracle all: --ports needs --site')
+            return {'setup': False}
+        o.port = p
+        ra = os.path.join(site_info(o)['tree'], 'oracle-work', reuse) if reuse else None
+        res[f'module {p}'] = cmd_module(o, gb, tag, ra)
+    return res
+
+
+def summary(res):
+    say('oracle: ' + ', '.join(f'{k} {"PASS" if v else "SKIPPED" if v is None else "FAIL"}' for k, v in res.items()))
+    return 0 if all(v is not False for v in res.values()) else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('command', choices=('insn', 'difftest', 'difftest32', 'decisions', 'module', 'all', 'selftest'))
+    ap.add_argument('--lift-a', help='insn: lifter A (default: this tree, build/glgen-cpp lift-one)')
+    ap.add_argument('--lift-b', help='insn: lifter B (a tree, a .py file or a lift-one command)')
+    ap.add_argument('--gen-a', help='generator A (default: this tree)')
+    ap.add_argument('--gen-b', help='generator B')
+    ap.add_argument('--py', default=DEFAULT_PY, help='python with capstone + lz4 (GUESTLIFTER_PY)')
+    ap.add_argument('--nso', help='decisions: one module instead of the fixtures (local only)')
+    ap.add_argument('--base', type=lambda s: int(s, 0), default=0x7000000000)
+    ap.add_argument('--arch', choices=('a64', 'a32'), default='a64')
+    ap.add_argument('--gen-args', default='', help='decisions --nso: the generator options')
+    ap.add_argument('--port', help='module: the port (a name the site script knows)')
+    ap.add_argument('--ports', help='all/selftest: comma separated ports for the module layer')
+    ap.add_argument('--site', default=os.environ.get('ORACLE_SITE'), help='module: the site script (docs/oracle.md)')
+    ap.add_argument('--secs', type=int, default=90, help='module: seconds per game run')
+    ap.add_argument('--tag', help='module: work folder name under <tree>/oracle-work')
+    ap.add_argument('--steps', default='gen,build,run,compare')
+    ap.add_argument('--no-a2', action='store_true', help='module: no second A run (B must then match A exactly)')
+    ap.add_argument('--share-floor', type=float, default=0.02, help='module, text trace: SVC share delta floor')
+    ap.add_argument('--min-events', type=int, default=200, help='module: equal deterministic trace events required')
+    ap.add_argument('--frame-floor', type=float, default=3.0, help='module: frame limit floor (mean block luma; A-vs-A noise on the canary up to 1.6, the A32 port 2.5)')
+    ap.add_argument('--keep', action='store_true')
+    ap.add_argument('--work-tmp', default=None, help='temp folder parent (default: TMPDIR)')
+    ap.add_argument('-v', action='store_true')
+    argv = sys.argv[1:]
+    rest = argv[argv.index('--') + 1:] if '--' in argv else []
+    o = ap.parse_args(argv[:argv.index('--')] if '--' in argv else argv)
+    o.rest = rest  # (difftest / difftest32 / insn: extra arguments of that driver, after --)
+    if o.site:
+        o.site = os.path.abspath(o.site)
+    if o.command in ('difftest', 'difftest32', 'decisions', 'module', 'all') and not o.gen_b:
+        ap.error(f'{o.command} needs --gen-b')
+    if o.command == 'insn':
+        if not o.lift_b:
+            ap.error('insn needs --lift-b')
+        return 0 if cmd_insn(o) else 1
+    if o.command == 'difftest':
+        return 0 if cmd_difftest(o) else 1
+    if o.command == 'difftest32':
+        return 0 if cmd_difftest32(o) else 1
+    if o.command == 'decisions':
+        r = cmd_decisions(o)
+        return 0 if r is not False else 1
+    if o.command == 'module':
+        if not o.port or not o.site:
+            ap.error('module needs --port and --site')
+        return 0 if cmd_module(o) else 1
+    if o.command == 'all':
+        return summary(cmd_all(o))
+    # selftest: A vs A must pass; the broken generator must fail every layer it runs on
+    say('== oracle selftest 1/2: A vs A (must pass)')
+    aa = cmd_all(o, o.gen_a or ROOT, 'self-AA')
+    say('== oracle selftest 2/2: A vs tests/oracle/broken_gen.sh (must fail)')
+    bb = cmd_all(o, BROKEN, 'self-broken', reuse='self-AA')
+    good = all(v is True for v in aa.values()) and all(v is False for v in bb.values())
+    for k in aa:
+        say(f'oracle selftest: {k}: A vs A {"PASS" if aa[k] else "FAIL"}, broken {"caught" if bb.get(k) is False else "NOT CAUGHT"}')
+    say(f'oracle selftest: {"ok" if good else "FAILED"}')
+    return 0 if good else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

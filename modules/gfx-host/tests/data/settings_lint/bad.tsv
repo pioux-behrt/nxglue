@@ -1,0 +1,8 @@
+# a bad table: one break per rule
+BAD_A	-	0	bool	1	2	-	player	MovieAudio	game:10	live	movie audio	-	L1 L3 L6.	-	-	-
+BAD_B	-	0	bool	1	0	-	player	movie_audio	game:20	soon	The Very Long Movie Audio Label	-	L5 L3.	-	-	-
+BAD_C	-	0	bool	1	0	-	player	movie_audio	Game	live,legacy,odd	Movie audio again	-	S1 L4 L5 M1.	-	-	-
+BAD_D	-	0	choice	1	A	-	everyone	lang	game:30	live	Language	A|0|Auto;en_us|1|English of the United States	L7 L10.	-	-	-
+BAD_E	-	0	bool	1	0	-	player	fakeport_fix	game:40	live	Fakeport fix	-	S2 with the selftest port words.	-	-	-
+BAD_F	-	0	bool	1	0	-	player	fine_row	game:50	live	Fine row	-	ok.	-	-	-
+BAD_G	-	0	bool

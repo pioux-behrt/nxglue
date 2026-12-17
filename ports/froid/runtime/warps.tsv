@@ -1,0 +1,19 @@
+# Banana Split level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (a level name of the game's own level list, runtime/banana_warp.c, written by hand one by one) and the
+# level the backend reports on arrival (the full level name; a point may be its unique prefix). A pick starts a NEW game on save slot 1 in that level (the title
+# menu's own new-game calls, then the game mode setup gets the level): play on a save you can spare.
+#build_id	f48bd40d89b529c1
+#id	label	point	scene	needs	help
+mangrove_2	Mangrove 2	l02_mangrove_dixie	l02_mangrove_dixie	-	World 1, second level (the standard bench level)
+mangrove_boss	Mangrove boss	b00_mangrove_sea	b00_mangrove_seaLion	-	World 1 boss
+alps_1	Autumn hills 1	l01_alps_windmills	l01_alps_windmills	-	World 2, first level
+alps_boss	Autumn hills boss	b00_alps_owl	b00_alps_owl	-	World 2 boss
+savannah_1	Savannah 1	l01_savannah_parade	l01_savannah_parade	-	World 3, first level
+savannah_boss	Savannah boss	b00_savannah_baboons	b00_savannah_baboons	-	World 3 boss
+ocean_1	Sea cove 1	l01_ocean_temple	l01_ocean_temple	-	World 4, first level
+ocean_boss	Sea cove boss	b00_ocean_fugu	b00_ocean_fugu	-	World 4 boss
+juice_1	Fruit jungle 1	l01_juice_picking	l01_juice_picking	-	World 5, first level
+juice_boss	Fruit jungle boss	b00_juice_polar	b00_juice_polarBash	-	World 5 boss
+frozen_1	Frozen island 1	l01_frozen_jungle	l01_frozen_jungleHomecoming	-	World 6, first level
+frozen_boss	Frozen island boss	b00_frozen_warus	b00_frozen_warusKing	-	World 6 boss
+secret_1	Secret world 1	l01_secret_jumping	l01_secret_jumpingBlocks	-	Secret world, first level

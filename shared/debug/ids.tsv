@@ -1,0 +1,61 @@
+# shared/debug/ids.tsv: the developer list entries read outside the module settings tables (S2L F1b). The module tables
+# (gfx-host, sys-host, input-host, audio-host src/settings/settings.tsv) hold the rest; tools/check-env-names.sh reads both.
+# Columns (tab-separated): key (NXGLUE_DEBUG_<FAMILY>:<id>), reader (where it is read; tool:<name> for a command-line tool), meaning.
+NXGLUE_DEBUG_TEST:ahplay_cache_dir	tool:ahplay	ahplay's decode cache folder
+NXGLUE_DEBUG_TEST:codec	sys-host movie	force the movie decoder by name (tests)
+NXGLUE_DEBUG_TEST:convert	sys-host movie	=cpu: convert movie frames on the CPU
+NXGLUE_DEBUG_TEST:core_gates	core/rt	=0: no core gate (the guest core lock) around blocking calls (tests)
+NXGLUE_DEBUG_TEST:decode_threads	sys-host movie	movie decode threads (default 4, 0..16)
+NXGLUE_DEBUG_TEST:demo_clickdbg	tool:screen-demo	log each click of the screen demo
+NXGLUE_DEBUG_TEST:dev_versions	core/rt, core/port	accept any game build (developer trees)
+NXGLUE_DEBUG_LOG:fontcard_dump_dir	tool:fontprobe	write the font cards to this folder
+NXGLUE_DEBUG_TEST:fontcard_env_font	tool:fontprobe	the font file to probe
+NXGLUE_DEBUG_TEST:gamebuild.builder	tool:gamebuild, core/port	the builder folder (else --builder or the folder above the tool)
+NXGLUE_DEBUG_TEST:gamebuild.cache	tool:gamebuild	the object cache folder (else --cache)
+NXGLUE_DEBUG_TEST:gamebuild.cache_kb	tool:gamebuild	the object cache cap, KB (tests)
+NXGLUE_DEBUG_TEST:gamebuild.cpu_probe	tool:gamebuild	stand-in for the CPU probe's answer (tests)
+NXGLUE_DEBUG_TEST:gamebuild.debug	tool:gamebuild	debug build of the game library (else --debug)
+NXGLUE_DEBUG_TEST:gamebuild.fake_free_mb	tool:gamebuild	pretend free disk, MB (tests)
+NXGLUE_DEBUG_TEST:gamebuild.fake_memavail_mb	tool:gamebuild	pretend available memory, MB (tests)
+NXGLUE_DEBUG_TEST:gamebuild.profile	core/port	the build profile the setup screen hands gamebuild
+NXGLUE_DEBUG_TEST:gamebuild.sysfs	tool:gamebuild	stand-in sysfs root for the temperature watch (tests)
+NXGLUE_DEBUG_TEST:gamebuild.temp_high	tool:gamebuild	pause the build above this temperature, C (default 80)
+NXGLUE_DEBUG_TEST:gamebuild.temp_low	tool:gamebuild	resume below this temperature, C (default 70)
+NXGLUE_DEBUG_TEST:gamebuild.temp_step_s	tool:gamebuild	temperature watch period, s (default 15)
+NXGLUE_DEBUG_TEST:gamebuild.toolchains	tool:gamebuild	the shared compiler store (none: off; else --toolchains)
+NXGLUE_DEBUG_TEST:game_lib	core/rt, core/port	load this game library instead of the setup's
+NXGLUE_DEBUG_TEST:heapcheck	sys-host plat (Windows)	heap checks on every allocation
+NXGLUE_DEBUG_TEST:hwdec	sys-host movie	movie hardware decode: auto, off or a device kind
+NXGLUE_DEBUG_TEST:hwdec_device	sys-host movie	the hardware decode device node
+NXGLUE_DEBUG_TEST:hwdec_download	sys-host movie	how hardware frames come back to memory
+NXGLUE_DEBUG_TEST:hwdec_fail_at	sys-host movie	fail the hardware decoder at this frame (tests)
+NXGLUE_DEBUG_TEST:hwdec_selftest	sys-host movie	run the hardware decode self test
+NXGLUE_DEBUG_TEST:ipc_strict	core/rt	unknown IPC commands are fatal
+NXGLUE_DEBUG_LOG:log_cores	core/rt	log the core each guest thread runs on
+NXGLUE_DEBUG_TEST:malloc_default	sys-host plat	keep the C library's default mmap threshold
+NXGLUE_DEBUG_TEST:no_thread_reap	core/rt	never reap finished guest threads
+NXGLUE_DEBUG_TRACE:rec	sys-host rec tap	record service calls to this file (a libsyshost built with SYSHOST_REC_TAP=1)
+NXGLUE_DEBUG_TRACE:rec_buf_kb	sys-host rec tap	record buffer, KB
+NXGLUE_DEBUG_TRACE:rec_max	sys-host rec tap	stop after this many records
+NXGLUE_DEBUG_TRACE:rec_max_mb	sys-host rec tap	stop at this file size, MB
+NXGLUE_DEBUG_TRACE:rec_mem_kb	sys-host rec tap	guest memory kept per record, KB
+NXGLUE_DEBUG_TRACE:rec_pcm_raw	sys-host rec tap	keep audio PCM uncompressed
+NXGLUE_DEBUG_TRACE:rec_services	sys-host rec tap	record only these services (a list: [a,b])
+NXGLUE_DEBUG_TEST:replay_hidden	tool:gfxhost_replay	no replay window
+NXGLUE_DEBUG_TEST:replay_window	tool:gfxhost_replay	replay window size WxH
+NXGLUE_DEBUG_LOG:sdkbind_log	core/rt	log each SDK row the loader binds
+NXGLUE_DEBUG_TEST:sdkbind_skip	core/rt	SDK rows not to bind (a list: [fs,os.mutex]; all)
+NXGLUE_DEBUG_TEST:sdkdiff	core/rt	run SDK rows next to the game's own code and compare (all or a list)
+NXGLUE_DEBUG_TEST:sdkdiff_every	core/rt	compare every n-th call
+NXGLUE_DEBUG_TEST:sdkdiff_fuzz	core/rt	random inputs per compared row
+NXGLUE_DEBUG_SCRIPT:setup_fail	sys-host setup	fail this setup phase (tests)
+NXGLUE_DEBUG_SCRIPT:setup_script	sys-host setup, gfx-host setup	setup screen test script [<ms>:<action>,...]
+NXGLUE_DEBUG_SHOT:setup_shots	core/port, gfx-host setup	setup screen shots
+NXGLUE_DEBUG_TEST:soft_hot	sys-host plat	soft write tracking for hot pages
+NXGLUE_DEBUG_SCRIPT:swkbd_text	core/rt swkbd binder	answer every software keyboard with this text
+NXGLUE_DEBUG_LOG:test_log	core/rt tests	test log lines on stderr
+NXGLUE_DEBUG_LOG:thread_dump	core/rt	dump guest threads to this file on a hang
+NXGLUE_DEBUG_TEST:tick_scale	core/rt	scale the guest tick (default 1.0)
+NXGLUE_DEBUG_LOG:trace_svc	core/rt	trace supervisor calls (1, or a file)
+NXGLUE_DEBUG_TEST:zc_selftest	sys-host movie	run the zero-copy movie self test
+NXGLUE_DEBUG_TEST:zerocopy	sys-host movie	movie frames zero-copy into the GPU

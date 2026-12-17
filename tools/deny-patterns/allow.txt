@@ -1,0 +1,7 @@
+# tools/deny-patterns/allow.txt: exceptions to words.txt. Tab-separated: path regex, word regex, line regex; a hit is
+# allowed when all three match (the path, the hit and the whole line it is on). Path "@msg" = commit messages.
+# The clean-room statements name the GPL projects that are never a source: allowed on a line that says GPL.
+.*	(?i)\b(yuzu|eden|citra|suyu|sudachi|torzu)\b	GPL
+@msg	(?i)\b(yuzu|eden|citra|suyu|sudachi|torzu)\b	GPL
+# The pattern lists themselves.
+^tools/deny-patterns/	.*	.*

@@ -1,0 +1,70 @@
+# tools/gamebuild/cpumap.tsv: the on-device CPU probe -> compile flags map (gamebuild --cpu auto; cpuprobe.h).
+# Shipped in the builder folder next to bin/ (data, never fetched). SPDX-License-Identifier: MIT
+#   feat <arch> <probe hw name> <zig cc feature>   switched on when the machine has it (and `use ... features`)
+#   core <arch> <id> <clang cpu> <rank>            known cores; the highest rank among the machine's cores is the tune
+#                                                  (aarch64 id = MIDR implementer:part; x86 Vendor:family:model-model)
+#   use  <arch> [features|level] [tune]            the policy. No `use` line for an arch = the generic build there.
+#   levelflags <arch> vN <flags...>                 extra flags when the x86 pick is level vN
+# Any core not listed here (aarch64) or an unlisted cpu (x86) = the generic build.
+# The `use` lines: owner 11-27 "both lifted code and the library code should use the available instructions to their
+# fullest - lifted code detecting the cpu capabilities" (no A/B; proposals/guest-lifter/20261127-cpumap-use.md).
+# No maxlevel cap: x86-64-v4 on AVX-512 machines (XCR0 ZMM checked), v2 on v2 machines (support floor stays v3).
+# Not mapped: lrcpc (+rcpc). It turns the lifted code's acquire loads (guest LDAR/LDAXR, cpu.h lda/ldx) into LDAPR,
+# which is weaker (RCpc) than the guest's RCsc LDAR: a guest STLR then LDAR could be reordered. Guest-visible, so off.
+feat aarch64 atomics  lse
+feat aarch64 crc32    crc
+feat aarch64 asimdrdm rdm
+feat aarch64 asimddp  dotprod
+feat aarch64 fphp     fullfp16
+feat aarch64 aes      aes
+feat aarch64 sha2     sha2
+core aarch64 41:d04 cortex-a35  0
+core aarch64 41:d03 cortex-a53  1
+core aarch64 41:d05 cortex-a55  1
+core aarch64 41:d46 cortex-a510 1
+core aarch64 41:d80 cortex-a520 1
+core aarch64 41:d07 cortex-a57  2
+core aarch64 41:d08 cortex-a72  2
+core aarch64 41:d09 cortex-a73  2
+core aarch64 41:d0a cortex-a75  3
+core aarch64 41:d0b cortex-a76  3
+core aarch64 41:d0c neoverse-n1 3
+core aarch64 41:d0d cortex-a77  3
+core aarch64 41:d41 cortex-a78  4
+core aarch64 41:d47 cortex-a710 4
+core aarch64 41:d4d cortex-a715 4
+core aarch64 41:d81 cortex-a720 4
+core aarch64 41:d44 cortex-x1   5
+core aarch64 41:d48 cortex-x2   5
+core aarch64 41:d4e cortex-x3   5
+core aarch64 41:d82 cortex-x4   5
+core aarch64 51:803 cortex-a55  1
+core aarch64 51:805 cortex-a55  1
+core aarch64 51:802 cortex-a75  3
+core aarch64 51:804 cortex-a76  3
+core x86_64 AuthenticAMD:23:0-47    znver1 1
+core x86_64 AuthenticAMD:23:48-255  znver2 1
+core x86_64 AuthenticAMD:25:0-15    znver3 1
+core x86_64 AuthenticAMD:25:16-31   znver4 1
+core x86_64 AuthenticAMD:25:32-95   znver3 1
+core x86_64 AuthenticAMD:25:96-127  znver4 1
+core x86_64 AuthenticAMD:25:160-175 znver4 1
+core x86_64 AuthenticAMD:26:0-255   znver5 1
+core x86_64 GenuineIntel:6:78-78    skylake 1
+core x86_64 GenuineIntel:6:94-94    skylake 1
+core x86_64 GenuineIntel:6:142-142  skylake 1
+core x86_64 GenuineIntel:6:158-158  skylake 1
+core x86_64 GenuineIntel:6:165-166  skylake 1
+core x86_64 GenuineIntel:6:85-85    skylake-avx512 1
+core x86_64 GenuineIntel:6:126-126  icelake-client 1
+core x86_64 GenuineIntel:6:140-141  tigerlake 1
+core x86_64 GenuineIntel:6:151-151  alderlake 1
+core x86_64 GenuineIntel:6:154-154  alderlake 1
+core x86_64 GenuineIntel:6:183-183  alderlake 1
+core x86_64 GenuineIntel:6:186-186  alderlake 1
+core x86_64 GenuineIntel:6:191-191  alderlake 1
+core x86_64 GenuineIntel:6:170-170  meteorlake 1
+use aarch64 features tune
+use x86_64 level tune
+# v4: 256-bit vectors, as the library's v4 build (lib-cpu-builds 11-27): avoids the 512-bit frequency/port cost
+levelflags x86_64 v4 -mprefer-vector-width=256

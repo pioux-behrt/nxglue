@@ -1,0 +1,6 @@
+# libgfxhost.so.0 (make shared): only the public names are exported, in the version node GFXHOST_0 (for the
+# soname's 0); gfxhost__* and the rest stay local.
+GFXHOST_0 {
+  global: gfxhost_[!_]*; gfxhost_pica_[!_]*;
+  local: *;
+};

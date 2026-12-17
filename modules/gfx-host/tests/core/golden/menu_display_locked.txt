@@ -1,0 +1,24 @@
+|
+| [Display]  Graphics  Audio  Controls  Gameplay
+| Accessibility  About
+| ------------------------------------------------------
+| -- Screen
+| * Fullscreen                   On
+| * Fullscreen type              Borderless
+|   Aspect                       Fit (bars)
+|   Vsync                        Auto
+>   Frame rate                   Auto
+|   Borderless                   On                 lock
+| -- 3D
+|   3D display                   Off
+| * 3D output size               Window size
+|   3D depth                     3
+|   3D screen depth              5
+|   Swap eyes                    Off
+|   Advanced >
+|
+| * applies after a restart
+| Restart to apply: *Language, #Frame skip
+| Help: The frame rate the game aims for. Auto follows yo
+| L/R tabs  A apply  B close  hold Y peek
+|

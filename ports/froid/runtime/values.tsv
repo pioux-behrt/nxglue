@@ -1,0 +1,5 @@
+# Banana Split cheats (NxgluePort.values; the core/rt cheats format, top-level CONTRACTS 5). Hand-written by us; the one
+# row is a hook row: the skip_if row of runtime/hooks.tsv (symbol site on main build f48bd40d89b529c1, game 1.0.2 only).
+#build_id	f48bd40d89b529c1
+#id	page	type	label	choices	default	persist	apply	help
+unlimited_items	cheats	toggle	Unlimited items and lives	-	0	yes	hook	nothing leaves the player's inventory (lives, items, coins stay at their count); benches force it off

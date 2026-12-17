@@ -1,0 +1,16 @@
+|
+| Display  Graphics  Audio  Controls  Gameplay
+| [Accessibility]  About
+| ------------------------------------------------------
+| -- Language
+>   Menu language                Auto (English)
+| -- Text
+|   Text size                    Default
+|   Menu theme                   Pixel
+| -- Play aids
+|   Sense aid                    Off
+|
+| Restart to apply: *Language, #Frame skip
+| Help: The language of this menu, the loading screen and
+| L/R tabs  A apply  B close  hold Y peek
+|

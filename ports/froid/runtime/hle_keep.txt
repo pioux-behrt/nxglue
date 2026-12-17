@@ -1,0 +1,6 @@
+# runtime/hle_keep.txt (guestlifter.profile hle_keep): names of runtime/hle_symbols.txt whose lifted body is kept
+# (glgen --hle-keep); the skeleton entry gets one NXRT_HOOK_KEEP slot per name, which the runtime's hook row fills.
+# NGameModeSetup::setup_primary_gamemode: every level start (runtime/banana_warp.c)
+_ZN14NGameModeSetup22setup_primary_gamemodeER10CGameStateRK9CObjectId
+# CGameArchitectureSupport::Update: the game's own tick loop, once per frame (runtime/banana_catchup.c)
+_ZN24CGameArchitectureSupport6UpdateEv

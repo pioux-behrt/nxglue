@@ -1,0 +1,39 @@
+# The release floor build environment (README, "Release floor"): Ubuntu 22.04 (glibc 2.35, libstdc++ from GCC 12 =
+# GLIBCXX_3.4.30) with clang 18 from apt.llvm.org. Builds x86_64 natively and aarch64 with clang --target against the
+# Ubuntu 22.04 arm64 multiarch packages (ports.ubuntu.com), as the cross build does on newer hosts.
+# Packages come only from the Ubuntu archives and apt.llvm.org.
+#   podman build -t gfxhost-floor235 tools/floor-env      (or tools/floor-env/floor.sh build)
+FROM docker.io/library/ubuntu:22.04
+
+ARG LLVM=18
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+
+# amd64 from the main archive, arm64 from ports.ubuntu.com
+RUN sed -i -e 's/^deb http/deb [arch=amd64] http/' /etc/apt/sources.list \
+ && for s in jammy jammy-updates jammy-security; do \
+      echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports $s main universe"; done \
+      > /etc/apt/sources.list.d/arm64-ports.list \
+ && dpkg --add-architecture arm64 \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
+ && rm -rf /var/lib/apt/lists/*
+
+# clang from apt.llvm.org (the key is the one apt.llvm.org publishes)
+RUN install -d /etc/apt/keyrings \
+ && curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/keyrings/apt.llvm.org.asc \
+ && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/apt.llvm.org.asc] http://apt.llvm.org/jammy/ llvm-toolchain-jammy-${LLVM} main" \
+      > /etc/apt/sources.list.d/llvm.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      clang-${LLVM} lld-${LLVM} llvm-${LLVM} \
+      gcc g++ libstdc++-12-dev make cmake ninja-build pkg-config python3 git file binutils xz-utils \
+      libvulkan-dev mesa-vulkan-drivers spirv-tools glslang-tools \
+      binutils-aarch64-linux-gnu libc6-dev:arm64 libgcc-12-dev:arm64 libstdc++-12-dev:arm64 libvulkan-dev:arm64 \
+ && rm -rf /var/lib/apt/lists/* \
+ && for t in clang clang++ ld.lld llvm-ar llvm-ranlib llvm-nm llvm-readelf llvm-objdump llvm-strip; do \
+      ln -sf /usr/bin/$t-${LLVM} /usr/local/bin/$t; done
+
+# the floor this image gives, checked at build time
+RUN ldd --version | head -1 | grep -q ' 2\.35$' \
+ && strings /usr/lib/x86_64-linux-gnu/libstdc++.so.6 | grep -qx GLIBCXX_3.4.30 \
+ && ! strings /usr/lib/x86_64-linux-gnu/libstdc++.so.6 | grep -qx GLIBCXX_3.4.31

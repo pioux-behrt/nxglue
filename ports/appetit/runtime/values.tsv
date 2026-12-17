@@ -1,0 +1,8 @@
+# Big Appetite game values (NxgluePort.values; the core/rt cheats format, top-level CONTRACTS 5; owner OK 12-02,
+# proposals/appetit/20261202-far-anim.md). Hand-written. far_anim_rate is a hook row: the instruction patch at
+# 0x70007f0eb4 (tools/game_patches.tsv) reads it with nxrt_cheat_get. The game's level-of-detail pass gives each actor
+# group a level from its distance (level 1: every 2nd frame, 2: every 4th); Full drops the store of the domain's "skip
+# next frame" byte (+0x1665), so those groups run every frame. The pause and retire levels are untouched.
+#section game
+#id	page	type	label	choices	default	persist	apply	help
+far_anim_rate	display	enum	Far animation rate	0=Game,1=Full	0	yes	hook	how often distant characters and objects animate: the game's own reduced rate (every 2nd or 4th frame far away) or Full (every frame). Full costs game-thread CPU; on slow boards it can lower the frame rate

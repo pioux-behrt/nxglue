@@ -1,0 +1,28 @@
+# tools/game_patches.tsv: Link's Awakening 1.0.0 instruction patches (main, build ae16f71e002af8cb) as data for the
+# library generator (guest-lifter guestlifter/patchdata.py; glgen --patches): build, guest address, the instruction word
+# checked there, the C that replaces it. Converted 11-21 from tools/game_patches.py (same sites and C); what each guards:
+# exception throws the recompiled code cannot unwind (event action with no handler, an empty event handler, a missing
+# String / Float event parameter: the paths their catch would take; from LAS Recomp, Peiikai, MIT, re-implemented),
+# LAS issue #19 (NULL delegate forwarders, frame-job kick-off: runtime/hle/delegate_null.c) and Text speed (LAS
+# issue #681 / PR #695: runtime/hle/text_speed.c).
+# Startup deadlock (ours, 11-22): a resource thread asks the main thread for an object (it posts a task to the main
+# thread's queue, then waits ONCE on a condition variable, no predicate, holding the object's mutex), and the main
+# thread's task stores the object and notifies WITHOUT taking that mutex. A task that runs before the poster has
+# reached its wait loses the wakeup: the poster sleeps for ever and the main thread waits for its jobs (0 frames).
+# The console's timing hides it; a host that deschedules the poster for some 30 us shows it (x86, 3 of 20 starts).
+# The task now stores under the poster's mutex, so it cannot notify before the poster waits.
+ae16f71e002af8cb	0x7000015780	0x910782d3	{ extern void rt_frame_job_kickoff(uint64_t); rt_frame_job_kickoff(c->x[22]); c->x[19] = c->x[22] + 0x1e0; }  /* 0x7000015780: add x19, x22, #0x1e0 (frame job kick-off: the last finish first, LAS issue #19) */
+ae16f71e002af8cb	0x7000015834	0x910782d3	{ extern void rt_frame_job_kickoff(uint64_t); rt_frame_job_kickoff(c->x[22]); c->x[19] = c->x[22] + 0x1e0; }  /* 0x7000015834: add x19, x22, #0x1e0 (frame job kick-off: the last finish first, LAS issue #19) */
+ae16f71e002af8cb	0x70000158e8	0x910782d3	{ extern void rt_frame_job_kickoff(uint64_t); rt_frame_job_kickoff(c->x[22]); c->x[19] = c->x[22] + 0x1e0; }  /* 0x70000158e8: add x19, x22, #0x1e0 (frame job kick-off: the last finish first, LAS issue #19) */
+ae16f71e002af8cb	0x70000159b0	0x910782b3	{ extern void rt_frame_job_kickoff(uint64_t); rt_frame_job_kickoff(c->x[21]); c->x[19] = c->x[21] + 0x1e0; }  /* 0x70000159b0: add x19, x21, #0x1e0 (frame job kick-off: the last finish first, LAS issue #19) */
+ae16f71e002af8cb	0x7000f53568	0x540002cb	{ extern int32_t nxrt_cheat_handle(const char *); extern int32_t nxrt_cheat_get(int32_t); static int32_t h_ = -2; if (h_ == -2) h_ = nxrt_cheat_handle("text_speed"); if (nxrt_cheat_get(h_) != 2 && ${cond}) goto L_${target}; }  /* 0x7000f53568: b.lt (message text short of the page end; Text speed Instant falls through) */
+ae16f71e002af8cb	0x7000f53cc0	0xb9028408	{ extern int32_t nxrt_cheat_handle(const char *); extern int32_t nxrt_cheat_get(int32_t); static int32_t h_ = -2; if (h_ == -2) h_ = nxrt_cheat_handle("text_speed"); union { uint32_t u; float f; } v_ = {.u = (uint32_t)c->x[8]}; if (nxrt_cheat_get(h_) == 1) v_.f *= 3.0f; ST32(c->x[0] + 0x284, v_.u); }  /* 0x7000f53cc0: str w8, [x0, #0x284] (message pane text step: Text speed Fast) */
+ae16f71e002af8cb	0x7001049efc	0xf9000ab3	{ uint64_t rv_o = c->x[21], rv_v = c->x[19]; c->x[0] = rv_o + 0x18; c->x[30] = 0x7001049efcull; ${fname 0x7001431300}(c); ST64(rv_o + 0x10, rv_v); c->x[0] = rv_o + 0x18; c->x[30] = 0x7001049f00ull; ${fname 0x7001431310}(c); c->x[19] = rv_v; c->x[21] = rv_o; }  /* 0x7001049efc: str x19, [x21, #16] (the main-thread task of a cross-thread request: store under the requester's mutex, x21 + 0x18, so the notify that follows cannot come before its wait; startup deadlock) */
+ae16f71e002af8cb	0x700108de48	0x9400005e	{ if (c->x[0] == 0) goto L_700108de00; c->x[30] = 0x700108de4cull; ${fname 0x700108dfc0}(c); }  /* 0x700108de48: bl std::function call; an empty handler -> the catch path (returns 0) */
+ae16f71e002af8cb	0x700108edc8	0x321d03e0	{ goto L_700108ef3c; }  /* 0x700108edc8: bad_function_call -> its catch block (no unwinding) */
+ae16f71e002af8cb	0x700108ef40	0x940e8868	/* 0x700108ef40: bl __cxa_begin_catch skipped (nothing thrown) */
+ae16f71e002af8cb	0x700108f074	0x940e887b	/* 0x700108f074: bl __cxa_end_catch skipped (nothing thrown) */
+ae16f71e002af8cb	0x700109fb18	0x321c03e0	{ c->v[0] = 0; c->x[29] = LD64(c->sp + 48); c->x[30] = LD64(c->sp + 56); c->x[20] = LD64(c->sp + 32); c->x[19] = LD64(c->sp + 40); c->sp += 0x40; return; }  /* 0x700109fb18: missing Float event parameter: 0.0 instead of a throw */
+ae16f71e002af8cb	0x700109fca8	0x321c03e0	{ ST64(c->sp + 0x18, 0x70016cf23aull); ST32(c->sp + 0x20, 0); goto L_700109fc78; }  /* 0x700109fca8: missing String event parameter: "" instead of a throw */
+ae16f71e002af8cb	0x70010cce30	0xaa0003e1	{ extern int rt_delegate_null(Cpu *, int); if (rt_delegate_null(c, 0x30)) return; c->x[1] = c->x[0]; }  /* 0x70010cce30: mov x1, x0 (delegate forwarder: a missing delegate, LAS issue #19) */
+ae16f71e002af8cb	0x70010cce50	0xaa0003e1	{ extern int rt_delegate_null(Cpu *, int); if (rt_delegate_null(c, 0x28)) return; c->x[1] = c->x[0]; }  /* 0x70010cce50: mov x1, x0 (delegate forwarder: a missing delegate, LAS issue #19) */

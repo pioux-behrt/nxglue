@@ -1,0 +1,7 @@
+# fixture patches (f11_adr_window.nso)
+
+21b009515c40fdaf	0x7000000014	0x540005a8	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+21b009515c40fdaf	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+21b009515c40fdaf	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+21b009515c40fdaf	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+0000000000000000	0x10	-	not this build

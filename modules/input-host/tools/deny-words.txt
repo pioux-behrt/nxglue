@@ -1,0 +1,39 @@
+# tools/deny-words.txt: words that may not appear in src/core/ or include/inputhost.h (make seam-check). The core is
+# console-neutral and has no back end: guest shapes belong to the port (hid_guest.c, later sys-host), SDL to
+# src/sdl/. One word per line, matched case-sensitively as a whole word (neighbours are not letters, digits or '_').
+# Lines starting with '#' are comments. Any identifier that starts with SDL is refused separately (seam_check.sh).
+# Pad family names (Xbox, PlayStation, Nintendo) are allowed: they choose button-prompt words only (design 3.4).
+# guest / console API shapes
+npad
+Npad
+NPAD
+nn::
+hid:
+hid
+HID
+sixaxis
+SixAxis
+SixAxisSensor
+joycon
+JoyCon
+Joy-Con
+wiimote
+Wiimote
+dualsense
+DualSense
+dualshock
+DualShock
+Horizon
+Switch
+NpadStyle
+NpadId
+# the sibling libraries: never included, never named in the core
+nvn
+NVN
+gfxhost
+gfxhost_menu.h
+GFXHOST
+syshost
+syshost.h
+SYSHOST
+nethost

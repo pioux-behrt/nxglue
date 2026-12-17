@@ -1,0 +1,14 @@
+# Faire des Merveilles hook rows (NxgluePort.hook_table; core/rt CONTRACTS 16). Hand-written from our own analysis of
+# main build ff773e90972d544e (1.2.1). The game's own dynamic resolution (the library setting, default off): the 3D
+# frame-buffer sizing function (main+0x4ee40, once per frame) reads the graphics object at [x0+0xac8], its scale table
+# at [gfx+0x3d48] (flag byte +0x1c bit 0 = scaling on, count +8, entries [+0x10], 0x588 bytes each, scale float +0x28).
+# While the setting says off, every entry below 1.0 is held at 1.0 before the function runs.
+#build	site	expect	kind	arg	name
+ff773e90972d544e	0x4ee40	d10683ff	write_while	when=drs_off from=x0 chain=0xac8,0x3d48 test=u8@0x1c&1 count=u32@0x8 array=@0x10 stride=0x588 max=16 field=f32@0x28 set=1.0 range=0..1	frame-buffer sizing (game DRS pin)
+# Aspect fill (Hor+; the Aspect row and the target widening are the library's: nxglue.profile [nvn] WIDE = 1): the
+# orthographic projection's matrix update (main+0xf18f0, first word 2d550400) reads {top, bottom} at +0xa0 and {left,
+# right} at +0xa8; a 16:9 one gets left / right widened about its centre to the window's shape (all of them; with the
+# player knob FLOWER_WIDE_ORTHO=caller only the world camera's, return address main+0x1bbbf38; =off none). The world
+# camera is this projection: course and background widen together (mv-sw4 12-02). Idea: SuperWonders
+# (github.com/vfjoo888/SuperWonders b7e4b7f2, MIT, (c) 2026 BelmanteGu), re-implemented on the game's projection class.
+ff773e90972d544e	0xf18f0	2d550400	ortho_widen	from=x0 tb=@0xa0 lr=@0xa8 caller=0x1bbbf38	orthographic projection update (aspect fill)

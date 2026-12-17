@@ -1,0 +1,232 @@
+#!/bin/bash
+# shared/zig-cc <zig> <cc|c++> args...: run zig cc / zig c++ (shared/toolchain.mk NXGLUE_CC / NXGLUE_CXX) with two fixes:
+# 1. zig 0.17.0 fails every -fsyntax-only (it renames an object it never wrote: "failed to rename ... FileNotFound"), so
+#    -fsyntax-only becomes -c -o /dev/null (the same diagnostics, no output).
+# 2. a link (no -c/-S/-E/-M) gets -Wl,--allow-shlib-undefined: zig links executables with --no-allow-shlib-undefined,
+#    which checks the shared libraries' own imports against the glibc floor's stubs (2.35). DEPS libvulkan / shaderc were
+#    built on a newer glibc (__isoc23_strtol@GLIBC_2.38); at run time the system's own libraries are used. Undefined
+#    symbols in OUR objects still fail the link.
+# 3. zig cc picks a build mode from -O: -O1 and up define NDEBUG (assert() compiled out), -O0 turns on UBSan
+#    (-fsanitize=undefined, runtime linked). gcc/clang do neither, so the libraries and ports would silently lose
+#    their asserts or gain a sanitizer. -UNDEBUG -fno-sanitize=undefined go FIRST, so an explicit -DNDEBUG or
+#    -fsanitize=... later on the command line still wins (VERIFIED with zig 0.17.0 -dM -E / -###).
+# 4. zig reads -march=/-mcpu= <cpu> with its own CPU names (x86_64_v3, cortex_a76) and takes "-<feature>" off the end,
+#    so the gcc spelling -march=x86-64-v3 is CPU "x86" ("error: unknown CPU: 'x86'"; VERIFIED zig 0.17.0, also
+#    -mcpu=cortex-a76 -> "cortex"). Both become -mcpu=<value with _ for ->, as gamebuild add_cflags does for game code;
+#    -march=armv8.N-a[+f] becomes -mcpu=generic+v8_Na[+f] (fp16 = fullfp16), see 4b below.
+# 5. zig cc links a non-PIE executable at 0x1000000 (x86_64 and aarch64), where gcc/clang on our distros default to PIE.
+#    The A32 ports reserve the guest range 0x200000-0x100000000 ("FATAL: guest address range ... is not free", an A32 port in
+#    gate zig-gnu23-g5, VERIFIED readelf: zig EXEC at 0x1000000, main clang DYN). So -fPIE goes first on every compile
+#    (a later -fPIC / -fno-pie still wins) and a link gets -pie, unless it is -shared, -r, -static, -no-pie or -static-pie
+#    (zig refuses -fPIE with -shared).
+# 6. zig refuses the lld option --package-metadata ("error: unsupported linker arg"; VERIFIED zig 0.17.0), which the SDK
+#    link step uses for the port commit note (tools/sdk/nxglue-sdk.mk NXGLUE_GUARD_LDFLAGS, read by core/rt run-ident).
+#    -Xlinker --package-metadata=<json> / -Wl,--package-metadata=<json> become a small object next to the output
+#    (<out>.pkgnote.o) holding the same note lld writes: .note.package, SHT_NOTE, alloc, owner "FDO", type 0xcafe1a7e,
+#    desc = the JSON + NUL (systemd package-metadata spec).
+# 7. zig links without a GNU build id; gcc/clang on our distros default to one (sha1), and run-ident names every binary by
+#    it. A link gets -Wl,--build-id=sha1 unless the command line has its own --build-id.
+# 8. zig's compiler_rt (one archive member, pulled by any link that needs __aarch64_* outline atomics, __udivti3, ...)
+#    carries weak hidden memcpy/memmove/memset/memcmp/bcmp/strlen, the _chk functions and libm's sin/cos/exp/log/sqrt/...
+#    lld lets a definition in an object (weak too) beat the shared libc, so every zig-linked executable used those
+#    generic routines (memcmp/strlen are byte loops) instead of glibc's tuned IFUNC ones (G4 zig-gnu23 11-26: render
+#    thread +13% nova, +18% tiny; VERIFIED nm: main imports memcpy@GLIBC, the zig binary has local memcpy/memcmp/sinf).
+#    A Linux glibc link (not -static/-r/-nostdlib) gets <out>.libcfwd.o: a hidden strong <name> that jumps to
+#    <name>@<glibc default version> for each such function, so calls go to glibc as with gcc/clang. The list is
+#    compiler_rt's exports that glibc 2.35 also exports, with the default versions of zig's 2.35 stubs.
+# 9. zig links -l libraries as needed (a DT_NEEDED only when an object references a symbol); gcc/clang on our distros
+#    do not. The sys-host movie HLE finds the port's own FFmpeg by dlsym(RTLD_DEFAULT, "avcodec_version") and links none of
+#    it directly, so a zig-linked port lost libavcodec/libavformat from DT_NEEDED and fell back to the system FFmpeg
+#    (a gate run on the Dragon picked venus v4l2m2m, the intro movie never ended, all shots black; VERIFIED
+#    readelf -d: main NEEDED libavformat/libavcodec/libavutil/libswscale, zig none). A Linux link gets -Wl,--no-as-needed
+#    FIRST, so a later -Wl,--as-needed on the command line still wins.
+# 10. NXGLUE_OBJCACHE_DIR=<dir> (unset = off, the default; owner 12-02: guest-code cache misses cost 16 min): a per-file object
+#    cache for compiles (-c, one C/C++ source, -o). Key = sha256 of this script, the zig binary, cc|c++, the source extension, the
+#    final words given to zig minus the source, -o, the dependency-file options and the include-dir options (-I/-isystem/-iquote/
+#    -idirafter: their whole effect is in the preprocessed text), that preprocessed text (zig -E -P with the same words: every
+#    header, macro and __FILE__ expansion), the host CPU (uname -m + /proc/cpuinfo flags) and the ZIG_* environment (cache dirs
+#    excepted). A hit copies the stored object; a miss runs the compile exactly as without the cache and stores its object. The
+#    -E pass writes the dependency file (-MMD/-MD) under the name and target the compile would. Not cached: a source or header
+#    that uses __DATE__/__TIME__/__TIMESTAMP__ or #embed, more than one input, -E/-S/-M/-fsyntax-only, response files, profiles.
+#    Paths (12-04 guest-cache, owner "one cache entry per game + lifter"): the -E text keeps its line markers, and the key holds
+#    them and the working directory AFTER the command's -ffile-prefix-map / -fdebug-prefix-map / -fmacro-prefix-map (OLD=NEW;
+#    the last matching map wins, a plain prefix match, as clang applies them; the maps themselves are keyed by NEW only). Those
+#    are exactly the names the object's debug info records, so a hit is byte-identical to a fresh compile: the same source in
+#    two trees shares one entry when the build maps the tree-specific prefixes (mk/guestlifter.mk GUESTLIFTER_PATHMAP does for
+#    lifted guest code), and stays two entries when it does not. NXGLUE_OBJCACHE_MAX_GB (30): LRU bound,
+#    pruned to 80 % at most every 10 min. NXGLUE_OBJCACHE_LOG=<file>: one line per compile "HIT|MISS|SKIP <key|why> <src> <ms>".
+# 11. Windows targets (-target / --target= *-windows-*; zig's mingw-w64 + UCRT, windows-android plan D1 / W1): the ELF and glibc
+#    steps are not done. No -fPIE / -pie (5: PE images are relocatable by their base relocations), no package-metadata note (6: ELF
+#    only; the option is dropped, the PE form of the commit note is W4's), a plain -Wl,--build-id (7: lld writes a CodeView debug
+#    directory entry whose GUID is the build id, VERIFIED zig 0.17.0 "RSDS" in the image), no glibc forwards (8) or --no-as-needed
+#    (9) (Linux targets only), no --allow-shlib-undefined (2: the glibc-floor stub problem does not exist there). 3, 4, 10 apply;
+#    1 compiles into a scratch directory (zig writes <source>.obj into the working directory when -o is /dev/null).
+# 12. Android targets (*-linux-android*, windows-android plan D2 / D18 / A1): zig 0.17.0 carries no bionic, so the build names a libc
+#    paths file (`--libc <file>`, shared/toolchain.mk NXGLUE_ANDLIBC: the NDK sysroot slice tools/ci/build-deps.sh --android installs).
+#    zig cc has no --libc option ("unknown clang option", VERIFIED zig 0.17.0); zig reads the file from ZIG_LIBC, so --libc <file> /
+#    --libc=<file> is taken off the command line and given to zig (and its sub-steps here) as ZIG_LIBC. Relative paths in the file are
+#    relative to the file's own folder (the slice travels: ~/nxglue-deps is synced to other boxes under other homes); zig wants
+#    absolute ones, so such a file is rewritten once into ZIG_GLOBAL_CACHE_DIR (default ~/.cache/zig)/nxglue-libc/<hash>.txt.
+#    A link gets -dynamic (zig links an executable statically against a given libc otherwise: "cannot open crtbegin_static.o",
+#    VERIFIED) and -Wl,-z,max-page-size=16384 (16 KB-page devices, plan 3.1). Not done for Android: glibc forwards (8),
+#    --no-as-needed (9), --allow-shlib-undefined (2: the NDK stubs are the API level's own). 1, 3-7 and 10 apply as on Linux.
+# SPDX-License-Identifier: MIT
+z=${1:?usage: zig-cc <zig> cc|c++ args...}; m=${2:?usage: zig-cc <zig> cc|c++ args...}; shift 2
+# (11, 12) the target OS: win=1 for a *-windows-* target, and=1 for a *-android* target
+win=0; and=0; p=; for x in "$@"; do case "$p|$x" in -target\|*-windows*|*\|--target=*-windows*) win=1;; -target\|*-android*|*\|--target=*-android*) and=1;; esac; p=$x; done
+# (12) --libc <file>: zig's libc paths file, handed over as ZIG_LIBC (relative paths made absolute in a cached copy)
+zcc_libc() { local f d h c; f=$(readlink -f "$1") || { echo "zig-cc: no libc file $1" >&2; exit 2; }; [ -f "$f" ] || { echo "zig-cc: no libc file $1" >&2; exit 2; }
+  if ! grep -q '^[a-z0-9_]*=[^/]' "$f"; then export ZIG_LIBC=$f; return; fi
+  d=${f%/*}; h=$( { echo "$d"; cat "$f"; } | sha256sum | cut -c1-24); c=${ZIG_GLOBAL_CACHE_DIR:-$HOME/.cache/zig}/nxglue-libc/$h.txt
+  if [ ! -s "$c" ]; then mkdir -p "${c%/*}" || exit 2
+    awk -v d="$d" -F= '/^[a-z0-9_]+=/ { k = $1; v = substr($0, length(k) + 2); if (v != "" && v !~ /^\//) v = d "/" v; print k "=" v; next } { print }' "$f" > "$c.$$" && mv -f "$c.$$" "$c" || exit 2; fi
+  export ZIG_LIBC=$c; }
+a=(); n=$#; args=("$@"); i=0
+while [ $i -lt $n ]; do x=${args[i]}
+  case "$x" in --libc) zcc_libc "${args[i+1]:-}"; i=$((i+2)); continue;; --libc=*) zcc_libc "${x#--libc=}"; i=$((i+1)); continue;; esac
+  a+=("$x"); i=$((i+1)); done
+set -- "${a[@]}"
+set -- -UNDEBUG -fno-sanitize=undefined "$@"
+# (4b) AArch64 -march=armv8.N-a[+feat...] (the lifter's floor flags, CP_FLOOR_A64_CFLAGS) is no zig CPU name ("unknown CPU:
+#      'armv8.2_a'", VERIFIED zig 0.17.0, a template port's arm64 game code): it becomes -mcpu=generic+v8_Na[+feat...] with clang's fp16 =
+#      zig's fullfp16, exactly as gamebuild add_cflags does for the on-device build.
+zcc_march() { local v=${1#-march=armv} mm r o f; mm=${v%%-a*}; r=${v#"$mm"-a}; o="-mcpu=generic+v${mm/./_}a"
+  local IFS=+; for f in ${r#+}; do [ -n "$f" ] || continue; [ "$f" = fp16 ] && f=fullfp16; o+="+$f"; done; printf %s "$o"; }
+a=(); for x in "$@"; do case "$x" in -march=armv[0-9]*.[0-9]*-a|-march=armv[0-9]*.[0-9]*-a+*) x=$(zcc_march "$x");;
+  -march=*|-mcpu=*) v=${x#*=}; x="-mcpu=${v//-/_}";; esac; a+=("$x"); done; set -- "${a[@]}"
+link=1
+for x in "$@"; do case "$x" in -c|-S|-E|-M|-MM|-fsyntax-only) link=0;; esac; done
+pie=1; for x in "$@"; do case "$x" in -shared|-r|-static|-no-pie|-nopie|-static-pie) pie=0;; esac; done
+[ $win = 1 ] && pie=0
+if [ $link = 0 ]; then [ $win = 1 ] || set -- -fPIE "$@"; elif [ $pie = 1 ]; then set -- -fPIE "$@" -pie; fi
+if [ $link = 1 ]; then
+  pm=; have_pm=0; out=a.out; tgt=(); bid=0; a=(); args=("$@"); i=0
+  while [ $i -lt ${#args[@]} ]; do x=${args[i]}
+    case "$x" in
+      -Xlinker) case "${args[i+1]}" in --package-metadata=*) pm=${args[i+1]#--package-metadata=}; have_pm=1; i=$((i+2)); continue;; esac;;
+      -Wl,--package-metadata=*) pm=${x#-Wl,--package-metadata=}; have_pm=1; i=$((i+1)); continue;;
+      -target) tgt=(-target "${args[i+1]}");;
+      -o) out=${args[i+1]};;
+      *--build-id*) bid=1;;
+    esac
+    a+=("$x"); i=$((i+1))
+  done
+  set -- "${a[@]}"
+  case "${tgt[1]:-}" in *-linux-gnu*|*-linux-musl*) set -- -Wl,--no-as-needed "$@";; esac
+  # (12) Android: a dynamic link (unless -static / -r) and 16 KB-aligned segments on every link
+  if [ $and = 1 ]; then st=0; for x in "$@"; do case "$x" in -static|-static-pie|-r) st=1;; esac; done
+    [ $st = 1 ] || set -- -dynamic "$@"; set -- "$@" -Wl,-z,max-page-size=16384; fi
+  if [ $bid = 0 ]; then if [ $win = 1 ]; then set -- "$@" -Wl,--build-id; else set -- "$@" -Wl,--build-id=sha1; fi; fi
+  if [ $have_pm = 1 ] && [ $win = 0 ]; then
+    n=${#pm}; o="$out.pkgnote.o"
+    { printf '.section .note.package,"a",%%note\n.balign 4\n.long 4\n.long %d\n.long 0xcafe1a7e\n.asciz "FDO"\n' $((n+1))
+      [ $n = 0 ] || printf '%s' "$pm" | od -An -v -tu1 | sed 's/^ *//; s/ *$//; s/  */,/g; s/^/.byte /'
+      printf '.byte 0\n.balign 4\n'; } > "$o.S" || exit 1
+    "$z" cc "${tgt[@]}" -c -x assembler "$o.S" -o "$o" || exit 1
+    set -- "$@" "$o"
+  fi
+  fwd=; case "${tgt[1]:-}" in aarch64-linux-gnu*) fwd=aarch64;; x86_64-linux-gnu*) fwd=x86_64;; esac
+  for x in "$@"; do case "$x" in -static|-static-pie|-r|-nostdlib|-nodefaultlibs|-nolibc) fwd=;; esac; done
+  if [ -n "$fwd" ]; then
+    m2=ceilf128,cosf128,exp2f128,expf128,fabsf128,floorf128,fmaf128,fmaxf128,fminf128,fmodf128,log10f128,log2f128,logf128,roundf128,sincosf128,sinf128,sqrtf128,tanf128,truncf128
+    m1=bcmp,ceil,ceilf,ceill,cos,cosf,cosl,exp2l,expl,fabs,fabsf,fabsl,floor,floorf,floorl,fma,fmaf,fmal,fmax,fmaxf,fmaxl,fmin,fminf,fminl,fmod,fmodf,fmodl,log10,log10f,log10l,log2l,logl,memcmp,memmove,memset,round,roundf,roundl,sin,sincos,sincosf,sincosl,sinf,sinl,sqrt,sqrtf,sqrtl,strlen,tan,tanf,tanl,trunc,truncf,truncl
+    chk=__chk_fail,__memcpy_chk,__memmove_chk,__memset_chk,__strcat_chk,__strcpy_chk,__strncat_chk,__strncpy_chk
+    if [ $fwd = aarch64 ]; then j=b
+      tab="GLIBC_2.17:memcpy,$m1,$chk,__stack_chk_fail GLIBC_2.27:$m2,exp2f,expf,log2f,logf GLIBC_2.29:exp,exp2,log,log2"
+    else j=jmp
+      tab="GLIBC_2.14:memcpy GLIBC_2.2.5:$m1 GLIBC_2.26:$m2 GLIBC_2.27:exp2f,expf,log2f,logf GLIBC_2.29:exp,exp2,log,log2 GLIBC_2.3.4:$chk GLIBC_2.4:__stack_chk_fail"
+    fi
+    o="$out.libcfwd.o"
+    { echo .text; for e in $tab; do v=${e%%:*}
+        for s in $(echo "${e#*:}" | tr , ' '); do
+          printf '.globl %s\n.hidden %s\n.type %s,%%function\n.p2align 4\n%s:\n  %s __nxgfwd_%s\n.size %s, .-%s\n.symver __nxgfwd_%s, %s@%s\n' \
+            $s $s $s $s $j $s $s $s $s $s $v
+        done; done; } > "$o.S" || exit 1
+    "$z" cc "${tgt[@]}" -c -x assembler "$o.S" -o "$o" || exit 1
+    set -- "$@" "$o"
+  fi
+fi
+# (10) per-file object cache (NXGLUE_OBJCACHE_DIR; see 10. above). Returns (falls through to the plain compile) when the
+#      command is not cacheable; otherwise ends the script with the compile's exit status.
+zoc_log() { [ -z "${NXGLUE_OBJCACHE_LOG:-}" ] || printf '%s %s %s %s\n' "$1" "$2" "$3" $(( ($(date +%s%N) - zoc_t0) / 1000000 )) >> "$NXGLUE_OBJCACHE_LOG" 2>/dev/null; }
+zoc_id() { # zoc_id <file>: sha256 of a file, memo keyed by path + size + date
+  local f st mf; f=$(readlink -f "$1") || return 1; st=$(stat -c '%s %Y' "$f") || return 1
+  mf=$D/.id/$(printf '%s %s' "$f" "$st" | sha256sum | cut -c1-32)
+  [ -s "$mf" ] && { cat "$mf"; return 0; }
+  mkdir -p "$D/.id" && sha256sum < "$f" | cut -c1-64 > "$mf.$$" && mv -f "$mf.$$" "$mf" && cat "$mf"; }
+zoc_prune() { # LRU: at most every 10 min, under a lock; down to 80 % of NXGLUE_OBJCACHE_MAX_GB (30) by object date (a hit touches it)
+  local max=$(( ${NXGLUE_OBJCACHE_MAX_GB:-30} * 1073741824 )) tot t s p
+  [ -n "$(find "$D/.pruned" -maxdepth 0 -mmin -10 2>/dev/null)" ] && return 0
+  exec 9>"$D/.prune.lock" || return 0; flock -n 9 || { exec 9>&-; return 0; }; touch "$D/.pruned"
+  tot=$(du -sb "$D/v1" 2>/dev/null | cut -f1)
+  if [ "${tot:-0}" -gt "$max" ]; then
+    while read -r t s p; do [ "$tot" -le $((max / 10 * 8)) ] && break; rm -f "$p" && tot=$((tot - s)); done \
+      < <(find "$D/v1" -type f -name '*.o' -printf '%T@ %s %p\n' | sort -n)
+  fi
+  exec 9>&-; }
+zoc_map() { # zoc_map [path] < text: the line-marker paths of -E text (with "path": each whole line) rewritten by the prefix
+  # maps in pm (OLD=NEW; the last matching one wins, a plain prefix match), the names clang writes into debug info
+  [ ${#pm[@]} = 0 ] && { cat; return; }
+  awk -v maps="$(printf '%s\n' "${pm[@]#*-prefix-map=}")" -v whole="${1:-}" '
+    BEGIN { n = split(maps, M, "\n"); for (j = 1; j <= n; j++) { p = index(M[j], "="); O[j] = substr(M[j], 1, p - 1); N[j] = substr(M[j], p + 1) } }
+    function rp(s,   j) { for (j = n; j >= 1; j--) if (O[j] != "" && substr(s, 1, length(O[j])) == O[j]) return N[j] substr(s, length(O[j]) + 1); return s }
+    whole == "path" { print rp($0); next }
+    /^# [0-9]+ "/ { q = index($0, "\""); r = substr($0, q + 1); e = index(r, "\""); print substr($0, 1, q) rp(substr(r, 1, e - 1)) substr(r, e); next }
+    { print }'; }
+zcc_objcache() {
+  local D=$NXGLUE_OBJCACHE_DIR zoc_t0 x i n src= out= dep=0 mf=0 mt=0 cc=0 ext; zoc_t0=$(date +%s%N)
+  local -a k=() e=() pm=() args=("$@")
+  n=${#args[@]}; i=0
+  while [ $i -lt $n ]; do x=${args[i]}
+    case "$x" in
+      -E|-S|-M|-MM|-fsyntax-only|-|@*|-save-temps*|-fprofile-use*|-fprofile-instr-use*|-fprofile-sample-use*) return 0;;
+      -c) cc=1; k+=("$x");;
+      -o) out=${args[i+1]}; i=$((i+1));;
+      -o*) out=${x#-o};;
+      -MF|-MT|-MQ) e+=("$x" "${args[i+1]}"); [ "$x" = -MF ] && mf=1; [ "$x" = -MF ] || mt=1; i=$((i+1));;
+      -MF*) e+=("$x"); mf=1;;
+      -MT*|-MQ*) e+=("$x"); mt=1;;
+      -MMD|-MD) e+=("$x"); dep=1;;
+      -MP) e+=("$x");;
+      -I|-isystem|-iquote|-idirafter) e+=("$x" "${args[i+1]}"); i=$((i+1));;
+      -I*|-isystem*|-iquote*|-idirafter*) e+=("$x");;
+      -ffile-prefix-map=*=*|-fdebug-prefix-map=*=*) e+=("$x"); pm+=("${x#-f}"); k+=("${x%%=*}=NEW=${x#*=*=}");;
+      -fmacro-prefix-map=*=*) e+=("$x"); k+=("${x%%=*}=NEW=${x#*=*=}");;  # its whole effect (__FILE__) is in the -E text
+      -target|-x|-Xclang|-mllvm|-D|-U|-include|-imacros|-isysroot|--sysroot|--param|-Xpreprocessor|-Xassembler|-arch|-MJ)
+        k+=("$x" "${args[i+1]}"); e+=("$x" "${args[i+1]}"); i=$((i+1));;
+      -*) k+=("$x"); e+=("$x");;
+      *.c|*.cc|*.cpp|*.cxx|*.c++|*.C) [ -z "$src" ] && [ -f "$x" ] || return 0; src=$x;;
+      *) return 0;;
+    esac; i=$((i+1)); done
+  [ $cc = 1 ] && [ -n "$src" ] && [ -n "$out" ] || return 0
+  mkdir -p "$D/v1" "$D/tmp" 2>/dev/null || return 0
+  local tmp; tmp=$(mktemp "$D/tmp/oc.XXXXXXXX") || return 0
+  # the -E pass: same words, preprocess only; it writes the dependency file the compile would (name + target from -o).
+  # __DATE__ / __TIME__ / __TIMESTAMP__ become markers here (this text only feeds the key): a source that uses one is not cached
+  [ $dep = 1 ] && [ $mf = 0 ] && e+=(-MF "${out%.*}.d"); [ $dep = 1 ] && [ $mt = 0 ] && e+=(-MQ "$out")
+  if ! "$z" "$m" "${e[@]}" -Wno-builtin-macro-redefined -D__DATE__=__nxgoc_DATE__ -D__TIME__=__nxgoc_TIME__ -D__TIMESTAMP__=__nxgoc_TIMESTAMP__ \
+       -E "$src" -o "$tmp" 2>/dev/null; then rm -f "$tmp"; zoc_log SKIP preprocess-failed "$src"; return 0; fi
+  if grep -v '^# [0-9]' "$tmp" | grep -q -e '__nxgoc_' -e '^[[:space:]]*#[[:space:]]*embed'; then rm -f "$tmp"; zoc_log SKIP date-or-embed "$src"; return 0; fi
+  ext=${src##*.}
+  local key; key=$( { echo "nxglue-objcache 2"; echo "script $(zoc_id "$0")"; echo "zig $(zoc_id "$z")"; echo "mode $m"; echo "ext $ext"
+      echo "host $(uname -m) $(grep -m1 -E '^(flags|Features)' /proc/cpuinfo 2>/dev/null | sha256sum | cut -c1-16)"
+      env | grep '^ZIG_' | grep -v CACHE_DIR | sort; printf 'arg %s\n' "${k[@]}"; echo "cwd $(printf '%s\n' "$PWD" | zoc_map path)"
+      echo "src $(zoc_map < "$tmp" | sha256sum | cut -c1-64)"; } | sha256sum | cut -c1-40)
+  rm -f "$tmp"
+  local ent=$D/v1/${key:0:2}/$key.o
+  if [ -f "$ent" ] && cp --reflink=auto "$ent" "$out.oc$$" 2>/dev/null && mv -f "$out.oc$$" "$out"; then
+    touch -c "$ent"; zoc_log HIT "$key" "$src"; exit 0; fi
+  rm -f "$out.oc$$"
+  "$z" "$m" "$@"; local rc=$?
+  if [ $rc = 0 ] && [ -f "$out" ]; then
+    mkdir -p "${ent%/*}" && cp --reflink=auto "$out" "$ent.$$" 2>/dev/null && mv -f "$ent.$$" "$ent" || rm -f "$ent.$$"
+    zoc_log MISS "$key" "$src"; zoc_prune; fi
+  exit $rc; }
+[ $link = 0 ] && [ -n "${NXGLUE_OBJCACHE_DIR:-}" ] && zcc_objcache "$@"
+case " $* " in *" -fsyntax-only "*) ;; *) [ $link = 1 ] && [ $win = 0 ] && [ $and = 0 ] && set -- "$@" -Wl,--allow-shlib-undefined; exec "$z" "$m" "$@";; esac
+a=(); for x in "$@"; do [ "$x" = -fsyntax-only ] || a+=("$x"); done
+# (11) for a Windows target zig ignores -o /dev/null and writes <source>.obj into the working directory (VERIFIED zig 0.17.0:
+#      a make cross-check left core/core.obj and -.obj for stdin): compile into a scratch directory instead
+if [ $win = 1 ]; then t=$(mktemp -d "${TMPDIR:-/tmp}/zigcc-syn.XXXXXX") || exit 1
+  "$z" "$m" "${a[@]}" -c -o "$t/syntax.obj"; rc=$?; rm -rf "$t"; exit $rc; fi
+exec "$z" "$m" "${a[@]}" -c -o /dev/null

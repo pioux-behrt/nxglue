@@ -1,0 +1,29 @@
+# Catch Phrase level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (<area>:<zone>:<x>:<y>:<z>: the game's own area and zone names and that zone's arrival point from the
+# game's own destination list; runtime/catch_warp.c asks the game's map change for it) and the zone the backend reports
+# on arrival. The game goes there at the next moment the player is free to move in the field (not from the title).
+# The bench route names bedroom (CATCH_WARP=bedroom).
+#build_id	0a3f0d21e67dad80
+#id	label	point	scene	needs	help
+bedroom	Home, upstairs	t001r01:t001r0102:6168:0:282	t001r0102	-	The player's room (the bench point)
+home_town	Home town	area02:town001:2000:0:800	town001	-	The town the journey starts in
+lab	Professor's lab	t001r03:t001r0301:600:0:1000	t001r0301	-	The lab in the home town
+route_1	First route	area02:road001:1800:150:-2000	road001	-	The road north of the home town
+town_2	Second town	area02:town002:2300:350:-5100	town002	-	North of the first route; its gym opens last
+forest	Bug forest	forest:forest001:3950:0:6300	forest001	-	The forest on the way to the first gym
+city_rock	Rock gym city	area03:town003:1650:100:3000	town003	-	The city of the first gym
+mountain	Mountain cave	r004d01:r004d0101:1800:0:3650	r004d0101	-	The cave under the mountain, first floor
+city_water	Water gym city	area04:town004:10445:0:1300	town004	-	The city of the second gym
+city_port	Harbour city	area09:town006:275:0:4900	town006	-	The city of the third gym and the ship
+ship	Cruise ship	t006r0302:t006r0302:1950:0:350	t006r0302	-	The cruise ship, first deck
+tunnel	Dark tunnel	r010d01:r010d0101:2250:0:950	r010d0101	-	The unlit tunnel, first floor
+tower_town	Tower town	area08:town005:7650:0:600	town005	-	The small town with the tower
+tower	Spirit tower	t005r03:t005r0301:1050:0:1600	t005r0301	-	The tower, ground floor
+city_store	Store city	area06:town007:4850:0:1600	town007	-	The big city with the store and the fourth gym
+city_center	Central city	area07:town011:2450:0:6200	town011	-	The city of the company tower
+city_safari	Safari city	area02:town008:16400:150:7500	town008	-	The city of the fifth gym and the safari
+power_plant	Power plant	r010r01:r010r0101:550:0:3800	r010r0101	-	The old power plant
+islands	Ice islands	r020d01:r020d0101:3250:0:2200	r020d0101	-	The frozen islands, first floor
+last_road	Last road	r023d01:r023d0101:1150:0:2100	r023d0101	-	The cave road to the league, first floor
+plateau	League plateau	area01:town010:1150:400:-900	town010	-	The plateau before the league
+hidden_cave	Hidden cave	t004d01:t004d0101:3550:0:2400	t004d0101	-	The cave by the water gym city (after the league)

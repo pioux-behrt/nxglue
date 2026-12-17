@@ -1,0 +1,6 @@
+# T1 golden keyboard_pad_merge (tests/unit/t_traces.c: the player-1 state after each frame line)
+F1 t=16 c=1 b=00000003 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F2 t=33 c=1 b=00000003 L=0,32767 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F3 t=50 c=1 b=00000003 L=0,-14186 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F4 t=66 c=1 b=00000003 L=32767,-15696 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F5 t=83 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad

@@ -1,0 +1,26 @@
+# tests/b2/expected-skips.txt: every test the B2 run may skip, with its tag and why (tab-separated:
+# test<TAB>tag<TAB>why). tests/b2/run.sh fails on a skip not listed here, on a skip whose reason doesn't start with
+# "<tag>:", and on a listed test that ran (PASS or FAIL: remove its line). Tags:
+#   B3        CONTRACTS §1.12 puts the behaviour in B3 (threads, guest waits, regions, presents, prep_add code, ...)
+#   M1b       needs the stage-A NVN core in the library (src/nvn/ links LASRecomp until M1b; §1.12 doesn't list it)
+#   V2        needs a second hash version (F6.3; only GFXHOST_HASH_V1 exists)
+#   ENV       the machine lacks something the test copies (a system TrueType / CFF font file, libfontconfig.so.1)
+#   VALIDATE  needs an GFXHOST_VALIDATE build, which make test-b2-lib doesn't make
+t_hash_v1_after_v2	V2	V2: F6.3: only GFXHOST_HASH_V1 exists; the check needs a V2 (later)
+t_inline_lane	M1b	M1b: needs recorded draws reaching on_draw (M1b) through the scripted guest
+t_rule_hook_filter_per_owner	M1b	M1b: F6.9 routes draws: needs on_draw called by the core (M1b), not only the scripted guest
+t_service_from_other_lane	B3	B3: needs an inline-lane context (B3) to pass a worker service across lanes
+t_setting_get_wrong_lane	B3	B3: lane callbacks run only from B3; the worker-lane call is in t_lanes t_worker_lane_result_calls
+t_texkey_library	B3	B3: needs texture uploads and on_texture (M1b) through the scripted guest (B3)
+t_validate_wrong_lane_fatal	VALIDATE	VALIDATE: needs a GFXHOST_VALIDATE build of the library; the B2 makefile builds the default configuration
+hw_gmem_udmabuf	hw	hw: needs udmabuf + dma-buf import; run by the bench harness and make test-hw (TH_HW=1)
+hw_gmem_udmabuf_mprotect	hw	hw: as hw_gmem_udmabuf
+hw_gmem_import	hw	hw: needs VK_EXT_external_memory_host; TH_HW=1
+hw_gmem_placed	hw	hw: needs VK_EXT_map_memory_placed; TH_HW=1
+hw_gmem_sparse_udmabuf	hw	hw: the sparse layout with udmabuf chunks; run by the bench harness and make test-hw (TH_HW=1)
+hw_gmem_sparse_import	hw	hw: the sparse layout with host-import chunks; TH_HW=1
+hw_gmem_sparse_placed	hw	hw: the sparse layout with placed chunks; TH_HW=1
+hw_gmem_sparse_chunk2	hw	hw: the sparse layout, 2 MB chunks, the device's own backing (the 2 MB / 4 MB pair, §24.5 Q11); TH_HW=1
+hw_gmem_sparse_chunk4	hw	hw: as hw_gmem_sparse_chunk2, 4 MB chunks; TH_HW=1
+t_font_fontconfig_skips_cff	ENV	ENV: needs a CFF system font file (Noto Sans CJK .ttc) to copy and libfontconfig.so.1
+t_font_real_console_dump	ENV	ENV: needs GFXHOST_TEST_BFTTF (a real console .bfttf, local only)

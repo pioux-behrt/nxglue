@@ -1,0 +1,7 @@
+build/
+# characterisation recordings are game-derived: local only, never committed (CONTRACTS 7.3)
+tests/golden-local/
+*.hhrec
+*.wav
+build*/
+fontcard-out/

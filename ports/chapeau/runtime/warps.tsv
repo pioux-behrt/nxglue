@@ -1,0 +1,21 @@
+# Hat Trick level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (world:<home stage>: the Odyssey flies to that kingdom, runtime/hattrick_warp.c) and the stage the
+# backend reports on arrival (a retail stage name, written by hand). The game goes there from a running stage (the
+# backend's safe point: the stage scene's control, 60 frames in). The bench routes name these ids (HATTRICK_WARP=<id>);
+# the player's Gameplay > Level select rows are the same rows.
+#build_id	3ca12dfaaf9c82da
+#id	label	point	scene	needs	help
+waterfall	Waterfall kingdom	world:WaterfallWorldHomeStage	WaterfallWorldHomeStage	-	The second kingdom, home stage
+sand	Desert kingdom	world:SandWorldHomeStage	SandWorldHomeStage	-	The desert kingdom (the standard bench point)
+forest	Forest kingdom	world:ForestWorldHomeStage	ForestWorldHomeStage	-	The forest kingdom, home stage
+lake	Lake kingdom	world:LakeWorldHomeStage	LakeWorldHomeStage	-	The lake kingdom, home stage
+cloud	Cloud kingdom	world:CloudWorldHomeStage	CloudWorldHomeStage	-	The kingdom above the clouds
+lost	Lost island	world:ClashWorldHomeStage	ClashWorldHomeStage	-	The small lost island
+snow	Snow kingdom	world:SnowWorldHomeStage	SnowWorldHomeStage	-	The snow kingdom, home stage
+sea	Beach kingdom	world:SeaWorldHomeStage	SeaWorldHomeStage	-	The beach kingdom, home stage
+lava	Food kingdom	world:LavaWorldHomeStage	LavaWorldHomeStage	-	The volcano kitchen kingdom
+ruined	Ruined kingdom	world:BossRaidWorldHomeStage	BossRaidWorldHomeStage	-	The ruined kingdom, home stage
+moon	Moon kingdom	world:MoonWorldHomeStage	MoonWorldHomeStage	-	The moon, home stage
+peach	Castle garden kingdom	world:PeachWorldHomeStage	PeachWorldHomeStage	-	The castle garden after the story
+dark	Far side of the moon	world:Special1WorldHomeStage	Special1WorldHomeStage	-	The first post-game moon kingdom
+darker	Darkest side	world:Special2WorldHomeStage	Special2WorldHomeStage	-	The last post-game moon kingdom

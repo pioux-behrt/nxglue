@@ -1,0 +1,5 @@
+# rpg: instruction patches, data form (guest-lifter patchdata; never Python). Tab separated, one row per patch:
+#   build id (16 hex)	address (0x...)	-	C statement
+# Example (a native-call bridge ending in br x30, returned from the lifted function):
+#   0123456789abcdef	0x700017c38c	-	return;
+# No rows = no patches (or set `patches = none` in guestlifter.profile).

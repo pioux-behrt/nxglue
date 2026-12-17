@@ -1,0 +1,7 @@
+# Banana Split hook rows (NxgluePort.hook_table; core/rt CONTRACTS 16). Hand-written from the retail executable's own
+# symbols. CGameArchitectureSupport::Update is a kept body (hle_symbols.txt + hle_keep.txt): the catch-up tick, in
+# game_clock mode (runtime/banana_catchup.c's game clock). RemoveFromInventory returns at once while the values row
+# unlimited_items is on (main build f48bd40d89b529c1, 1.0.2).
+#build	site	expect	kind	arg	name
+*	_ZN24CGameArchitectureSupport6UpdateEv	-	catchup_tick	-	CGameArchitectureSupport::Update
+f48bd40d89b529c1	_ZN12CPlayerState19RemoveFromInventoryERK10CGameStateN12NPlayerState9EItemTypeEi	-	skip_if	unlimited_items	CPlayerState::RemoveFromInventory (cheat)

@@ -1,0 +1,2 @@
+# Flower Power (Super Mario Bros. Wonder 1.2.1, main build ff773e90972d544e): instruction patches (guest-lifter patch
+# data: build, address, expected word, C statement in place of that instruction). None: guestlifter.profile patches = none.

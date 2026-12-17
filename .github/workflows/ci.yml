@@ -1,0 +1,119 @@
+# ci: the public CI of the nxglue app (owner 12-15). On every push to main and every pull request, on GitHub-hosted runners of
+# each arch: ubuntu-24.04 (x86_64) and ubuntu-24.04-arm (native aarch64; never QEMU or emulation). Steps: the third-party deps
+# prefix (tools/ci/build-deps.sh, pinned sources, cached by its hash), the pinned zig, the library rules (make check), the unit
+# tests of the G0 tier that need no game files (tools/ci/unit-tests.sh; Vulkan ones on lavapipe), then the SDK bundle and the app over every `ship`
+# row of ports/ship.tsv (make app). No game files, keys, dumps or secrets; no render tests; never make gen or a game-library link.
+# The workflow source lives in the monorepo as tools/ci/github/workflows/ci.yml; tools/publish.sh exports it here.
+# SPDX-License-Identifier: MIT
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    name: app (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, arch: x86_64 }
+          - { runner: ubuntu-24.04-arm, arch: aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    env:
+      NXGLUE_DEPS: ${{ github.workspace }}/../nxglue-deps
+      NXGLUE_ZIG_HOME: ${{ github.workspace }}/../nxglue-deps/zig
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Machine
+        run: uname -srm; nproc; free -g | head -2; df -h . | tail -1
+      - name: Build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq $(grep -v '^#' tools/ci/apt-packages.txt)
+      - name: Test-only packages (cross libc headers and qemu-user for the guest-lifter forms of the other arch, lavapipe, spirv-tools, glslang, userfaultfd)
+        run: |
+          case ${{ matrix.arch }} in x86_64) x="gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user";; aarch64) x="gcc-x86-64-linux-gnu libc6-dev-amd64-cross";; esac
+          sudo apt-get install -y -qq --no-install-recommends $x mesa-vulkan-drivers spirv-tools glslang-tools
+          # gfx-host t_lib_gmem_uffd tracks guest memory with userfaultfd, which the runner image keeps root-only
+          sudo sysctl -w vm.unprivileged_userfaultfd=1
+      - name: Keys
+        id: key
+        run: |
+          [ "$(uname -m)" = "${{ matrix.arch }}" ] || { echo "runner is $(uname -m), want ${{ matrix.arch }}"; exit 1; }
+          echo "deps=$(tools/ci/build-deps.sh --hash | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "zig=$(sed -n 's/^NXGLUE_ZIG_VERSION := //p' shared/toolchain.mk)" >> "$GITHUB_OUTPUT"
+      - name: Deps archive cache
+        id: depscache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/deps-out/deps-*.tar.zst
+          key: deps-${{ matrix.arch }}-${{ steps.key.outputs.deps }}
+      - name: Build deps archive (pinned upstream sources)
+        if: steps.depscache.outputs.cache-hit != 'true'
+        run: tools/ci/build-deps.sh "$RUNNER_TEMP/deps-out"
+      - name: Save deps archive (main's cache is the one tags and pull requests restore)
+        if: steps.depscache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/deps-out/deps-*.tar.zst
+          key: deps-${{ matrix.arch }}-${{ steps.key.outputs.deps }}
+        continue-on-error: true
+      - name: Unpack deps
+        run: |
+          f=$(ls "$RUNNER_TEMP"/deps-out/deps-${{ steps.key.outputs.deps }}-*.tar.zst); echo "$f"
+          mkdir -p "$RUNNER_TEMP/deps" && tar --zstd -xf "$f" -C "$RUNNER_TEMP/deps"
+          echo "DEPS=$RUNNER_TEMP/deps" >> "$GITHUB_ENV"
+      - name: Zig cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.NXGLUE_ZIG_HOME }}
+          key: zig-${{ matrix.arch }}-${{ steps.key.outputs.zig }}-${{ hashFiles('tools/sdk/fetch-zig.sh') }}
+      - name: Zig (pinned, sha256-checked)
+        id: zig
+        run: |
+          tools/sdk/fetch-zig.sh ${{ matrix.arch }}
+          echo "NXGLUE_ZIG=$NXGLUE_ZIG_HOME/${{ steps.key.outputs.zig }}/${{ matrix.arch }}-linux/zig" >> "$GITHUB_ENV"
+      - name: Library rules (make check)
+        if: ${{ !cancelled() && steps.zig.outcome == 'success' }}
+        run: make check
+      - name: Unit tests (tools/ci/unit-tests.sh, the G0 targets one at a time)
+        if: ${{ !cancelled() && steps.zig.outcome == 'success' }}
+        run: tools/ci/unit-tests.sh
+      - name: SDK bundle (make sdk)
+        id: sdk
+        if: ${{ !cancelled() && steps.zig.outcome == 'success' }}
+        run: make sdk TRIPLE=${{ matrix.arch }}-linux DEPS="$DEPS" OUT="$RUNNER_TEMP/sdk"
+      - name: App over the ship ports (make app)
+        id: app
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: |
+          sdk=$RUNNER_TEMP/sdk/$(cat "$RUNNER_TEMP/sdk/latest-${{ matrix.arch }}-linux")
+          ARCH=${{ matrix.arch }} NXGLUE_SDK="$sdk" DEPS="$DEPS" APP_B="$RUNNER_TEMP/app" bash tools/ports/app.sh SHADERC=-lshaderc_shared
+      - name: App summary
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: |
+          x=$RUNNER_TEMP/app/bin/nxglue; file "$x"; ls -l "$x"
+          readelf -n "$x" | grep 'Build ID'
+          ls "$RUNNER_TEMP/app/share/nxglue/ports"
+          LD_LIBRARY_PATH="$DEPS/lib" "$x" --version
+      - name: Test logs (on failure)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-logs-${{ matrix.arch }}
+          path: |
+            build/ci-logs/
+            modules/gfx-host/build/test-b2-lib/results.txt
+          retention-days: 7
+          if-no-files-found: ignore

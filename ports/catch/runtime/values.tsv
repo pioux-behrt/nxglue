@@ -1,0 +1,5 @@
+# Catch Phrase game values (core/rt cheats format, top-level CONTRACTS 5; play-tables 12-15). Hand-written.
+#build_id	0a3f0d21e67dad80
+#section cheats
+#id	page	type	label	choices	default	persist	apply	help
+max_money	cheats	toggle	Max money	-	0	yes	write:anchor.status+0x58:u32:9999999	Keeps the wallet at the most the game allows

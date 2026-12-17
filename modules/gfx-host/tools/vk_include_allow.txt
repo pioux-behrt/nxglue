@@ -1,0 +1,50 @@
+# tools/vk_include_allow.txt: the library files outside vulkan/ folders that may see the Vulkan headers (directly or through
+# our headers; tools/vk_include_guard.sh, backend design stage 2, step M3). Paths relative to modules/gfx-host. The list only
+# shrinks: each backend stage takes its files off it and its proposal note states the new count; the guard fails on a file
+# that sees Vulkan and is not here (NEW), on an entry that no longer does (STALE) and on an entry main does not have (GROWN).
+# A renamed file keeps its place with "<new path>  # renamed from <old path>". Floor: 0 at stage 16 (the null backend).
+# 2026-11-27 (stage 2): 45 files; with the 25 under src/nvn/vulkan/ and include/gfxhost_vulkan.h, 71 files see Vulkan.
+src/api/api.h
+src/api/bridge.c
+src/api/clock.c
+src/api/create.c
+src/api/devmem.c
+src/api/errors.c
+src/api/events.c
+src/api/faults.c
+src/api/frames.c
+src/api/game_size.c
+src/api/glsl_abi.c
+src/api/gmem.c
+src/api/gmem.h
+src/api/gmem_gpu.c
+src/api/gmem_sparse.c
+src/api/io.c
+src/api/lanes.c
+src/api/lost.c
+src/api/pcache_store.c
+src/api/prep.c
+src/api/present.c
+src/api/prune.c
+src/api/queries.c
+src/api/quit.c
+src/api/reserve.c
+src/api/rotate.c
+src/api/rules.c
+src/api/sched.c
+src/api/seen.c
+src/api/setters.c
+src/api/spirv_store.c
+src/api/store.c
+src/api/surface.c
+src/api/threads.c
+src/api/tickets.c
+src/api/usage.c
+src/api/version.c
+src/api/vsync.c
+src/api/xlat.c
+src/bridge/bridge.h
+src/bridge/core.c
+src/device/device.h
+src/device/policy.c
+src/device/vk_setup.c

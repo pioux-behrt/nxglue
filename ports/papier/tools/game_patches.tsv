@@ -1,0 +1,19 @@
+# Paper Mario: The Thousand-Year Door 1.0.1 main: the script engine's native-call bridges end with br x30 (a plain return
+# in a lifted function). Data form (guest-lifter patchdata: build, address, - , C statement); glgen --patches.
+0effe4af1dec3a79	0x700017c38c	-	return;
+0effe4af1dec3a79	0x700017c604	-	return;
+0effe4af1dec3a79	0x700017c864	-	return;
+0effe4af1dec3a79	0x700017ca9c	-	return;
+0effe4af1dec3a79	0x700017ccf0	-	return;
+0effe4af1dec3a79	0x700017cf30	-	return;
+# The sound class's per-frame update (vtable 7000ecaf50 slot 4, 70003c21fc) tests only the ready byte [this+0x48], which the
+# base setup sets before slot 2 stores [this+0x240/0x248/0x250]. When the setup thread blocks on the contended sound
+# mutex inside that window, the main thread runs the update and reads [this+0x248] = 0 (arm64 startup SIGSEGV at 0x8,
+# research/papier-startup-crash-20261128.md). Replace the cbz w8 so the update also waits for +0x250, the last member
+# stored. Slots 5 and 9-12 test the same byte but read none of the late members.
+0effe4af1dec3a79	0x70003c2218	0x34000608	if ((uint32_t)c->x[8] == 0 || LD64(c->x[0] + 0x250ull) == 0) { goto L_${target}; }
+# The game's scene-size writers (runtime/hooks.tsv field_writer row): the first store of the requested size (str w8, [x19, #0x3090])
+# becomes the library's Resolution pick; the next instruction (str w9, [x19, #0x3094]) stores the returned height.
+0effe4af1dec3a79	0x700030ede8	-	{ extern void nxrt_game_size_field(uint64_t, uint64_t *, uint64_t *); nxrt_game_size_field(c->x[19], &c->x[8], &c->x[9]); ST32(c->x[19] + 0x3090ull, c->x[8]); }
+0effe4af1dec3a79	0x700030eed4	-	{ extern void nxrt_game_size_field(uint64_t, uint64_t *, uint64_t *); nxrt_game_size_field(c->x[19], &c->x[8], &c->x[9]); ST32(c->x[19] + 0x3090ull, c->x[8]); }
+0effe4af1dec3a79	0x700030f088	-	{ extern void nxrt_game_size_field(uint64_t, uint64_t *, uint64_t *); nxrt_game_size_field(c->x[19], &c->x[8], &c->x[9]); ST32(c->x[19] + 0x3090ull, c->x[8]); }

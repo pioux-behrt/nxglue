@@ -1,0 +1,12 @@
+# fixture patches (d03_loops.nso)
+
+6906e666461b0801	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+6906e666461b0801	0x7000000018	0xb40000a2	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+6906e666461b0801	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+6906e666461b0801	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+6906e666461b0801	0x7000000028	0x54ffffa1	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+6906e666461b0801	0x700000003c	0x54000062	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+6906e666461b0801	0x7000000058	0x54000080	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+6906e666461b0801	0x7000000060	0x35ffffa1	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+6906e666461b0801	0x7000000078	0xb40000c2	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

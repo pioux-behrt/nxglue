@@ -1,0 +1,7 @@
+# Ivre de reves game values (NxgluePort.values; the core/rt cheats format, top-level CONTRACTS 5). Hand-written.
+# text_speed is a hook row read by the two text patches (tools/game_patches.tsv): a message pane stores its text step
+# (2.0f at pane+0x284) at each window opening; Fast stores 3x the step, Instant takes the "already at the page end"
+# branch at once. Every page still waits for the button.
+#section game
+#id	page	type	label	choices	default	persist	apply	help
+text_speed	gameplay	enum	Text speed	0=Normal,1=Fast,2=Instant	0	yes	hook	how fast message text appears: the game's speed, three times it, or the whole page at once; every page still waits for the button

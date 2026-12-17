@@ -1,0 +1,7 @@
+# reves hook rows (core/rt CONTRACTS 16; Link's Awakening 1.0.0 main, build ae16f71e002af8cb).
+# Game render size (CONTRACTS 16.1 level_table; gfx-host CONTRACTS 1.29): the game's docked dynamic-resolution level
+# list (main +0x16ed12c, int32[5] = levels 0, 3, 6, 9, 10; scene height = 1080 - 36 * level). With the game's DRS off
+# its scaler climbs to the list's first entry, so that entry is the scene size: each entry takes level + the picked
+# level (at most 16, the handheld list's last). Written once, before the game runs.
+#build	site	expect	kind	arg	name
+ae16f71e002af8cb	0x16ed12c	0,3,6,9	level_table	base=1920x1080 axis=h size=1080-36 entries=5 holds=level was=0,3,6,9,10 max=16	docked DRS levels

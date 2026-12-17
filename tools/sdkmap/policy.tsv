@@ -1,0 +1,81 @@
+# tools/sdkmap/policy.tsv: hand-written policy, no game data. Columns (tab-separated): kind, regex (Python re, searched),
+# value, reason. Rules are tried in order; the first match wins (kind note: every match).
+#   module     regex on the demangled (or raw C) function name  -> module name (default: nn::<namespace>, libc++, C)
+#   design     regex on "<module>\t<demangled name>"            -> "stays lifted by design"; value = short reason
+#   candidate  regex on "<module>\t<demangled name>"            -> a gray CANDIDATE (host-native version likely a win)
+#   note       regex on the module name                         -> a family note shown in the module hover
+#   replaced   regex on "<module>\t<demangled name>"            -> GREEN "replaced by <value>" (reason col): whole-module replacements that
+#              were host-native before the unlift log, e.g. the NVN driver behind nvnBootstrapLoader
+#   hlelib     regex on "<module>\t<demangled name>"            -> library shown for names a port binds itself (HLE_FUNC / hle_symbols.txt
+#              in its runtime, scanned via ports.tsv column 5): green = body replaced (hle_symbols.txt), blue = import binding only
+# Verdicts: research/middleware-reimpl-survey-20261119.md: d = stays lifted; a/b = candidates.
+# Proprietary or game-custom code = design. Standard open codecs (zlib, zstd, LZ4, LZ77-style SDK codecs) = candidates.
+# A function that is bound (green / pending) or blue keeps that state; design / candidate apply to gray functions only.
+
+# modules for non-nn code
+module	^(std::|__gnu_cxx::|__cxxabiv1::|__cxa_|__dynamic_cast|operator (new|delete))	libc++ and C++ ABI
+module	^(nnutilZlib_|inflate|deflate|crc32|adler32|zlib|gz[a-z]+$|uncompress|compress2?$)	zlib
+module	^(opus_|celt_|silk_|nncodec)	libopus (fixed-point)
+module	^(ZSTD_|HUF_|FSE_|ZDICT_|ZBUFF_)	zstd
+module	^(LZ4|XXH)	LZ4 and xxHash
+module	^(png_|nnpng)	libpng
+module	^(jpeg_|jinit_|jdiv_)	libjpeg
+module	^(vorbis_|ov_|_vorbis|ogg_)	libvorbis and ogg
+module	^(curl_|Curl_)	libcurl
+module	^(lua_|luaL_|luaopen_)	Lua
+module	^(lzma_|Lzma|LzmaDec|Xz)	LZMA
+module	^(pcre|PCRE)	PCRE
+module	^wslay	wslay
+module	(^|::)FMOD	FMOD
+module	(^|::)(hk[A-Z]|hkp[A-Z]|hknp|Havok)	Havok
+module	(^AK::|^AK[A-Z]\w+::|AKRESULT|^AK_|Wwise)	Wwise
+module	(^|::)(CRI|cri[A-Z]|criAtom|criSof)	CRIWARE
+module	(Bink|^BINK)	Bink
+module	(^|::)(Scaleform|GFx|SF::|Scaleform::)	Scaleform GFx
+module	^(nn::pia::|pia::|nn::nex::|nex::|Quazal|nn::nex)	Pia / NEX
+module	(^|::)(physx|Px[A-Z]|PxFoundation)	PhysX
+module	^(Bezel|bezel)	Bezel engine
+module	^(Oodle|oodle)	Oodle
+
+# stays lifted by design (proprietary, no re-implementation, or must stay bit-exact as shipped)
+design	^Wwise	proprietary middleware: stays lifted	middleware survey (d)
+design	^Havok	proprietary middleware: stays lifted	middleware survey (d)
+design	^Scaleform GFx	proprietary middleware, no open clone: stays lifted	middleware survey (d)
+design	^Pia / NEX	online middleware: stubbed at its service, not replaced	middleware survey (d), design 7
+design	^CRIWARE	CRI Atom / Sofdec: stays lifted	middleware survey (d)
+design	^Bink	proprietary, stays lifted	middleware survey
+design	^Bezel engine	proprietary game engine: stays lifted	middleware survey (d)
+design	^FMOD	proprietary middleware: stays lifted	owner 11-19
+design	^Oodle	proprietary decompressor: stays lifted (community decoders unclear clean-room status)	middleware survey (b, not by us)
+
+# gray candidates: standard open code, a host-native version is a likely speed win
+candidate	^libopus	nn::codec / libopus: host libopus behind the lifted API; bit-exactness of the fixed-point build to be checked (design S10)	
+candidate	^nn::codec	nn::codec Opus glue: host libopus behind it (hwopus)	
+candidate	^zlib	zlib: inflate native; deflate output differs between versions (save compatibility)	
+candidate	^libpng	libpng: host-native	
+candidate	^libjpeg	libjpeg: host-native	
+candidate	^libvorbis and ogg	vorbis: host-native	
+candidate	^zstd	zstd: host-native decompressor	
+candidate	^LZ4 and xxHash	LZ4 / xxHash: host-native	
+candidate	^LZMA	LZMA: host-native decompressor	
+candidate	^libcurl	curl: stub at the service rather than replace (online)	
+candidate	^PhysX	PhysX is BSD-3 open source: version check pending (survey)	
+candidate	^PCRE	PCRE: host-native	
+candidate	^Lua	Lua: host-native, version must match	
+
+# family notes shown in the module hover
+note	^nn::os$	Event and Semaphore stay lifted: signal calls MultiWait (design S4b / S4c order)
+note	^nn::os$	Thread family and TLS stay lifted at first (cold, tied to libc++ thread-local state)
+note	^nn::codec$	Opus: stays lifted unless a fixed-point host build is bit-exact (design S10)
+note	^zlib$	census: 14 of 14 ports, 842 functions; versions 1.2.8 to 1.3.1
+
+# whole-module replacement: the NVN driver is never run; nvnBootstrapLoader returns gfx-host's procs (named exports only: the driver internals are unnamed, not in the map)
+replaced	^C \(libc and other C names\)\tnvn	gfx-host	NVN driver replaced wholesale via nvnBootstrapLoader
+# library attribution for port-bound HLE names (first match wins)
+hlelib	^C \(libc and other C names\)\tnvn	gfx-host
+hlelib	^nn::(vi|gfx|nv|fontll|pl)\t	gfx-host
+hlelib	\t(nv::|nvn)	gfx-host
+hlelib	^nn::(hid|hidbus|irsensor|xcd|btm|btp)\t	input-host
+hlelib	^(nn::(audio|audioout|audctl|codec)|libopus)	audio-host
+hlelib	\tmovie::	port movie path
+hlelib	^nn::	sys-host

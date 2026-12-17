@@ -1,0 +1,37 @@
+# ports/.gitignore: what a port folder never tracks: the player's own game files, what is made from them, build output.
+# (Was each port repo's .gitignore; tools/ports/ports-check.sh rule files also refuses these if forced in.)
+/*/input/
+/*/extracted
+/*/mods/
+/*/fonts/
+/*/cache/
+/*/save/
+/*/*.ini
+generated/
+generated-*/
+gen-*/
+build/
+venv/
+__pycache__/
+.DS_Store
+exefs/
+romfs/
+control/
+images/
+*.nso
+*.nca
+*.nsp
+*.xci
+*.nsz
+*.xcz
+*.npdm
+*.nacp
+*.keys
+icon_*.dat
+*_game.so
+*_game.so.id
+*_local.tsv
+logs/
+*.log
+crash-*.txt
+*.dmp

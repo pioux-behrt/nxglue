@@ -1,0 +1,7 @@
+# tests/golden/expect.tsv: the golden replays (make test-golden). Columns (tab-separated): recording name
+# (tests/golden-local/<name>.hhrec, local only), root service, expect (pass | xfail), masks (root:name:cmd:where:off:len,
+# space-separated, or -), note. The recordings are game-derived and never committed; README.md "Recording" says how to
+# make them.
+# (no audout row for game A: its title screen opens no audout:u session, VERIFIED hhreplay list 11-13)
+game-a-title	audren:u	pass	audren:u:IAudioRenderer:4:b0:6432:800 audren:u:IAudioRenderer:4:b0:8416:16 audren:u:IAudioDevice:6:c0:14:1010	M2: timing masks (recorded on the legacy device clock): VoiceOutStatus of voice slots 0x1920+50x0x10 (played / consumed counts), render info elapsed frames 0x20e0, IAudioDevice name tail past the string (stale guest bytes)
+game-a-title	time:	xfail	-	M3: time not in sys-host yet; clock values need masks or a recorded-clock replay

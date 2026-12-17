@@ -1,0 +1,5 @@
+build/
+# input traces and logs recorded from real play stay local, never committed (CONTRACTS r0 6):
+# they can hold typed text and device identities
+tests/golden-local/
+*.ihtrace

@@ -1,0 +1,2 @@
+# Wound Up (Mario vs. Donkey Kong 1.0.0, main build 37ce685a99f0bc0f): instruction patches (guest-lifter patch data: build,
+# address, expected word, C statement in place of that instruction). None: guestlifter.profile patches = none.

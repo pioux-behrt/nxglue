@@ -1,0 +1,1 @@
+# runtime/hle_symbols.txt: the guest symbols this port implements natively (one per line); the game's own list, empty until the game is known.

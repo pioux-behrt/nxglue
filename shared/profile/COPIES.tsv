@@ -1,0 +1,5 @@
+# shared/profile/COPIES.tsv: where tools/sync_shared.sh keeps byte-identical copies of the port profile reader.
+# source (in shared/profile)	copy (in a module)	state: synced | pending <sha256 of the copy as it is now>
+nxglue_profile.h	modules/gfx-host/util/nxglue_profile.h	synced
+nxglue_profile.h	modules/sys-host/src/front/nxglue_profile.h	synced
+nxglue_profile.h	modules/input-host/src/core/nxglue_profile.h	synced

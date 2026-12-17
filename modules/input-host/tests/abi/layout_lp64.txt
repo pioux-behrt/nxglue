@@ -1,0 +1,173 @@
+# input-host (NXGLUE_ABI 3) layout, pointer 8 long 8
+InputhostControl size 40 align 8
+  InputhostControl.kind 0
+  InputhostControl.bit 4
+  InputhostControl.label 8
+  InputhostControl.ini 16
+  InputhostControl.script 24
+  InputhostControl.def_pad 32
+  InputhostControl.def_key 34
+InputhostLayout size 32 align 8
+  InputhostLayout.name 8
+  InputhostLayout.count 16
+  InputhostLayout.controls 24
+InputhostHost size 56 align 8
+  InputhostHost.abi 4
+  InputhostHost.ctx 8
+  InputhostHost.log 16
+  InputhostHost.now_ns 24
+  InputhostHost.notify 32
+  InputhostHost.mouse_grab 40
+  InputhostHost.settings_dirty 48
+InputhostConfig size 56 align 8
+  InputhostConfig.abi 4
+  InputhostConfig.host 8
+  InputhostConfig.layout 16
+  InputhostConfig.max_players 24
+  InputhostConfig.port_prefix 32
+  InputhostConfig.motion_rate_hz 40
+  InputhostConfig.flags 44
+  InputhostConfig.pointer_activity 48
+  InputhostConfig.pointer_recenter 52
+InputhostPlayerState size 64 align 8
+  InputhostPlayerState.connected 4
+  InputhostPlayerState.buttons 8
+  InputhostPlayerState.lx 12
+  InputhostPlayerState.lt 28
+  InputhostPlayerState.caps 36
+  InputhostPlayerState.family 40
+  InputhostPlayerState.builtin 44
+  InputhostPlayerState.seq 48
+  InputhostPlayerState.t_ns 56
+InputhostPlayerInfo size 92 align 4
+  InputhostPlayerInfo.device_id 8
+  InputhostPlayerInfo.device_count 12
+  InputhostPlayerInfo.family 16
+  InputhostPlayerInfo.name 28
+InputhostPadState size 32 align 4
+  InputhostPadState.buttons 4
+  InputhostPadState.lx 8
+  InputhostPadState.rt 28
+InputhostEvent size 24 align 4
+  InputhostEvent.type 4
+  InputhostEvent.player 8
+  InputhostEvent.device_id 12
+  InputhostEvent.a 16
+InputhostRumble size 20 align 4
+  InputhostRumble.low 4
+  InputhostRumble.reserved_low_hz 12
+InputhostCapture size 32 align 4
+  InputhostCapture.state 4
+  InputhostCapture.player 8
+  InputhostCapture.ms_left 24
+  InputhostCapture.serial 28
+InputhostActionDesc size 40 align 8
+  InputhostActionDesc.id 8
+  InputhostActionDesc.label 16
+  InputhostActionDesc.def_pad 24
+  InputhostActionDesc.def_key 26
+  InputhostActionDesc.flags 28
+  InputhostActionDesc.group 32
+InputhostActionInfo size 48 align 8
+  InputhostActionInfo.id 8
+  InputhostActionInfo.label 16
+  InputhostActionInfo.flags 24
+  InputhostActionInfo.group 28
+  InputhostActionInfo.enabled 32
+  InputhostActionInfo.pad 36
+  InputhostActionInfo.key 40
+  InputhostActionInfo.control 44
+InputhostMotionSample size 104 align 8
+  InputhostMotionSample.flags 4
+  InputhostMotionSample.seq 8
+  InputhostMotionSample.t_ns 16
+  InputhostMotionSample.dt_ns 24
+  InputhostMotionSample.gyro 32
+  InputhostMotionSample.accel 44
+  InputhostMotionSample.angle 56
+  InputhostMotionSample.dir 68
+InputhostPointer size 24 align 4
+  InputhostPointer.source 4
+  InputhostPointer.hidden 8
+  InputhostPointer.modifier 12
+  InputhostPointer.x 16
+InputhostSettingInfo size 88 align 8
+  InputhostSettingInfo.name 8
+  InputhostSettingInfo.alias 16
+  InputhostSettingInfo.type 24
+  InputhostSettingInfo.live 32
+  InputhostSettingInfo.min 40
+  InputhostSettingInfo.def 56
+  InputhostSettingInfo.choices 64
+  InputhostSettingInfo.choice_count 72
+  InputhostSettingInfo.desc 80
+InputhostSetting size 216 align 8
+  InputhostSetting.origin 4
+  InputhostSetting.i 8
+  InputhostSetting.f 16
+  InputhostSetting.text 24
+InputhostDeviceInfo size 236 align 4
+  InputhostDeviceInfo.id 4
+  InputhostDeviceInfo.dev_class 8
+  InputhostDeviceInfo.caps 16
+  InputhostDeviceInfo.vendor 24
+  InputhostDeviceInfo.name 28
+  InputhostDeviceInfo.identity 92
+  InputhostDeviceInfo.model 188
+InputhostDeviceOps size 32 align 8
+  InputhostDeviceOps.rumble 8
+  InputhostDeviceOps.player_index 16
+  InputhostDeviceOps.close 24
+InputhostMenuRow size 88 align 8
+  InputhostMenuRow.section 4
+  InputhostMenuRow.order 8
+  InputhostMenuRow.setting 12
+  InputhostMenuRow.name 16
+  InputhostMenuRow.label 24
+  InputhostMenuRow.help 32
+  InputhostMenuRow.unit 40
+  InputhostMenuRow.type 48
+  InputhostMenuRow.audience 52
+  InputhostMenuRow.live 56
+  InputhostMenuRow.min 60
+  InputhostMenuRow.def 72
+  InputhostMenuRow.scale 76
+  InputhostMenuRow.choice_count 80
+InputhostTouchPoint size 56 align 8
+  InputhostTouchPoint.id 4
+  InputhostTouchPoint.x 8
+  InputhostTouchPoint.pressure 16
+  InputhostTouchPoint.flags 20
+  InputhostTouchPoint.t_down_ns 24
+  InputhostTouchPoint.seq 32
+  InputhostTouchPoint.source 40
+  InputhostTouchPoint.px 44
+  InputhostTouchPoint.reserved 52
+InputhostTouchPlace size 32 align 4
+  InputhostTouchPlace.visible 4
+  InputhostTouchPlace.x 8
+  InputhostTouchPlace.h 20
+  InputhostTouchPlace.rot 24
+  InputhostTouchPlace.reserved 28
+InputhostTouchCursor size 32 align 4
+  InputhostTouchCursor.active 4
+  InputhostTouchCursor.down 8
+  InputhostTouchCursor.x 16
+  InputhostTouchCursor.wx 24
+InputhostTouchInset size 40 align 4
+  InputhostTouchInset.sx 16
+  InputhostTouchInset.rot 32
+  InputhostTouchInset.flags 36
+InputhostTouchInsets size 1296 align 4
+  InputhostTouchInsets.n 4
+  InputhostTouchInsets.stylus 8
+  InputhostTouchInsets.stylus_on 12
+  InputhostTouchInsets.inset 16
+InputhostTouchTap size 24 align 4
+  InputhostTouchTap.mode 4
+  InputhostTouchTap.x 8
+  InputhostTouchTap.active 16
+  InputhostTouchTap.reserved 20
+InputhostTouchTaps size 392 align 4
+  InputhostTouchTaps.n 4
+  InputhostTouchTaps.tap 8

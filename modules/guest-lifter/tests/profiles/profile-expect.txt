@@ -1,0 +1,537 @@
+### <H>/tests/profiles/ref-a64.profile check
+rc 0
+--- stderr
+### <H>/tests/profiles/ref-a64.profile modules
+rc 0
+sdk 0x7004000000
+main 0x7000000000
+subsdk0 0x7003000000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile hle-modules
+rc 0
+sdk main
+--- stderr
+### <H>/tests/profiles/ref-a64.profile aliases
+rc 0
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get arch
+rc 0
+a64
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get prefix
+rc 0
+REFA64
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get modules
+rc 0
+sdk@0x7004000000 main@0x7000000000 subsdk0@0x7003000000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get exefs
+rc 0
+extracted/exefs
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get hle
+rc 0
+runtime/hle/hle_symbols.txt
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get hle_modules
+rc 0
+sdk main
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get patches
+rc 0
+tools/game_patches.py
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get regs
+rc 0
+lazy
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get vlocal
+rc 0
+auto
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get simd
+rc 0
+auto
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get gencold
+rc 0
+3000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get gencold_keep
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get coldmode
+rc 0
+optnone
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get ret_regs
+rc 0
+8
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get guest_syms
+rc 0
+on
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get preempt
+rc 0
+entry
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get barrier
+rc 0
+off
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get mod0_seeds
+rc 0
+keep
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get jt_window
+rc 0
+16
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get adr_table
+rc 0
+off
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get adr_window
+rc 0
+12
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get libsig
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get llm_names
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get module_alias
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get sdk_bind
+rc 0
+off
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get sdk_bind_deny
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get sdk_prune
+rc 0
+0
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get prune_keep
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a64.profile get _aliases
+rc 1
+--- stderr
+unknown key '_aliases'
+### <H>/tests/profiles/ref-a64.profile get nokey
+rc 1
+--- stderr
+unknown key 'nokey'
+### <H>/tests/profiles/ref-a64.profile base main
+rc 0
+0x7000000000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile base sdk
+rc 0
+0x7004000000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile base subsdk0
+rc 0
+0x7003000000
+--- stderr
+### <H>/tests/profiles/ref-a64.profile base nope
+rc 1
+--- stderr
+no module 'nope'
+### <H>/tests/profiles/ref-a64.profile bogus
+rc 1
+### <H>/tests/profiles/ref-a64.profile get
+rc 1
+### <H>/tests/profiles/ref-a64.profile check extra
+rc 0
+--- stderr
+### <H>/tests/profiles/ref-a32.profile check
+rc 0
+--- stderr
+### <H>/tests/profiles/ref-a32.profile modules
+rc 0
+sdk 0x04000000
+main 0x00400000
+subsdk0 0x05000000
+subsdk1 0x06000000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile hle-modules
+rc 0
+sdk main subsdk0 subsdk1
+--- stderr
+### <H>/tests/profiles/ref-a32.profile aliases
+rc 0
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get arch
+rc 0
+a32
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get prefix
+rc 0
+REFA32
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get modules
+rc 0
+sdk@0x04000000 main@0x00400000 subsdk0@0x05000000 subsdk1@0x06000000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get exefs
+rc 0
+extracted/exefs
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get hle
+rc 0
+runtime/a32/hle32_symbols.txt
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get hle_modules
+rc 0
+sdk main subsdk0 subsdk1
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get patches
+rc 0
+tools/game_patches.tsv
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get regs
+rc 0
+mem
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get vlocal
+rc 0
+auto
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get simd
+rc 0
+auto
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get gencold
+rc 0
+3000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get gencold_keep
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get coldmode
+rc 0
+optnone
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get ret_regs
+rc 0
+8
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get guest_syms
+rc 0
+on
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get preempt
+rc 0
+entry
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get barrier
+rc 0
+off
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get mod0_seeds
+rc 0
+skip
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get jt_window
+rc 0
+64
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get adr_table
+rc 0
+on
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get adr_window
+rc 0
+48
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get libsig
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get llm_names
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get module_alias
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get sdk_bind
+rc 0
+off
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get sdk_bind_deny
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get sdk_prune
+rc 0
+0
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get prune_keep
+rc 0
+
+--- stderr
+### <H>/tests/profiles/ref-a32.profile get _aliases
+rc 1
+--- stderr
+unknown key '_aliases'
+### <H>/tests/profiles/ref-a32.profile get nokey
+rc 1
+--- stderr
+unknown key 'nokey'
+### <H>/tests/profiles/ref-a32.profile base main
+rc 0
+0x00400000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile base sdk
+rc 0
+0x04000000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile base subsdk0
+rc 0
+0x05000000
+--- stderr
+### <H>/tests/profiles/ref-a32.profile base nope
+rc 1
+--- stderr
+no module 'nope'
+### <H>/tests/profiles/ref-a32.profile bogus
+rc 1
+### <H>/tests/profiles/ref-a32.profile get
+rc 1
+### <H>/tests/profiles/ref-a32.profile check extra
+rc 0
+--- stderr
+### <T>/c1.profile check
+rc 1
+--- stderr
+<T>/c1.profile:3: barrier = 'arm64' not allowed; one of ('off',) (reserved: this guest-lifter revision has only that value)
+### <T>/c1.profile get regs
+rc 1
+--- stderr
+<T>/c1.profile:3: barrier = 'arm64' not allowed; one of ('off',) (reserved: this guest-lifter revision has only that value)
+### <T>/c2.profile check
+rc 1
+--- stderr
+<T>/c2.profile:3: unknown key 'nokey' (guest-lifter profile r9)
+### <T>/c2.profile get regs
+rc 1
+--- stderr
+<T>/c2.profile:3: unknown key 'nokey' (guest-lifter profile r9)
+### <T>/c3.profile check
+rc 1
+--- stderr
+<T>/c3.profile:4: regs given twice
+### <T>/c3.profile get regs
+rc 1
+--- stderr
+<T>/c3.profile:4: regs given twice
+### <T>/c4.profile check
+rc 1
+--- stderr
+<T>/c4.profile:3: expected key = value
+### <T>/c4.profile get regs
+rc 1
+--- stderr
+<T>/c4.profile:3: expected key = value
+### <T>/c5.profile check
+rc 1
+--- stderr
+<T>/c5.profile: prefix is required
+### <T>/c5.profile get regs
+rc 1
+--- stderr
+<T>/c5.profile: prefix is required
+### <T>/c6.profile check
+rc 1
+--- stderr
+<T>/c6.profile: modules is required
+### <T>/c6.profile get regs
+rc 1
+--- stderr
+<T>/c6.profile: modules is required
+### <T>/c7.profile check
+rc 1
+--- stderr
+<T>/c7.profile:1: prefix = 'x' not allowed; one of [A-Z][A-Z0-9_]*
+### <T>/c7.profile get regs
+rc 1
+--- stderr
+<T>/c7.profile:1: prefix = 'x' not allowed; one of [A-Z][A-Z0-9_]*
+### <T>/c8.profile check
+rc 0
+--- stderr
+### <T>/c8.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c9.profile check
+rc 1
+--- stderr
+<T>/c9.profile: hle_modules names 'sdk', not in modules
+### <T>/c9.profile get regs
+rc 1
+--- stderr
+<T>/c9.profile: hle_modules names 'sdk', not in modules
+### <T>/c10.profile check
+rc 1
+--- stderr
+<T>/c10.profile:3: patches = 'tools/p.txt' not allowed; one of none|\S+\.(tsv|py)
+### <T>/c10.profile get regs
+rc 1
+--- stderr
+<T>/c10.profile:3: patches = 'tools/p.txt' not allowed; one of none|\S+\.(tsv|py)
+### <T>/c11.profile check
+rc 0
+--- stderr
+### <T>/c11.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c12.profile check
+rc 0
+--- stderr
+### <T>/c12.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c13.profile check
+rc 1
+--- stderr
+<T>/c13.profile:5: jt_window = '0' not allowed; one of [1-9][0-9]*
+### <T>/c13.profile get regs
+rc 1
+--- stderr
+<T>/c13.profile:5: jt_window = '0' not allowed; one of [1-9][0-9]*
+### <T>/c14.profile check
+rc 0
+--- stderr
+### <T>/c14.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c15.profile check
+rc 1
+--- stderr
+<T>/c15.profile:3: sdk_bind = 'Util' not allowed; one of off|auto|[a-z][a-z0-9_.]*(,[a-z][a-z0-9_.]*)*
+### <T>/c15.profile get regs
+rc 1
+--- stderr
+<T>/c15.profile:3: sdk_bind = 'Util' not allowed; one of off|auto|[a-z][a-z0-9_.]*(,[a-z][a-z0-9_.]*)*
+### <T>/c16.profile check
+rc 0
+--- stderr
+### <T>/c16.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c17.profile check
+rc 1
+--- stderr
+<T>/c17.profile: module_alias sdk=subsdk0: the target must come before the alias in modules (lookup order)
+### <T>/c17.profile get regs
+rc 1
+--- stderr
+<T>/c17.profile: module_alias sdk=subsdk0: the target must come before the alias in modules (lookup order)
+### <T>/c18.profile check
+rc 1
+--- stderr
+<T>/c18.profile: arch = a32 has regs = mem only (the a32 frontend has no register-local mode)
+### <T>/c18.profile get regs
+rc 1
+--- stderr
+<T>/c18.profile: arch = a32 has regs = mem only (the a32 frontend has no register-local mode)
+### <T>/c19.profile check
+rc 1
+--- stderr
+<T>/c19.profile: simd is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/c19.profile get regs
+rc 1
+--- stderr
+<T>/c19.profile: simd is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/c20.profile check
+rc 1
+--- stderr
+<T>/c20.profile: jt_window is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/c20.profile get regs
+rc 1
+--- stderr
+<T>/c20.profile: jt_window is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/c21.profile check
+rc 0
+--- stderr
+### <T>/c21.profile get regs
+rc 0
+mem
+--- stderr
+### <T>/c22.profile check
+rc 0
+--- stderr
+### <T>/c22.profile get regs
+rc 0
+mem
+--- stderr
+### <T>/c23.profile check
+rc 1
+--- stderr
+<T>/c23.profile: patches = 'tools/game_patches.tsv': arch = a32 has no patch table (only patches = none)
+### <T>/c23.profile get regs
+rc 1
+--- stderr
+<T>/c23.profile: patches = 'tools/game_patches.tsv': arch = a32 has no patch table (only patches = none)
+### <T>/c24.profile check
+rc 1
+--- stderr
+<T>/c24.profile:4: simd = 'neon' not allowed; one of ('auto', 'asm', 'c')
+### <T>/c24.profile get regs
+rc 1
+--- stderr
+<T>/c24.profile:4: simd = 'neon' not allowed; one of ('auto', 'asm', 'c')
+### <T>/c25.profile check
+rc 0
+--- stderr
+### <T>/c25.profile get regs
+rc 0
+lazy
+--- stderr
+### <T>/c26.profile check
+rc 1
+--- stderr
+<T>/c26.profile:3: sdk_prune = '3' not allowed; one of ('0', '1', '2')
+### <T>/c26.profile get regs
+rc 1
+--- stderr
+<T>/c26.profile:3: sdk_prune = '3' not allowed; one of ('0', '1', '2')
+### <T>/c27.profile check
+rc 1
+--- stderr
+<T>/c27.profile:3: sdk_bind = 'util,' not allowed; one of off|auto|[a-z][a-z0-9_.]*(,[a-z][a-z0-9_.]*)*
+### <T>/c27.profile get regs
+rc 1
+--- stderr
+<T>/c27.profile:3: sdk_bind = 'util,' not allowed; one of off|auto|[a-z][a-z0-9_.]*(,[a-z][a-z0-9_.]*)*
+### <T>/c28.profile check
+rc 1
+--- stderr
+<T>/c28.profile: sdk_bind is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/c28.profile get regs
+rc 1
+--- stderr
+<T>/c28.profile: sdk_bind is not read by the a32 frontend (arch = a32 reads: arch prefix modules exefs hle hle_modules regs gencold gencold_keep guest_syms module_alias patches)
+### <T>/absent.profile check
+rc 1

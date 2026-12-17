@@ -1,0 +1,63 @@
+# tools/layers.tsv: the include rule of the framework (CONTRACTS.md section 2), checked by tools/layering_check.py.
+# One row per layer. Columns (tab-separated):
+#   layer      name
+#   paths      space-separated files or directories; a file is in the layer whose path matches it most specifically
+#   includes   layers whose headers its C/C++ files may include, besides its own headers (system headers, SDL3 and
+#              Vulkan are always allowed); "-" = none
+#   links      layers whose archives it may link ("-" = none). Only the rt layers may link modules.
+#   status     active | reserved (reserved: the path is kept for that layer, no code yet)
+#   undef      symbol prefixes its archive may leave undefined besides its own (tools/nm_check.py; "-" = none)
+#   archive    the archive it builds, relative to the repo root ("-" = none: header-only, a tool, or not built yet)
+# Headers are matched by file name against every layer's tree. A header that exists in the file's own layer is always
+# allowed (audio-host and audio-host-core are one module with two archives: its own make seam-check holds the core /
+# back / front rule inside it; modules read shared/settings in place (one copy, CONTRACTS.md 5); shared/sdk copies are kept by tools/sync_shared.sh).
+layer	paths	includes	links	status	undef	archive
+core	core/src core/include core/tests core/tools	-	-	active	-	core/build/libnxglue.a
+binder-gfxhost	core/binders/nxglue_gfxhost.h core/include/nxglue_gfxhost.h	core gfx-host	-	active	-	-
+binder-syshost	core/binders/nxglue_syshost.h core/include/nxglue_syshost.h	core sys-host	-	active	-	-
+binder-inputhost	core/binders/nxglue_inputhost.h	core input-host	-	active	-	-
+binder-text	core/binders/nxglue_text.h	core binder-inputhost input-host gfx-host	-	active	-	-
+binder-menu	core/binders/nxglue_menu.h	core binder-inputhost binder-text input-host gfx-host	-	active	-	-
+binder-buttons	core/binders/nxglue_buttons.h	core sys-host input-host	-	active	-	-
+binder-setup	core/binders/nxglue_setup.h	core sys-host gfx-host shared	-	active	-	-
+rt	core/rt core/rt/src core/rt/include	core shared	core	active	nxglue_	core/rt/build/libnxglue_rt.a
+binder-tests	core/binders/tests	core binder-gfxhost binder-syshost binder-inputhost binder-text binder-menu binder-buttons binder-setup gfx-host sys-host input-host	-	active	-	-
+rt-bridge	core/rt/bridge	core rt sys-host audio-host input-host	core rt sys-host audio-host input-host	active	syshost_ audiohost_ inputhost_ nxrt_ nxmod_	core/rt/build/libnxglue_rt_bridge.a
+rt-binders	core/rt/binders	core rt guest-lifter sys-host sys-host-movie input-host rt-bridge	-	active	-	-
+# the hooks binder (shapes game-hooks + catchup): rt-binders plus the catch-up driver's reads (gfx-host pacing, the port entry's knob
+# lookup and instances, input-host's pad mask, sys-host's clock); a port file includes it, never lifted code; its tests and compile checks
+rt-hooks	core/rt/binders/nxglue_rt_hooks.h core/rt/binders/nxglue_rt_al.h core/rt/binders/tests/t_hooks.c core/rt/binders/tests/t_hooks32.c core/rt/binders/tests/hooks_catchup_stubs.h core/rt/binders/tests/compile.c core/rt/binders/tests/compile32.c core/rt/binders/tests/t_hooks_keep.c core/rt/binders/tests/t_hooks_keep_lib.c	core rt rt-binders rt-bridge guest-lifter sys-host sys-host-movie input-host gfx-host port	-	active	-	-
+rt-textcrawl	core/rt/binders/nxglue_rt_textcrawl.h core/rt/binders/tests/t_textcrawl.c	core rt rt-binders rt-hooks rt-bridge guest-lifter sys-host sys-host-movie input-host gfx-host port	-	active	-	-
+rt-tests	core/rt/tests	core rt shared	core rt	active	-	-
+rt-binders-rows	core/rt/binders/tests/t_threadname_rows.c	core rt rt-binders rt-tests guest-lifter input-host rt-bridge sys-host sys-host-movie	-	active	-	-
+# the bridge tests (fake sys-host, synthetic main): bridge code plus the rt test helpers (tk.h, tools/nsogen.h); no archive
+rt-bridge-tests	core/rt/bridge/tests	core rt rt-bridge rt-tests shared sys-host audio-host input-host	-	active	-	-
+# the port entry (CONTRACTS core/port): the library main(); it links the modules the port links anyway (CONTRACTS 2.5)
+port	core/port core/port/src core/port/tests core/port/include/nxglue_port.h	core rt rt-bridge binder-setup binder-gfxhost binder-syshost binder-inputhost binder-text binder-menu binder-buttons gfx-host sys-host audio-host input-host shared	core rt rt-bridge gfx-host sys-host audio-host input-host	active	nxglue_ nxrt_ syshost_ gfxhost_ audiohost_ inputhost_ cfg_ SDL_	core/port/build/libnxglue_port.a
+# its instantiation header (compiled once in the port's runtime/port.c, outside every archive): the guest-lifter parts and main()
+port-binders	core/port/include/nxglue_port_a64.h core/port/include/nxglue_port_a64_nvn.h core/port/include/nxglue_port_a64_sdk.h core/port/include/nxglue_port_a32.h core/port/include/nxglue_port_a32_nvn.h core/port/include/nxglue_port_a32_sdk.h core/port/include/nxglue_port_aapcs32.h core/port/include/nxglue_port_inst.h core/port/include/nxglue_port_nvn.h core/port/include/nxglue_port_sdk.h core/port/tests/compile_a64.c core/port/tests/compile_a32.c core/port/tests/t_port_aapcs32.c	port core rt rt-binders guest-lifter sys-host gfx-host input-host rt-textcrawl rt-hooks	-	active	-	-
+port-skeleton	core/port/skeleton	port core rt rt-binders rt-hooks guest-lifter sys-host sys-host-movie gfx-host input-host	-	active	-	-
+gfx-host	modules/gfx-host	shared	-	active	-	modules/gfx-host/build/x86_64/libgfxhost.a
+sys-host	modules/sys-host	shared audio-host	-	active	audiohost_	modules/sys-host/build/libsyshost_objs.a
+# the movie HLE (CONTRACTS sys-host 4.14): its own archive, the only sys-host code that needs FFmpeg; bound by core/rt/binders/nxglue_rt_movie.h
+sys-host-movie	modules/sys-host/src/movie modules/sys-host/include/syshost_movie.h modules/sys-host/tests/movie	shared sys-host	-	active	-	modules/sys-host/build/libsyshost_movie.a
+audio-host	modules/audio-host	audio-host-core	-	active	-	modules/audio-host/build/libaudiohost.a
+audio-host-core	modules/audio-host/src/core modules/audio-host/src/back	audio-host	-	active	-	modules/audio-host/build/libaudiohost_core.a
+input-host	modules/input-host	shared	-	active	-	modules/input-host/build/libinputhost.a
+net-host	modules/net-host	shared	-	reserved	-	-
+shared	shared	-	-	active	-	-
+guest-lifter	modules/guest-lifter	rt-binders glgen	-	active	-	-
+glgen	modules/guest-lifter/glgen	guest-lifter	-	active	-	-
+# sdkbind (a build tool, not linked into a port): reads the -host libraries' SDK tables; its tests also build thunks
+# against guest-lifter's cpu.h and core/rt's plan layout
+sdkbind	tools/sdkbind	shared sys-host audio-host guest-lifter rt	sys-host audio-host	active	-	-
+# guest-lifter tests (tests only): the fndiff harness reads the dump through sdkbind and calls the -host library SDK rows
+guest-lifter-tests	modules/guest-lifter/tests	guest-lifter glgen rt-binders sdkbind shared sys-host audio-host input-host	-	active	-	-
+# sdkmap (Python, stdlib only): the SDK progress treemap; reads a port dump and build dir, includes no C
+sdkmap	tools/sdkmap	-	-	active	-	-
+ir-hooks	tools/ir-hooks	sys-host input-host	sys-host input-host audio-host	active	-	-
+# ports (ports-in-monorepo, owner 12-08): the game ports, ports/<code>/. A port builds only against the SDK bundle of this tree
+# (the unit build, make app PORTS=<code>, through mk/nxglue-port.mk), so it may include the layers the bundle ships headers of; which header of a
+# layer is public (in the bundle) is tools/ports/ports-check.sh rule boundary (the bundle list: tools/sdk/mksdk.sh --list-headers).
+# It links nothing itself (the skeleton links the bundle's archives) and builds no archive here.
+ports	ports	core binder-gfxhost binder-syshost binder-inputhost binder-text binder-menu binder-buttons binder-setup rt rt-bridge rt-binders rt-hooks port port-binders port-skeleton gfx-host sys-host sys-host-movie audio-host input-host shared guest-lifter	-	active	-	-

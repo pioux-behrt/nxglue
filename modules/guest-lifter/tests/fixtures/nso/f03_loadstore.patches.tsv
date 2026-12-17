@@ -1,0 +1,6 @@
+# fixture patches (f03_loadstore.nso)
+
+efe8c347a60fe1a3	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+efe8c347a60fe1a3	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+efe8c347a60fe1a3	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+0000000000000000	0x10	-	not this build

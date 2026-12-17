@@ -1,0 +1,8 @@
+# fixture patches (f04_jumptable.nso)
+
+189e140e9dbdde7a	0x7000000014	0x540001c8	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+189e140e9dbdde7a	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+189e140e9dbdde7a	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+189e140e9dbdde7a	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+189e140e9dbdde7a	0x7000000058	0x540001a8	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

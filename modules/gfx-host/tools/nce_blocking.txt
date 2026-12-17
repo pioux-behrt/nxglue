@@ -1,0 +1,10 @@
+# NVN entry points that can block the calling thread on the host (GPU fences, the render queue, present pacing).
+# A port's NCE fast entry does not hand the guest core on while it runs, so tools/gen_nce_adapters.sh never gives
+# these a fast adapter: they keep the port's full HLE path, which can. One name per line.
+nvnSyncWait
+nvnQueueFinish
+nvnQueueFlush
+nvnQueueSubmitCommands
+nvnQueueWaitSync
+nvnQueuePresentTexture
+nvnWindowAcquireTexture

@@ -1,0 +1,5 @@
+# tools/ports/gamedata-pkg.pin: the game-data plug-in the app package carries (owner 12-12), built by tools/ports/gamedata-pkg.sh.
+# Its own private MIT repo; bump rev (and version) to ship a newer plug-in. Its include/nxglue_gamedata.h must equal this tree's.
+repo=pioux-behrt/nxglue-gamedata-pkg
+rev=7116a9c7e16d302d738fda623226262931d68bfd
+version=0.3.2

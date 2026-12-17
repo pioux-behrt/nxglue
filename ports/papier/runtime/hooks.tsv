@@ -1,0 +1,9 @@
+# Paper Trail hook rows (core/rt CONTRACTS 16; main 1.0.1, build 0effe4af1dec3a79).
+# Game render size (CONTRACTS 16.1 field_writer, patch form; gfx-host CONTRACTS 1.29): the game picks its scene size in
+# three writers (the docked handler 1600x900, the handheld handler 1152x648, the per-map-load re-pick, which may give
+# 1536x864 / 1024x576 by the map's flags). Each writer's first store (str w8, [x19, #0x3090]) is a patch row
+# (tools/game_patches.tsv) that hands the request to nxrt_game_size_field and stores the pick, so the game keeps
+# reporting docked while the size is the Resolution pick. live: a Resolution change re-writes the requested size
+# (scene manager +0x3090 / +0x3094) and the game's own size-apply resizes. Offsets hand-written.
+#build	site	expect	kind	arg	name
+0effe4af1dec3a79	-	-	field_writer	w=u32@0x3090 h=u32@0x3094 live	scene size

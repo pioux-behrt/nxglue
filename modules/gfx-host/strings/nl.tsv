@@ -1,0 +1,166 @@
+#! lang=nl status=draft reviewer=- reviewed=-
+%1$s Reverting in %2$d s	%1$s Terugdraaien over %2$d s	d	
+(%1$d-%2$d of %3$d)	(%1$d-%2$d van %3$d)	d	
+(after a restart and a game code rebuild)	(na een herstart en een herbouw van de gamecode)	d	
+(after a restart)	(na een herstart)	d	
+(not here)	(niet hier)	d	
+(peek: hidden while Y is held)	(voorbeeld: verborgen zolang Y wordt ingedrukt)	d	
+* applies after a restart	* geldt na een herstart	d	
+* applies after a restart  # also rebuilds game code	* geldt na een herstart  # bouwt ook de gamecode opnieuw	d	
++0.5	+0.5	d	
++1 (softer)	+1 (zachter)	d	
+-0.5	-0.5	d	
+-1 (sharper)	-1 (scherper)	d	
+0 (default: the game's), sharper (-1) or sharp (-0.5): more detail and texture reads, soft (+0.5) or softer (+1): less (a number from the environment: that bias, -4 .. 4), added to the game's bias of the samplers the Anisotropic filtering row changes (linear, mipmapped, no compare) and clamped to the device's maxSamplerLodBias. Applied when a sampler is made, never per draw.	0 (standaard: die van de game), scherper (-1) of scherp (-0.5): meer detail en leesbaardere texturen, zacht (+0.5) of zachter (+1): minder (een getal uit de omgeving: die bias, -4 .. 4), opgeteld bij de bias van de game voor de samplers die de rij Anisotroop filteren wijzigt (lineair, met mipmaps, zonder vergelijking) en begrensd op maxSamplerLodBias van het apparaat. Toegepast wanneer een sampler wordt gemaakt, nooit per draw.	d	
+1 (default) or 0 for a window. Stored only: the window is the port's, which reads the stored value (its aggregator's video.fullscreen, or the list's get) before it opens the window; the port's own window / hidden test switches still win.	1 (standaard) of 0 voor een venster. Wordt alleen opgeslagen: het venster is van de port, die de opgeslagen waarde (video.fullscreen van zijn aggregator, of de get van de lijst) leest voordat hij het venster opent; de eigen venster- en verborgen testschakelaars van de port winnen nog steeds.	d	
+1 (default: the game's sizes), 0.5 (half: potato) or 2 (double: ultra; any of 0.25 .. 4 from the environment). Depth targets the game makes at power-of-two sizes of 1024 or more on both axes (2D or 2D array, one sample, NVN's render-target flag; NXGLUE_DEBUG_TEST:shadow_targets replaces the size rule) are allocated and drawn at that scale, with their passes' viewports and scissors scaled; a colour target of the same size drawn with one joins it. Targets past the device's maxImageDimension2D stay as they are.	1 (standaard: de formaten van de game), 0.5 (half: potato) of 2 (dubbel: ultra; uit de omgeving elke waarde van 0.25 .. 4). Dieptedoelen die de game maakt op machten van twee van 1024 of meer op beide assen (2D of 2D-array, een sample, de render-target-vlag van NVN; NXGLUE_DEBUG_TEST:shadow_targets vervangt de formaatregel) worden op die schaal toegewezen en getekend, met geschaalde viewports en scissors van hun passes; een kleurdoel van hetzelfde formaat dat samen met zo'n doel wordt getekend, doet mee. Doelen boven maxImageDimension2D van het apparaat blijven zoals ze zijn.	d	
+1080p	1080p	d	
+120 fps	120 fps	d	
+1440p	1440p	d	
+16x	16x	d	
+2160p	2160p	d	
+25% of display	25% van scherm	d	
+2x	2x	d	
+30 fps	30 fps	d	
+3240p	3240p	d	
+40 fps	40 fps	d	
+4320p	4320p	d	
+45 fps	45 fps	d	
+4x	4x	d	
+50% of display	50% van scherm	d	
+540p	540p	d	
+60 fps	60 fps	d	
+720p	720p	d	
+75% of display	75% van scherm	d	
+8x	8x	d	
+; restart needed:	; herstart nodig:	d	
+> Advanced	> Geavanceerd	d	
+A keep  B revert	A houden  B terug	d	
+Adaptive	Adaptief	d	
+Adaptive performance	Adaptieve prestaties	d	
+Advanced	Geavanceerd	d	
+All three	Alle drie	d	
+Always	Altijd	d	
+Anisotropic filtering	Anisotroop filteren	d	
+Anti-aliasing	Anti-aliasing	d	
+Auto	Auto	d	
+Auto (%1$s)	Auto (%1$s)	d	
+Auto: %1$s	Auto: %1$s	d	
+Auto: %1$s (skips %2$s: known bad here)	Auto: %1$s (slaat %2$s over: hier bekend slecht)	d	
+BC1-BC7 textures decoded on the CPU on upload (bcdec) into RGBA8 / R8 / RG8 (SNORM for signed BC4 / BC5) / RGBA16F (BC6H) images: auto (default) only where the device cannot sample the BC format; force: every BC texture (tests on BC GPUs); off: never (an unsupported BC format stays empty). Copies of decoded textures back to a buffer give the guest's blocks from guest memory while no GPU copy wrote the texture, otherwise they are skipped (no re-encode).	BC1-BC7-texturen worden bij het uploaden op de CPU (bcdec) gedecodeerd naar RGBA8- / R8- / RG8- (SNORM voor BC4 / BC5 met teken) / RGBA16F-afbeeldingen (BC6H): auto (standaard) alleen waar het apparaat het BC-formaat niet kan samplen; force: elke BC-textuur (tests op BC-GPU's); off: nooit (een niet-ondersteund BC-formaat blijft leeg). Kopieën van gedecodeerde texturen terug naar een buffer geven de blokken van de gast uit het gastgeheugen zolang geen GPU-kopie de textuur beschreef, anders worden ze overgeslagen (geen hercodering).	d	
+Back + Start	Terug + Start	d	
+Bilinear	Bilineair	d	
+Bottom left	Linksonder	d	
+Bottom right	Rechtsonder	d	
+By resolution	Volg resolutie	d	
+CPU GHz	CPU GHz	d	
+CPU boost while playing	CPU-boost tijdens spelen	d	
+Console	Console	d	
+Console size	Consoleformaat	d	
+Controls	Besturing	d	
+Debug	Debug	d	
+Decode BC textures	BC-texturen decoderen	d	
+Display	Scherm	d	
+Double	Dubbel	d	
+Ends the game. Press A twice.	Beëindigt de game. Druk twee keer op A.	d	
+FPS	FPS	d	
+FSR 1	FSR 1	d	
+Fast	Snel	d	
+Favor frame rate	Beeldsnelheid eerst	d	
+Favor resolution	Resolutie eerst	d	
+Follow game	Volg game	d	
+Frame rate	Beeldsnelheid	d	
+Frame time	Frametijd	d	
+Full	Volledig	d	
+Fullscreen	Volledig scherm	d	
+GPU	GPU	d	
+GPU MHz	GPU MHz	d	
+GPU heap MB	GPU-heap MB	d	
+Game	Game	d	
+Game detail size	Detailformaat game	d	
+Game's dynamic resolution	Dyn. resolutie van game	d	
+HUD corner	HUD-hoek	d	
+HUD game thread	HUD-gamethread	d	
+Half	Half	d	
+Heavy scene size	Formaat zware scène	d	
+Help: %1$s	Help: %1$s	d	
+Hold Start	Houd Start vast	d	
+Keep %1$s: %2$s?	%1$s houden: %2$s?	d	
+L/R tabs  A apply  B back  hold Y peek	L/R tabs  A toepassen  B terug  houd Y: voorbeeld	d	
+L/R tabs  A apply  B close  hold Y peek	L/R tabs  A toepassen  B sluiten  houd Y: voorbeeld	d	
+L3 + R3, Hold Start	L3 + R3, houd Start vast	d	
+Large	Groot	d	
+Locked: %1$s	Vergrendeld: %1$s	d	
+Locked: set by %1$s	Vergrendeld: ingesteld door %1$s	d	
+Locked: set on the command line	Vergrendeld: ingesteld op de opdrachtregel	d	
+Match display	Schermformaat	d	
+Medium	Middel	d	
+Menu button	Menuknop	d	
+Menu language	Menutaal	d	
+More settings for this page.	Meer instellingen voor deze pagina.	d	
+Native	Native	d	
+Never	Nooit	d	
+Off	Uit	d	
+On	Aan	d	
+Overlay size	Overlayformaat	d	
+Performance	Prestaties	d	
+Performance overlay (HUD)	Prestatie-overlay (HUD)	d	
+Press again to confirm	Druk nogmaals om te bevestigen	d	
+Quit game	Game afsluiten	d	
+Render skip	Frames overslaan	d	
+Resolution	Resolutie	d	
+Restart needed: %1$s	Herstart nodig: %1$s	d	
+Restart to apply: %1$s	Herstart om toe te passen: %1$s	d	
+Restore defaults	Standaard herstellen	d	
+Reverting in %1$d s	Terugdraaien over %1$d s	d	
+SMAA	SMAA	d	
+Safe	Veilig	d	
+Saved: %1$s (not here)	Opgeslagen: %1$s (niet hier)	d	
+Sets this tab's settings back to their defaults. Press A twice.	Zet de instellingen van deze pagina terug naar hun standaardwaarden. Druk twee keer op A.	d	
+Shadow map size	Schaduwmapformaat	d	
+Small	Klein	d	
+Standard	Standaard	d	
+Start hold time	Start-houdtijd	d	
+Stick deadzone	Stick-dode zone	d	
+System	Systeem	d	
+Texture LOD bias	Textuur-LOD-bias	d	
+Top left	Linksboven	d	
+Top right	Rechtsboven	d	
+Unlocked	Onbeperkt	d	
+Upscaler	Upscaler	d	
+Vsync	V-Sync	d	
+Vsync %1$s is known bad here (Auto avoids it)	V-Sync %1$s is hier bekend slecht (Auto vermijdt het)	d	
+Vsync %1$s is not offered: %2$s in use	V-Sync %1$s wordt niet aangeboden: %2$s in gebruik	d	
+Vsync here: %1$s	V-Sync hier: %1$s	d	
+Vsync here: %1$s (no %2$s)	V-Sync hier: %1$s (geen %2$s)	d	
+\# applies after a restart that rebuilds the game code	\# geldt na een herstart die de gamecode opnieuw bouwt	d	
+a discrete GPU before an integrated one before the rest, the lowest index first, that the library can use (Vulkan 1.3, or 1.2 with the 1.3 extensions) with a presenting queue. Every device and the choice with its reason are logged ("[vk] gpu", "[vk] chosen gpu"). Wins over the menu's GPU row (audience: user; Display page, restart only, shown when there are two devices or more and the port binds it to its own ini key, saved as the device name; the row is then locked).	een discrete GPU voor een geïntegreerde voor de rest, de laagste index eerst, die de bibliotheek kan gebruiken (Vulkan 1.3, of 1.2 met de 1.3-extensies) met een presenterende queue. Elk apparaat en de keuze met reden worden gelogd ("[vk] gpu", "[vk] chosen gpu"). Wint van de GPU-rij van het menu (doelgroep: gebruiker; pagina Scherm, alleen herstart, getoond bij twee of meer apparaten en als de port het aan zijn eigen ini-sleutel bindt, opgeslagen als apparaatnaam; de rij is dan vergrendeld).	d	
+a part of the thread's name (as the port names it, PORT-BASELINE item 5); empty = the heaviest guest thread that is not the library's.	een deel van de threadnaam (zoals de port die noemt, PORT-BASELINE punt 5); leeg = de zwaarste gastthread die niet van de bibliotheek is.	d	
+auto (default) on desktop Linux only (not ROCKNIX, Batocera, the Steam Deck, on battery or without a session D-Bus): Feral GameMode RegisterGame if it is there, else a power-profiles-daemon / tuned-ppd HoldProfile(performance), released at exit (and by the daemon when the process ends); off: never. One [perf-hold] log line names the method. No-op elsewhere.	auto (standaard) alleen op desktop-Linux (niet ROCKNIX, Batocera, de Steam Deck, op batterij of zonder sessie-D-Bus): Feral GameMode RegisterGame als die er is, anders een HoldProfile(performance) van power-profiles-daemon / tuned-ppd, losgelaten bij afsluiten (en door de daemon als het proces eindigt); off: nooit. Een [perf-hold]-logregel noemt de methode. Elders zonder effect.	d	
+auto (default: the display's refresh rate where the port's timing class allows it, stepping down one even divisor of the refresh at a time while the GPU can't keep up and back up after a long stable spell), native (the game's own rate, from its present interval), 30, 40, 45, 60, 120 (that rate, at most the display's refresh; the menu offers only rates up to the refresh) or unlocked (no wait but a 2 ms floor). Only for a port that declared GFXHOST_FR_LIBRARY_PACES (gfxhost_frame_rate_declare) with a time-based or mixed class: there it is the one frame-rate row and replaces the Frame rate cap row (a stored fps_cap is read as fps_target until fps_target is stored); otherwise hidden and the port paces itself.	auto (standaard: de verversingssnelheid van het scherm waar de timingklasse van de port dat toestaat, stapt telkens een even deler van de verversing omlaag zolang de GPU het niet bijhoudt en na een lange stabiele periode weer omhoog), native (de eigen snelheid van de game, uit zijn present-interval), 30, 40, 45, 60, 120 (die snelheid, hooguit de verversing van het scherm; het menu biedt alleen snelheden tot de verversing aan) of unlocked (geen wachttijd behalve een ondergrens van 2 ms). Alleen voor een port die GFXHOST_FR_LIBRARY_PACES (gfxhost_frame_rate_declare) met een tijdgebaseerde of gemengde klasse heeft gedeclareerd: daar is het de enige beeldsnelheidsrij en vervangt de rij Beeldsnelheidslimiet (een opgeslagen fps_cap wordt als fps_target gelezen tot fps_target is opgeslagen); anders verborgen en pacet de port zichzelf.	d	
+auto, fifo (on), fifo_relaxed (adaptive), mailbox (fast) or immediate (off). auto: mailbox, then fifo_relaxed, then fifo, skipping modes known bad on this system (ROCKNIX Weston + libmali: fifo ~1 fps), then immediate if nothing else; a mode the surface does not offer gets auto's pick. Unset: the Vsync row's value (the port saves it), default auto; fifo with frame interpolation.	auto, fifo (aan), fifo_relaxed (adaptief), mailbox (snel) of immediate (uit). auto: mailbox, dan fifo_relaxed, dan fifo, waarbij modi die op dit systeem bekend slecht zijn worden overgeslagen (ROCKNIX Weston + libmali: fifo ~1 fps), dan immediate als er niets anders is; een modus die het oppervlak niet biedt krijgt de keuze van auto. Niet ingesteld: de waarde van de V-Sync-rij (de port slaat die op), standaard auto; fifo met frame-interpolatie.	d	
+cache hits	cachetreffers	d	
+could not start the build thread	kon de buildthread niet starten	d	
+each choice names the scene lines the player gets (CONTRACTS 1.29). auto (the default): the device default, Console on integrated GPUs and boards, Match display on discrete ones (the menu shows which); console: the game's docked size scaled so its UI fills the window (the v0.2.x match picture); display: the scene at the window's own lines (Match display; the v0.2.x text match from the ini or a port default is migrated once to auto, from the env or menu it is Match display); 75%, 50% or 25% of the window; 540p..4320p fixed lines (1x..8x: N x 1080 lines); dynamic (the v0.2.x choice) loads as auto with Adaptive performance's render scale lever on (NXGLUE_ADAPTIVE, logged once). The library splits the lines into the game size (the port's GFXHOST_GAME_SIZES ladder) and its own scale, so the two never multiply. Set, it wins over the port's GFXHOST_OPT_RES_MODE; a port that fetches the settings lists hands the value to the library (CONTRACTS 1.20).	elke keuze noemt de scènelijnen die de speler krijgt (CONTRACTS 1.29). auto (de standaard): de apparaatstandaard, Console op geïntegreerde GPU's en boards, Match display op discrete (het menu toont welke); console: de gedockte grootte van de game zo geschaald dat zijn UI het venster vult (het v0.2.x-beeld); display: de scène op de lijnen van het venster zelf (Match display; de v0.2.x-tekstmatch uit de ini of een port-standaard wordt eenmalig naar auto gemigreerd, uit de omgeving of het menu is het Match display); 75%, 50% of 25% van het venster; 540p..4320p vaste lijnen (1x..8x: N x 1080 lijnen); dynamic (de v0.2.x-keuze) laadt als auto met de render-scale-hendel van Adaptieve prestaties aan (NXGLUE_ADAPTIVE, eenmaal gelogd). De bibliotheek splitst de lijnen in de gamegrootte (de GFXHOST_GAME_SIZES-ladder van de port) en een eigen schaal, zodat de twee nooit vermenigvuldigen. Indien ingesteld wint het van GFXHOST_OPT_RES_MODE van de port; een port die de instellingenlijsten ophaalt geeft de waarde door aan de bibliotheek (CONTRACTS 1.20).	d	
+fixed for now	voorlopig vast	d	
+fps (1%lo)	fps (1% laag)	d	
+frame ms	frame ms	d	
+game (default: the game's own value), off, or 2x / 4x / 8x / 16x (clamped to the device's maxSamplerAnisotropy; nothing changes without the samplerAnisotropy feature), for samplers that filter linearly through mip levels and do not compare; depth-compare (shadow) and nearest-filtered samplers keep the game's value. Applied when a sampler is made, never per draw.	game (standaard: de eigen waarde van de game), off, of 2x / 4x / 8x / 16x (begrensd op maxSamplerAnisotropy van het apparaat; zonder de feature samplerAnisotropy verandert niets), voor samplers die lineair door miplagen filteren en niet vergelijken; dieptevergelijkings- (schaduw-) en nearest-samplers houden de waarde van de game. Toegepast wanneer een sampler wordt gemaakt, nooit per draw.	d	
+game ms	game ms	d	
+lock	slot	d	
+off (default) or smaa. Set, it wins over the port's GFXHOST_OPT_ANTIALIAS.	off (standaard) of smaa. Indien ingesteld wint het van GFXHOST_OPT_ANTIALIAS van de port.	d	
+off; fps = one line "60.0 fps"; frametime = a table of avg / p99 / max for frame ms, game-thread ms, render-thread ms and GPU ms, plus the fps average and 1% low and a (B) mark on the limiting row (GPU ms, game ms or render ms); full = that and draws / passes / flushes per frame, upload MB/s, feedback copies, shader compiles, texture counts (live, new/s, reused/s), RSS, Vulkan heap, render and output size, DRS and scaler state, driver, CPU GHz, GPU MHz and temperature (the last three from sysfs where present). full and frametime also draw a frame-time graph right of the timing rows (four lines: frame, game, render and GPU ms, coloured as the row labels, the frame line red where a frame is a spike; dashed limit lines at 16.7 and 33.3 ms). Drawn after the game image and before the port overlay; off costs one branch per present.	off; fps = een regel "60.0 fps"; frametime = een tabel met avg / p99 / max voor frame ms, game-thread ms, render-thread ms en GPU ms, plus het fps-gemiddelde en 1% laag en een (B)-markering op de beperkende rij (GPU ms, game ms of render ms); full = dat en draws / passes / flushes per frame, upload MB/s, feedbackkopieën, shadercompilaties, textuuraantallen (live, nieuw/s, hergebruikt/s), RSS, Vulkan-heap, render- en uitvoerformaat, DRS- en scalerstatus, driver, CPU GHz, GPU MHz en temperatuur (de laatste drie uit sysfs waar aanwezig). full en frametime tekenen ook een frametijdgrafiek rechts van de tijdrijen (vier lijnen: frame, game, render en GPU ms, gekleurd als de rijlabels, de framelijn rood waar een frame een piek is; gestreepte limietlijnen bij 16.7 en 33.3 ms). Getekend na het gamebeeld en voor de overlay van de port; off kost een branch per present.	d	
+one|Defaults restored: %1$d changed	Standaard hersteld: %1$d gewijzigd	d	
+other|Defaults restored: %1$d changed	Standaard hersteld: %1$d gewijzigd	d	
+render ms	render ms	d	
+small is the font ladder rung for the window height, medium one rung up, large two (beyond the top rung the top font at the next whole scale; the Overlay scale row can fix the scale); the in-game menu keeps height / 360.	small is de sport van de lettertypetrap voor de vensterhoogte, medium een sport hoger, large twee (boven de bovenste sport: het bovenste lettertype op de volgende hele schaal; de rij Overlayschaal kan de schaal vastzetten); het menu in de game houdt hoogte / 360.	d	
+temp C	temp C	d	
+tex live	tex live	d	
+tex new/s	tex nieuw/s	d	
+the build failed	de build is mislukt	d	
+the build finished, but the game code is still missing or stale	de build is klaar, maar de gamecode ontbreekt nog of is verouderd	d	
+the language of the menu, the loading screen and the notices. Auto follows the OS language; a language whose text has not shipped yet shows English. The translations are unreviewed drafts so far.	de taal van het menu, het laadscherm en de meldingen. Auto volgt de OS-taal; een taal waarvan de tekst nog niet is meegeleverd toont Engels. De vertalingen zijn voorlopig ongecontroleerde concepten.	d	
+top-left (library default). Order: the environment, then the player's choice (menu or ini), then the port's default (its profile), then the library default. Where the overlay and the notice stack (toasts) share a corner, the notices start beside the overlay box, clear of it.	linksboven (standaard van de bibliotheek). Volgorde: de omgeving, dan de keuze van de speler (menu of ini), dan de standaard van de port (zijn profiel), dan de standaard van de bibliotheek. Waar overlay en meldingenstapel (toasts) een hoek delen, beginnen de meldingen naast het overlayvak, vrij ervan.	d	
+upload MB/s	upload MB/s	d	
+what gives first when frames do not fit. framerate (default, Favor frame rate): the render scale goes down first, to its floor (1/3 of the Resolution row's lines, never under 540 lines), then the frame rate one rung of the Frame rate row's Auto ladder (whose longer period lets the scale climb back); resolution (Favor resolution): the frame rate goes down first, to 30 fps (or native when lower), then the scale, then 20 fps where the port's timing allows; off: nothing moves (Frame rate = Auto stays at its top rung, the scale is the row's). Frames late with the GPU inside its budget (CPU-bound): the frame rate only, one note. The render scale lever runs only where the port enabled it (GFXHOST_ADAPTIVE_LEVERS) and the game's own dynamic resolution is off; the frame-rate lever only with Frame rate = Auto on a port the library paces. Benches pin it off (NXGLUE_ADAPTIVE=off).	wat het eerst toegeeft als frames niet passen. framerate (standaard, Beeldsnelheid eerst): eerst gaat de renderschaal omlaag tot zijn ondergrens (1/3 van de lijnen van de rij Resolutie, nooit onder 540 lijnen), dan de beeldsnelheid een sport van de Auto-ladder van de rij Beeldsnelheid (waarvan de langere periode de schaal weer laat stijgen); resolution (Resolutie eerst): eerst gaat de beeldsnelheid omlaag tot 30 fps (of native als lager), dan de schaal, dan 20 fps waar de timing van de port het toestaat; off: niets beweegt (Beeldsnelheid = Auto blijft op de bovenste sport, de schaal is die van de rij). Frames te laat terwijl de GPU binnen budget blijft (CPU-gebonden): alleen de beeldsnelheid, met een melding. De renderschaalhendel werkt alleen waar de port hem heeft ingeschakeld (GFXHOST_ADAPTIVE_LEVERS) en de dynamische resolutie van de game uit staat; de beeldsnelheidshendel alleen met Beeldsnelheid = Auto op een port die de bibliotheek pacet. Benches zetten hem uit (NXGLUE_ADAPTIVE=off).	d	
+with a frame rate cap of 30 fps or less the game keeps its full tick rate and only one tick in floor(60 / cap) is drawn and presented (30 fps: 2, 20: 3, 15: 4); for games that step once per presented frame, which a cap otherwise slows down. off (default): nothing skipped; safe: strict (every input of a history target runs each tick); fast: small history targets (exposure, statistics) may read the last drawn tick's scene, about half the draws dropped. No cap or a cap above 30 (40, 45, 60: n would be 1): nothing skipped. Refused (one log line) while frame interpolation is on.	bij een beeldsnelheidslimiet van 30 fps of minder houdt de game zijn volle tickrate en wordt slechts elke floor(60 / cap)e tick getekend en gepresenteerd (30 fps: 2, 20: 3, 15: 4); voor games die eenmaal per gepresenteerd frame doorrekenen en die een limiet anders vertraagt. off (standaard): niets wordt overgeslagen; safe: strikt (elke invoer van een history-target draait elke tick); fast: kleine history-targets (belichting, statistieken) mogen de scène van de laatst getekende tick lezen, ongeveer de helft van de draws vervalt. Geen limiet of een limiet boven 30 (40, 45, 60: n zou 1 zijn): niets wordt overgeslagen. Geweigerd (een logregel) zolang frame-interpolatie aan staat.	d	

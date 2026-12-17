@@ -1,0 +1,12 @@
+# fixture patches (d02_flags.nso)
+
+8a4059cbeca672d0	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+8a4059cbeca672d0	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+8a4059cbeca672d0	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+8a4059cbeca672d0	0x7000000594	0x54000040	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+8a4059cbeca672d0	0x70000005a4	0x54000041	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+8a4059cbeca672d0	0x70000005b4	0x54000042	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+8a4059cbeca672d0	0x70000005c4	0x54000043	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+8a4059cbeca672d0	0x70000005d4	0x54000044	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+8a4059cbeca672d0	0x70000005e4	0x54000045	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

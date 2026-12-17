@@ -1,0 +1,14 @@
+# Chain Reaction level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels,
+# the backend's point (a name of runtime/enchaine_warp.c k_points, or p<phase hex> = a phase of the game's own phase
+# list) and the scene the backend reports on arrival (the same name). A pick starts a run in that map section through
+# the game's own boot-phase field (no input, no save file): play on a save you can spare.
+#build_id	4b159f0f7a360669
+#id	label	point	scene	needs	help
+hq	Police headquarters	hq	hq	-	The task force base (the standard bench point)
+highway	City highway	highway	highway	-	Map section 1
+ark_intersection	City intersection	ark_intersection	ark_intersection	-	Map section 2
+section_3	Rainy rooftops	p300	p300	-	Map section 3, rooftops in the night rain
+section_4	Shopping mall	p400	p400	-	Map section 4, the mall
+sewers	Sewers	p500	p500	-	Map section 5, the back yard entrance
+section_6	Tower hall	p600	p600	-	Map section 6, the tower hall
+section_8	Run-down district	p800	p800	-	Map section 8, the old streets

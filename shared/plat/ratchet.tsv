@@ -1,0 +1,17 @@
+# shared/plat/ratchet.tsv: the platform ratchet (ratchet.sh). <module> <ifdef|direct> <max count>: the counts only go down.
+# allow <path ERE>: OS back ends, not counted (shared/plat itself is outside every module).
+allow	modules/sys-host/src/plat/(linux|posix|android|windows|macos|governor)\.c
+allow	modules/sys-host/src/plat/syshost_plat_compat\.h
+allow	modules/sys-host/src/back/font_[a-z]+\.c
+audio-host	direct	11
+audio-host	ifdef	19
+core	direct	0
+core	ifdef	94
+gfx-host	direct	121
+gfx-host	ifdef	100
+guest-lifter	direct	12
+guest-lifter	ifdef	12
+input-host	direct	2
+input-host	ifdef	13
+sys-host	direct	0
+sys-host	ifdef	95

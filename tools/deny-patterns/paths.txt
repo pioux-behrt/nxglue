@@ -1,0 +1,19 @@
+# tools/deny-patterns/paths.txt: path regexes (Python re, searched in the repo-relative path) that may never be tracked,
+# in the tree or in any commit of the history: game data, console files, captures, generated address / name tables,
+# per-port material inside a module (tools/port/).
+\.(nso|nro|nca|nsp|xci|nsz|xcz|nacp|npdm|bfres|bntx|szs|sarc|bars|bwav|bfstm|bnsh|bfsha|sharcb|zs|ptcl|bflyt|nvcap|bfttf|keys)$
+\.addrs$
+(^|/)(exefs|romfs)/
+(^|/)(prod|title)\.keys$
+game_addresses
+# a shader variant list anywhere but a port's own hash-only list (CLAUDE rule owner 12-02; checked by gfx-host tools/variant_list_check.sh)
+^(?!ports/[a-z0-9]+/shader_variants\.txt$).*shader_variants
+^modules/gfx-host/profiles/
+^modules/input-host/tests/legacy/snap/
+^modules/gfx-host/(?!tests/)[^/].*\.spv$
+^modules/[^/]+/tools/port/
+(^|/)sdkbind\.local/
+(^|/)sdkmap\.local/
+# the game identity (sys-host CONTRACTS 6.3): control-data icons and the OS-menu images made from them stay on the player's machine
+(^|/)icon_[^/]*\.dat$
+^ports/.*/images/

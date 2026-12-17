@@ -1,0 +1,13 @@
+|
+| Display  Graphics  Audio  Controls  [Gameplay]
+| Accessibility  About > Advanced
+| ------------------------------------------------------
+| -- Example Game
+> # Frame skip                   Off
+|   Trace guest calls            Off
+|
+| # applies after a restart that rebuilds the game code
+| Restart to apply: *Language
+| Help: A test row
+| L/R tabs  A apply  B back  hold Y peek
+|

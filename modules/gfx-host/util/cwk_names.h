@@ -1,0 +1,29 @@
+// gfx-host util: cwalk (third_party/cwalk, MIT) under gfxhost__ names, so the archives export only gfxhost_* symbols.
+// SPDX-License-Identifier: MIT
+#pragma once
+#define cwk_path_change_basename gfxhost__cwk_path_change_basename
+#define cwk_path_change_extension gfxhost__cwk_path_change_extension
+#define cwk_path_change_root gfxhost__cwk_path_change_root
+#define cwk_path_change_segment gfxhost__cwk_path_change_segment
+#define cwk_path_get_absolute gfxhost__cwk_path_get_absolute
+#define cwk_path_get_basename gfxhost__cwk_path_get_basename
+#define cwk_path_get_dirname gfxhost__cwk_path_get_dirname
+#define cwk_path_get_extension gfxhost__cwk_path_get_extension
+#define cwk_path_get_first_segment gfxhost__cwk_path_get_first_segment
+#define cwk_path_get_intersection gfxhost__cwk_path_get_intersection
+#define cwk_path_get_last_segment gfxhost__cwk_path_get_last_segment
+#define cwk_path_get_next_segment gfxhost__cwk_path_get_next_segment
+#define cwk_path_get_previous_segment gfxhost__cwk_path_get_previous_segment
+#define cwk_path_get_relative gfxhost__cwk_path_get_relative
+#define cwk_path_get_root gfxhost__cwk_path_get_root
+#define cwk_path_get_segment_type gfxhost__cwk_path_get_segment_type
+#define cwk_path_get_style gfxhost__cwk_path_get_style
+#define cwk_path_guess_style gfxhost__cwk_path_guess_style
+#define cwk_path_has_extension gfxhost__cwk_path_has_extension
+#define cwk_path_is_absolute gfxhost__cwk_path_is_absolute
+#define cwk_path_is_relative gfxhost__cwk_path_is_relative
+#define cwk_path_is_separator gfxhost__cwk_path_is_separator
+#define cwk_path_join gfxhost__cwk_path_join
+#define cwk_path_join_multiple gfxhost__cwk_path_join_multiple
+#define cwk_path_normalize gfxhost__cwk_path_normalize
+#define cwk_path_set_style gfxhost__cwk_path_set_style

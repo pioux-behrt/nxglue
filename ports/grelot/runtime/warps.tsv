@@ -1,0 +1,15 @@
+# Fur Ball level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (<world id>:<course id>, runtime/furball_warp.c) and the stage name the backend reports when the stage
+# starts (a retail name, written by hand). 3D World only (the backend decides the picker for 3D World). The game goes
+# there through the world map's own course enter, or at its next stage start (the backend's safe points). The bench
+# routes name these ids (FURBALL_WARP=<id>); the player's Gameplay > Level select rows are the same rows.
+#build_id	891687f016a18f17
+#id	label	point	scene	needs	help
+w1_1	World 1, first course	1:1	EnterCatMarioStage	-	The opening course of world 1
+w1_castle	World 1 castle	1:70	KoopaChaseLv1Stage	-	The chase at the end of world 1
+w2_1	World 2, first course	2:1	SideWaveDesertStage	-	The desert course (the standard bench course)
+w4_1	World 4, first course	4:1	CrawlerHillStage	-	The course that opens world 4
+w5_1	World 5, first course	5:1	NokonokoBeachStage	-	The beach course that opens world 5
+w6_1	World 6, first course	6:1	RouteDokanTourStage	-	The course that opens world 6
+w7_1	World 7, first course	7:1	FireBrosFortressStage	-	The course that opens world 7
+star_1	Star world, first course	9:1	RainbowRoadStage	-	The opening course of the first bonus world

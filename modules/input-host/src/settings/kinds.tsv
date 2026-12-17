@@ -1,0 +1,52 @@
+# input-host settings kinds (owner 11-21 profile-consolidation step 1, C1): one row per src/settings/settings.tsv name.
+# kind: player (a menu / ini row the player sets) | profile (a game fact a port sets) | device (a driver default)
+#       | switch (an off switch or toggle of a landed behaviour) | tune (a size or budget) | diag (log, test, measurement).
+# A port default or nxglue.profile value is meant for player / profile / tune rows (tools/settings_kinds.py warns,
+# release 1). Seeded from the 11-20 audit (research/profile-consolidation-20261120.md Appendix A); rows added
+# since then were classified by name and are marked in the queue note. Check: make check row settings-kinds.
+# name	kind
+vibration	player
+vibration_strength	player
+vibration_curve	player
+vibration_curve_exp	player
+vibration_curve_mix	player
+vibration_floor	player
+stick_deadzone	player
+trigger_threshold	player
+axis_dpad	player
+pointer_source	player
+pointer_stick	player
+pointer_modifier	player
+pointer_recenter	player
+pointer_speed	player
+pointer_accel	player
+pointer_hide	player
+pointer_touchpad	player
+pointer_touchpad_click	player
+players	player
+assign_reclaim	player
+reclaim_idle_s	player
+player_leds	player
+keyboard_player	player
+pointer_rows	player
+script	diag
+host_script	diag
+bind_test	diag
+no_user_input	diag
+log_rumble	diag
+log_assign	diag
+pad_type	diag
+record	diag
+gyro_test	diag
+script_log	diag
+motion_buttons	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=the off switch of the whole gesture layer (default 0), not one gesture
+motion_shake	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a control binding of its own: each gesture is pressed on its own control, at the same time as others
+motion_flick_up	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a control binding of its own: each gesture is pressed on its own control, at the same time as others
+motion_flick_down	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a control binding of its own: each gesture is pressed on its own control, at the same time as others
+motion_flick_forward	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a control binding of its own: each gesture is pressed on its own control, at the same time as others
+motion_tilt	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a stick choice (none/left/right), not a button binding
+motion_strength	player	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=a number that scales every gesture
+motion_gestures	profile	since=2026-12-02	ref=proposals/input-host/20261202-virtual-motion.md	not-enum=the game fact (which gestures it reads) that picks the menu rows; a list, not a gesture
+touch_stylus	player	since=2026-12-14	ref=proposals/input-host/20261214-screen-touch.md	not-enum=a source choice (off, a stick, the gyro, the touchpad), not a button binding
+touch_stylus_speed	player	since=2026-12-14	ref=proposals/input-host/20261214-screen-touch.md	not-enum=a number that scales the cursor speed
+touch_stylus_button	player	since=2026-12-14	ref=proposals/input-host/20261214-screen-touch.md	not-enum=a host pad position (the stylus press), not a layout control: the game must not see it

@@ -1,0 +1,6 @@
+# tools/publish-exclude.txt: what tools/publish.sh leaves out of the app publish export, besides .github/ (the internal workflows; the public ones come from tools/ci/github/workflows/) (one row: `<path glob>
+# <reason>`). Only internal machinery: everything the nxglue executable is built from (ports/ included) is published.
+# Game-derived files are never in this repo at all; the publish checks fail on them.
+tools/ports/release-verify.sh lab machinery: checks a draft release on the lab build host and boards (job queue, board runs)
+tools/ports/release-smoke.sh lab machinery: the per-port smoke release-verify.sh runs through the lab job queue and boards
+modules/guest-lifter/tests/fndiff/ratchet.tsv lab machinery: the fndiff gate ratchet (SDK function-name rows for the lab fndiff run; no public CI step reads it); 359 mangled SDK names trip the publish extracted-names check

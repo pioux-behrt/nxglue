@@ -1,0 +1,464 @@
+# gfx-host settings kinds (owner 11-21 profile-consolidation step 1, C1): one row per src/settings/settings.tsv name.
+# kind: player (a menu / ini row the player sets) | profile (a game fact a port sets) | device (a driver default)
+#       | switch (an off switch or toggle of a landed behaviour) | tune (a size or budget) | diag (log, test, measurement).
+NXGLUE_ADAPTIVE	player
+GFXHOST_ADAPTIVE_LEVERS	profile
+NXGLUE_DEBUG_TEST:alpha_test	diag
+NXGLUE_AMBIENT_OCCLUSION	player	since=2026-12-01	ref=research/generic-ao-20261201.md
+NXGLUE_ANISO	player
+NXGLUE_ANTIALIAS	player
+GFXHOST_AO	profile	since=2026-12-01	ref=research/generic-ao-20261201.md
+GFXHOST_API_MAJOR	profile
+GFXHOST_API_MINOR	profile
+NXGLUE_DEBUG_TEST:app_name	diag
+NXGLUE_ASPECT	player	since=2026-12-03	ref=proposals/gfx-host/20261203-aspect-row.md
+GFXHOST_ASPECT_CROP	profile	since=2026-12-03	ref=proposals/gfx-host/20261203-aspect-row.md	not-enum=a per-port fact (its split verified for crop), while NXGLUE_ASPECT is the player's choice among the modes that fact allows
+GFXHOST_ASPECT_CROP_MAX	profile	since=2026-12-03	ref=proposals/gfx-host/20261203-aspect-row.md
+GFXHOST_ASPECT_FILL	profile	since=2026-12-03	ref=proposals/gfx-host/20261203-aspect-row.md	not-enum=a per-port camera capability by side; GFXHOST_WIDE=1 is its alias wide
+NXGLUE_ASPECT_ZOOM	player	since=2026-12-03	ref=proposals/gfx-host/20261203-aspect-row.md
+NXGLUE_DEBUG_FEATURE:astc_5x5_decode	device
+NXGLUE_DEBUG_FEATURE:bake_wait	switch
+NXGLUE_DEBUG_TEST:bc5_unorm	diag
+NXGLUE_BC_DECODE	player
+NXGLUE_BENCH	diag	since=2026-12-11	ref=proposals/multi/20261211-s2l-f1d.md
+NXGLUE_DEBUG_TEST:brx_all_labels	diag
+NXGLUE_DEBUG_FEATURE:burst_workers	switch
+NXGLUE_DEBUG_FEATURE:cache_clean	switch
+NXGLUE_DEBUG_TRACE:call_trace	diag
+NXGLUE_DEBUG_FEATURE:cbuf_zero_pad	switch
+NXGLUE_DEBUG_FEATURE:cb_release	device
+NXGLUE_DEBUG_FEATURE:cb_rows	device
+NXGLUE_DEBUG_LOG:cb_rows_stats	diag
+NXGLUE_DEBUG_FEATURE:cb_vec4	device
+NXGLUE_DEBUG_TUNE:chunk_passes	device
+NXGLUE_DEBUG_FEATURE:clear_defer	switch
+NXGLUE_DEBUG_LOG:cmdbuf_stats	diag	since=2026-12-02	ref=proposals/gfx-host/20261201-sw-cmdpool-janitor.md
+GFXHOST_CMD_ARENA	profile
+NXGLUE_DEBUG_TUNE:compact_varyings	device
+NXGLUE_DEBUG_FEATURE:compute_barrier	switch
+GFXHOST_CONSOLE_LINES	profile
+NXGLUE_DEBUG_TEST:copy_cmds_call	diag
+NXGLUE_DEBUG_FEATURE:copy_opt	switch
+NXGLUE_DEBUG_TRACE:copy_trace	diag
+NXGLUE_DEBUG_TEST:copy_vertices	diag
+GFXHOST_COUNTER	profile
+NXGLUE_DEBUG_FEATURE:cs_fold	device
+NXGLUE_DEBUG_TRACE:ct_dump	diag
+NXGLUE_DEBUG_TRACE:ct_dump_tex	diag
+NXGLUE_DEBUG_FEATURE:d24	device
+NXGLUE_DEBUG_TRACE:debug_data	diag
+NXGLUE_DEBUG_TRACE:debug_frame	diag
+NXGLUE_DEBUG_TRACE:debug_frames	diag
+NXGLUE_DEBUG_TRACE:debug_labels	diag
+GFXHOST_DEFERRED_BIND	profile	since=2026-12-01	ref=proposals/gfx-host/20261201-deferred-bind-late.md
+NXGLUE_DEBUG_TEST:depth_blit_via_color	diag
+NXGLUE_DEBUG_FEATURE:depth_up_nearest	switch
+NXGLUE_DEBUG_FEATURE:depth_twin	switch	since=2026-12-02	ref=proposals/gfx-host/20261202-shadow-depth-twin.md	until=v0.3.2	not-enum=an off switch of the shadow-slot depth twin, not a mode of the DEPTH_ family (blit and upload filters)
+NXGLUE_DEBUG_FEATURE:device_budgets	switch
+GFXHOST_DEVINFO	profile
+NXGLUE_DEBUG_TRACE:devlost_trace	diag
+NXGLUE_DEBUG_TEST:display_request	diag
+NXGLUE_DEBUG_TEST:diag_skip_draws	diag	since=2026-11-26	ref=proposals/gfx-host/20261126-diag-skip-draws.md
+NXGLUE_DITHER	player	since=2026-12-01	ref=proposals/gfx-host/20261201-gsr1-dither.md
+NXGLUE_DEBUG_TRACE:drawhist	diag
+NXGLUE_DEBUG_TRACE:drawhist_cut	diag
+NXGLUE_DEBUG_TRACE:drawhist_jump	diag
+NXGLUE_DEBUG_TRACE:drawhist_key	diag
+NXGLUE_DEBUG_LOG:drawhist_log	diag
+NXGLUE_DEBUG_TRACE:drawhist_vs	diag
+NXGLUE_DEBUG_TRACE:dump_shaders	diag
+NXGLUE_DEBUG_FEATURE:dynres_count_present	switch
+NXGLUE_DEBUG_TEST:dyn_no_gpu	diag
+NXGLUE_DEBUG_TEST:dyn_start	diag
+NXGLUE_DEBUG_TEST:dyn_test	diag
+NXGLUE_DEBUG_FEATURE:dyn_vertex	device
+NXGLUE_DEBUG_FEATURE:easu_fp16	device	since=2026-12-04	ref=proposals/gfx-host/20261204-easu-fp16.md
+NXGLUE_DEBUG_TEST:equal_tol	diag
+NXGLUE_DEBUG_FEATURE:exact_h2f	switch
+NXGLUE_DEBUG_SHOT:exit_after_shot	diag
+GFXHOST_EXT_CACHE_MAX_MB	tune	since=2026-11-30	ref=proposals/gfx-host/20261130-ext-services.md	not-enum=a byte budget (MB) of the outside renderer cache folder, not a value of GFXHOST_EXT_FAULT_LOST (a test fault index)
+GFXHOST_EXT_FAULT_LOST	diag	since=2026-11-30	ref=proposals/gfx-host/20261130-ext-services.md	not-enum=a test fault index (k-th submit2 reports device lost), not a value of GFXHOST_EXT_CACHE_MAX_MB (a byte budget)
+NXGLUE_DEBUG_TEST:f16_rtz	diag	since=2026-11-25	ref=proposals/gfx-host/20261125-f16-rtz.md
+GFXHOST_FAST_GPU_TIME	profile	ref=proposals/gfx-host/20261204-game-drs-lever.md	removed-in=v0.4.0
+NXGLUE_DEBUG_FEATURE:fast_minmax	device
+NXGLUE_DEBUG_FEATURE:feedback_blit	device
+NXGLUE_DEBUG_TEST:feedback_levels	diag
+NXGLUE_DEBUG_FEATURE:feedback_skip	device
+NXGLUE_DEBUG_TUNE:feedback_skip_wiped	switch
+NXGLUE_DEBUG_TEST:fence_flush	diag
+NXGLUE_DEBUG_TEST:flip_winding	diag
+NXGLUE_DEBUG_TEST:force_vk12	diag
+NXGLUE_DEBUG_LOG:fps_interval	diag
+NXGLUE_FPS_TARGET	player
+NXGLUE_DEBUG_TEST:frameskip	diag
+NXGLUE_DEBUG_TEST:frameskip_lag_px	diag
+NXGLUE_DEBUG_TRACE:frameskip_trace	diag
+NXGLUE_DEBUG_LOG:frametrace	diag	since=2026-12-02	ref=proposals/gfx-host/20261201-sw-frametrace-hitch-report.md
+NXGLUE_DEBUG_FEATURE:fs_depth_fragz	switch
+NXGLUE_FULLSCREEN	player
+NXGLUE_FULLSCREEN_MODE	player	since=2026-12-15	ref=proposals/multi/20261215-winand-w9-later.md
+NXGLUE_GAME_DETAIL	player	since=2026-12-06	ref=proposals/gfx-host/20261206-scene-scale.md
+NXGLUE_GAME_DYNAMIC_RESOLUTION	player	since=2026-12-04	ref=proposals/gfx-host/20261204-game-drs-lever.md	not-enum=the on / off of the game's own scaler, not a mode of the GAME_SIZE family (the library's own game size ladder)
+GFXHOST_GAME_SIZES	profile
+GFXHOST_GAME_SIZE_APPLY	profile
+NXGLUE_DEBUG_TEST:game_size_max_safe	diag
+NXGLUE_DEBUG_FEATURE:gather_nudge	device
+NXGLUE_DEBUG_TEST:glsl_override	diag
+NXGLUE_DEBUG_TUNE:gmem_chunk_mb	switch
+NXGLUE_DEBUG_FEATURE:gmem_direct	switch
+NXGLUE_DEBUG_FEATURE:gmem_fast	switch
+NXGLUE_DEBUG_FEATURE:gmem_fs_miss	switch
+NXGLUE_DEBUG_FEATURE:gmem_lazy	device
+NXGLUE_DEBUG_FEATURE:gmem_mirror	switch
+GFXHOST_GMEM_MIRROR_MB	profile
+NXGLUE_DEBUG_FEATURE:gmem_ssbo	switch
+NXGLUE_DEBUG_FEATURE:gmem_ssbo_outside	switch
+NXGLUE_DEBUG_TUNE:gmem_ssbo_outside_mb	switch
+NXGLUE_DEBUG_FEATURE:gpl	switch
+NXGLUE_DEBUG_TEST:gpl_probe	diag
+NXGLUE_GPU	player
+NXGLUE_DEBUG_LOG:gpuprof_at	diag
+NXGLUE_DEBUG_LOG:gpuprof_file	diag
+NXGLUE_DEBUG_FEATURE:gpu_overlap	device
+NXGLUE_DEBUG_FEATURE:gpu_timer	switch
+NXGLUE_DEBUG_FEATURE:handle_arms	switch
+NXGLUE_HDR	player
+NXGLUE_HDR_BLACK_MNITS	player
+NXGLUE_DEBUG_FACT:hdr_display	diag
+NXGLUE_DEBUG_FACT:hdr_displays_file	diag
+NXGLUE_DEBUG_TEST:hdr_output	diag
+NXGLUE_HDR_PAPER_WHITE	player
+NXGLUE_HDR_PEAK_NITS	player
+NXGLUE_DEBUG_TEST:hdr_sdr_eotf	diag
+GFXHOST_HDR_WIDE_TEST	diag	since=2026-12-09	ref=proposals/gfx-host/20261209-ext-hdr-post-float.md	not-enum=a test switch (an outside HDR frame kept above paper white with HDR output off), not a value of HDR output or its rows
+NXGLUE_DEBUG_FEATURE:heap_dmabuf	device
+NXGLUE_DEBUG_TEST:heap_placed	diag
+NXGLUE_DEBUG_FEATURE:heap_prefault	switch
+NXGLUE_DEBUG_TEST:honor_discards	diag
+NXGLUE_HUD	player
+NXGLUE_HUD_CORNER	player
+NXGLUE_HUD_GAME_THREAD	player
+NXGLUE_HUD_SIZE	player
+GFXHOST_I2F_RNE	device	since=2026-11-25	ref=proposals/gfx-host/20261125-i2f-rne.md	not-enum=a driver fact override (quirks.tsv i2f_rne_turnip), not a value of another family
+NXGLUE_DEBUG_FEATURE:indirect	switch
+NXGLUE_DEBUG_FEATURE:inline_c1	device
+NXGLUE_DEBUG_FEATURE:inplace_guard	switch
+NXGLUE_DEBUG_TUNE:inplace_guard_frames	switch
+NXGLUE_DEBUG_TEST:inplace_guard_test	diag
+NXGLUE_DEBUG_TEST:interp_gpu_budget	diag
+NXGLUE_DEBUG_FACT:interp_hz	diag
+NXGLUE_DEBUG_TEST:interp_spacing	diag
+NXGLUE_DEBUG_FEATURE:keep_discard	switch
+NXGLUE_DEBUG_TEST:keep_targets	diag
+NXGLUE_DEBUG_FEATURE:lazy_pass	switch
+NXGLUE_DEBUG_FEATURE:lean_usage	device
+GFXHOST_LEGACY_GAME_SIZE	profile
+NXGLUE_LOD_BIAS	player
+NXGLUE_DEBUG_TEST:lod_min	diag
+NXGLUE_DEBUG_LOG:log_adaptive	diag
+NXGLUE_DEBUG_LOG:log_binds	diag
+NXGLUE_DEBUG_LOG:log_clearpipe	diag
+NXGLUE_DEBUG_LOG:log_clears	diag
+NXGLUE_DEBUG_LOG:log_counter	diag
+NXGLUE_DEBUG_LOG:log_cs_sbuf	diag
+NXGLUE_DEBUG_LOG:log_dead_slots	diag
+NXGLUE_DEBUG_LOG:log_dynres	diag
+NXGLUE_DEBUG_LOG:log_flags	diag
+NXGLUE_DEBUG_LOG:log_frameskip	diag
+NXGLUE_DEBUG_LOG:log_fshash	diag
+NXGLUE_DEBUG_LOG:log_gfast	diag
+NXGLUE_DEBUG_LOG:log_gmem_sbuf	diag
+NXGLUE_DEBUG_LOG:log_guest_mem	diag
+NXGLUE_DEBUG_LOG:log_hitch_ms	diag
+NXGLUE_DEBUG_LOG:log_interval	diag
+NXGLUE_DEBUG_LOG:log_pace	diag
+NXGLUE_DEBUG_LOG:log_packaged	diag
+NXGLUE_DEBUG_LOG:log_passes	diag
+NXGLUE_DEBUG_LOG:log_present_src	diag
+NXGLUE_DEBUG_LOG:log_regions	diag
+NXGLUE_DEBUG_LOG:log_size_alias	diag	since=2026-11-30	ref=proposals/gfx-host/20261130-drs-alias.md	not-enum=a counter of the drs-alias diag log, not a value of the LOG_ family (a count, not a topic switch)
+NXGLUE_DEBUG_LOG:log_skips	diag
+NXGLUE_DEBUG_LOG:log_sync	diag
+NXGLUE_DEBUG_LOG:log_tex3d	diag
+NXGLUE_DEBUG_LOG:log_tex_init	diag
+NXGLUE_DEBUG_LOG:log_tex_new	diag
+NXGLUE_DEBUG_LOG:log_tic	diag
+NXGLUE_DEBUG_LOG:log_tic_bt	diag
+NXGLUE_DEBUG_LOG:log_unwritten	diag
+NXGLUE_DEBUG_TUNE:lrt_max	switch
+NXGLUE_DEBUG_LOG:lrt_stats	diag
+NXGLUE_DEBUG_FEATURE:lrt_sync	switch
+NXGLUE_DEBUG_TUNE:mem_cap_mb	tune
+GFXHOST_MEM_GROWTH_STOP_MB	profile
+NXGLUE_DEBUG_LOG:mem_trace	diag
+GFXHOST_MENU	profile
+GFXHOST_MENU_COMBO	profile
+NXGLUE_DEBUG_TUNE:menu_hold_ms	diag
+NXGLUE_DEBUG_TEST:menu_marquee_ms	diag
+NXGLUE_MENU_SIZE	player
+NXGLUE_DEBUG_LOG:menu_text_log	diag
+NXGLUE_MENU_THEME	player
+NXGLUE_DEBUG_FEATURE:mrt_broadcast	switch
+NXGLUE_DEBUG_TEST:new_target_fill	diag
+NXGLUE_DEBUG_FEATURE:new_target_init	switch
+NXGLUE_DEBUG_FEATURE:cbuf_lean	switch
+NXGLUE_DEBUG_FEATURE:cmd_overflow	switch
+NXGLUE_DEBUG_TEST:no_depth_bias	diag
+NXGLUE_DEBUG_TEST:no_depth_test	diag
+NXGLUE_DEBUG_TEST:no_discard	diag
+NXGLUE_DEBUG_FEATURE:draw_clamp	switch
+NXGLUE_DEBUG_TEST:no_feedback	diag
+NXGLUE_DEBUG_FEATURE:frame_clear	device
+NXGLUE_DEBUG_FEATURE:gmem	switch
+NXGLUE_DEBUG_TEST:no_host_import	diag
+NXGLUE_DEBUG_FEATURE:key_memo	switch
+NXGLUE_DEBUG_FEATURE:scale	switch
+NXGLUE_DEBUG_FEATURE:scan_once	switch
+NXGLUE_DEBUG_FEATURE:set_batch	switch
+NXGLUE_DEBUG_FEATURE:set_recycle	switch
+NXGLUE_DEBUG_FEATURE:set_reuse	switch
+NXGLUE_DEBUG_TEST:no_shadow	diag
+NXGLUE_DEBUG_SHOT:no_snapshot_reuse	diag
+NXGLUE_DEBUG_FEATURE:spirv_cache	switch
+NXGLUE_DEBUG_FEATURE:target_promote	switch
+NXGLUE_DEBUG_FEATURE:tex_memo	switch
+NXGLUE_DEBUG_TEST:occlusion_counts	diag
+NXGLUE_DEBUG_TEST:opt	diag
+NXGLUE_DEBUG_FEATURE:opt_fs	device
+NXGLUE_DEBUG_FACT:os_locale	device
+NXGLUE_DEBUG_TEST:overlap_gpucheck	diag
+NXGLUE_DEBUG_FEATURE:overlap_group	device
+NXGLUE_DEBUG_FEATURE:overlap_readonce	switch
+NXGLUE_DEBUG_FEATURE:overlap_safety	device
+NXGLUE_DEBUG_FEATURE:overlap_snap	switch
+NXGLUE_DEBUG_TEST:overlap_verify	diag
+NXGLUE_DEBUG_LOG:overlap_verify_log	diag
+NXGLUE_DEBUG_TEST:overlap_verify_pages	diag
+NXGLUE_DEBUG_TEST:overlap_verify_pages_n	diag
+NXGLUE_DEBUG_TEST:overlap_verify_poke	diag
+NXGLUE_DEBUG_FEATURE:overlap_watch	switch
+NXGLUE_DEBUG_FEATURE:overlay_direct	switch
+NXGLUE_DEBUG_FEATURE:pass_barrier	switch
+NXGLUE_DEBUG_TUNE:pass_effects	switch
+NXGLUE_DEBUG_TEST:pass_restart	diag
+GFXHOST_PASS_RULES	profile
+NXGLUE_DEBUG_TEST:pass_skip_file	diag
+NXGLUE_PERF_HOLD	player
+NXGLUE_DEBUG_TEST:perf_hold_app	diag
+NXGLUE_DEBUG_FEATURE:pipeline_binary	device
+NXGLUE_DEBUG_FEATURE:pipeline_cache	switch
+NXGLUE_DEBUG_TUNE:pipeline_cache_max_mb	switch
+NXGLUE_DEBUG_TUNE:pipeline_prewarm	switch
+NXGLUE_DEBUG_FEATURE:placeholder_color	device
+GFXHOST_PRESCAN_CHECK	diag	since=2026-11-25	ref=proposals/gfx-host/20261125-fence-chain.md	not-enum=a debug check that compares chain and walk, not a value of the PRESCAN_ family; the WALK switch picks the method
+GFXHOST_PRESCAN_WALK	switch	since=2026-11-25	ref=proposals/gfx-host/20261125-fence-chain.md	until=v0.3.2	not-enum=an on/off for the old record walk, not a value of the PRESCAN_ family; CHECK is a separate debug check
+NXGLUE_DEBUG_TUNE:pool_cap	diag
+NXGLUE_DEBUG_TUNE:pool_classify	switch
+NXGLUE_DEBUG_TUNE:pool_classify_mb	switch
+NXGLUE_DEBUG_TUNE:pool_classify_window_kb	switch
+GFXHOST_POOL_DMAHEAP	device
+NXGLUE_DEBUG_TUNE:pool_dmaheap_clean	switch
+GFXHOST_POOL_DMAHEAP_HEAVY_MB	profile
+NXGLUE_DEBUG_TUNE:pool_dmaheap_mb	switch
+GFXHOST_POOL_DMAHEAP_SHADER	profile
+NXGLUE_DEBUG_TUNE:pool_dmaheap_ubo	switch
+NXGLUE_DEBUG_TEST:pool_dmaheap_verify	diag
+NXGLUE_DEBUG_TEST:pool_flush_trust	diag
+NXGLUE_DEBUG_TUNE:pool_ms	diag
+GFXHOST_FPS_NATIVE_FLOOR	profile	since=2026-12-14	ref=proposals/core/20261213-pad-m1.md	not-enum=a per-port game fact (its catch-up clock plays better uneven under native than at half rate), not a value of the fps interval log switch
+GFXHOST_POOL_TEXTURES	profile
+NXGLUE_DEBUG_FEATURE:pool_uab	switch
+NXGLUE_DEBUG_TEST:prep_check	diag
+NXGLUE_PRESENT	player
+NXGLUE_DEBUG_TUNE:prewarm_inflight	switch
+NXGLUE_DEBUG_FEATURE:shader_guard	switch	since=2026-12-12	ref=research/pp-guards-20261212.md	until=v0.3.2	not-enum=an off switch of the preparation guards, not a mode of the SHADER_ family (lists, levels, sizes)
+NXGLUE_DEBUG_TEST:prep_crash	diag	since=2026-12-12	ref=research/pp-guards-20261212.md	not-enum=a test hook (which build crashes), not a mode of the PREP_ family (prep_check is a test list)
+NXGLUE_DEBUG_TEST:prewarm_list	diag
+NXGLUE_DEBUG_LOG:prewarm_timing	diag
+NXGLUE_DEBUG_LOG:prof	diag
+NXGLUE_DEBUG_FEATURE:push_cb	device
+NXGLUE_DEBUG_FEATURE:push_vs	switch
+NXGLUE_DEBUG_FEATURE:quad_deriv	device
+GFXHOST_QUAD_SWAP	switch	since=2026-12-01	ref=proposals/gfx-host/20261201-frag-quad-swap.md	until=v0.3.2	not-enum=an off switch of the fragment quad-swap lowering, not a value of the QUAD_ family (NXGLUE_DEBUG_FEATURE:quad_deriv is a device derivative default)
+NXGLUE_QUALITY_PRESET	player
+NXGLUE_DEBUG_FACT:quirks	diag	since=2026-11-25	ref=proposals/gfx-host/20261125-driver-quirks.md
+NXGLUE_DEBUG_FEATURE:rcas_pass	switch
+NXGLUE_DEBUG_FEATURE:recorder	device
+NXGLUE_DEBUG_TUNE:recorder_mb	switch
+NXGLUE_DEBUG_FEATURE:recorder_wait_pipes	switch
+NXGLUE_DEBUG_TEST:record_keys	diag
+NXGLUE_DEBUG_FACT:refresh_hz	diag
+NXGLUE_DEBUG_FEATURE:region_clean	switch
+NXGLUE_DEBUG_FEATURE:region_import	device
+NXGLUE_DEBUG_FEATURE:region_mirror	device
+NXGLUE_DEBUG_FEATURE:region_mirror_evict	switch
+NXGLUE_DEBUG_TUNE:region_mirror_max_mb	switch
+NXGLUE_DEBUG_TUNE:region_mirror_mb	switch
+NXGLUE_DEBUG_TUNE:region_mirror_mode	switch
+NXGLUE_DEBUG_TUNE:region_mirror_slots	tune
+NXGLUE_DEBUG_TEST:region_mirror_test	diag
+NXGLUE_DEBUG_TUNE:region_window	diag	since=2026-11-25	ref=proposals/gfx-host/20261125-region-window.md	not-enum=a size in MB (power of two) for host-import windows of a memory pool, not a value of the REGION_ family switches; acts only where a device fact allows it (RADV)
+NXGLUE_DEBUG_TEST:region_mirror_verify	diag
+NXGLUE_DEBUG_FEATURE:region_use_cache	switch
+NXGLUE_RENDER_SKIP	player
+NXGLUE_DEBUG_FEATURE:render_thread	switch
+NXGLUE_RESOLUTION	player
+NXGLUE_DEBUG_TEST:res_budget	diag
+NXGLUE_DEBUG_FEATURE:ring_bar	switch
+NXGLUE_DEBUG_TUNE:ring_keep	tune
+NXGLUE_DEBUG_TEST:ring_sysmem	diag
+NXGLUE_DEBUG_FEATURE:ring_trim	switch
+NXGLUE_DEBUG_TUNE:rq_items	tune
+NXGLUE_DEBUG_TEST:rq_stall_at	diag
+NXGLUE_DEBUG_TEST:rq_start_delay_ms	diag
+NXGLUE_DEBUG_TRACE:rq_trace	diag
+NXGLUE_RT	player	since=2026-12-01	ref=research/rt-hooks-design-20261201.md
+NXGLUE_DEBUG_LOG:rt_log	diag	since=2026-12-01	ref=research/rt-hooks-design-20261201.md	not-enum=a frame interval of the [rt] figures line, not a value of the RT_ family (a count, not a mode)
+NXGLUE_DEBUG_TEST:rt_mem	diag	since=2026-12-01	ref=research/rt-hooks-design-20261201.md	not-enum=a memory budget in MB, not a value of the RT_ family (a size, not a mode)
+NXGLUE_DEBUG_TEST:rt_view	diag	since=2026-12-01	ref=research/rt-hooks-design-20261201.md
+NXGLUE_DEBUG_FEATURE:s2r_lane	switch
+NXGLUE_DEBUG_FEATURE:s2r_lanemask	switch
+NXGLUE_DEBUG_FEATURE:s2r_thread_kill	switch
+NXGLUE_DEBUG_TEST:sampler_test	diag
+NXGLUE_DEBUG_TRACE:save_msl	diag
+NXGLUE_DEBUG_TEST:scale	diag
+GFXHOST_SCALE_DRS_TARGETS	profile
+NXGLUE_SCALE_FILTER	player	since=2026-12-02	ref=proposals/gfx-host/20261201-3dnw-scaling-filters-turbo.md
+GFXHOST_SCALE_ROLE	switch	since=2026-12-06	ref=proposals/gfx-host/20261206-scale-role.md	until=v0.3.2	not-enum=an on / off switch of the role rule (which targets are scalable), not a scale factor like NXGLUE_DEBUG_TEST:scale nor a size class like GFXHOST_SCALE_DRS_TARGETS
+NXGLUE_SCENE_DROP	player
+GFXHOST_SCENE_LINES	profile	since=2026-12-06	ref=proposals/gfx-host/20261206-scene-scale.md	not-enum=a game fact (the 3D scene lines below its frame), not a mode of the SCENE_ family (heavy-scene drop, scalable MB)
+GFXHOST_SCENE_MB_1080	profile
+NXGLUE_DEBUG_SHOT:screenshot_every	diag
+NXGLUE_DEBUG_SHOT:screenshot_from	diag
+NXGLUE_SCREEN_LAYOUT	player	since=2026-12-08	ref=research/gfx-ext-gaps-20261130.md
+NXGLUE_DEBUG_FEATURE:screen_linear	switch
+NXGLUE_SCREEN_ROTATE	player	since=2026-12-08	ref=research/gfx-ext-gaps-20261130.md
+NXGLUE_SCREEN_SWAP	player	since=2026-12-08	ref=research/gfx-ext-gaps-20261130.md	not-enum=the screen order of every layout, not a layout of its own
+NXGLUE_SCREEN_HUD_SCALE	player	since=2026-12-15	ref=proposals/gfx-host/20261215-screen-insets-sets.md	not-enum=the size of the HUD widgets inside the hud layout; no screen layout is a size
+NXGLUE_SCREEN_HUD_EXPAND	player	since=2026-12-15	ref=proposals/gfx-host/20261215-screen-insets-sets.md	not-enum=whether a game state may leave the hud layout the player chose; a layout value cannot say it for every state
+NXGLUE_SENSE	player	since=2026-12-02	ref=research/sense-view-20261202.md
+NXGLUE_DEBUG_TUNE:sense_alpha	diag	since=2026-12-02	ref=research/sense-view-20261202.md
+NXGLUE_DEBUG_TEST:sense_color	diag	since=2026-12-02	ref=research/sense-view-20261202.md
+NXGLUE_DEBUG_TUNE:sense_range	diag	since=2026-12-02	ref=research/sense-view-20261202.md
+NXGLUE_DEBUG_SCRIPT:setup_script	diag
+NXGLUE_DEBUG_SHOT:setup_shots	diag
+NXGLUE_DEBUG_TRACE:shader_list	diag
+NXGLUE_DEBUG_TEST:shader_prep	diag
+NXGLUE_DEBUG_FEATURE:shader_seen	switch
+NXGLUE_DEBUG_TUNE:shader_seen_max	diag
+NXGLUE_DEBUG_LOG:shader_stats	diag
+NXGLUE_DEBUG_FEATURE:shadow_cmp_default	switch
+NXGLUE_SHADOW_SCALE	player
+NXGLUE_SHARPNESS	player	since=2026-12-01	ref=proposals/gfx-host/20261201-upscale-sharpness.md
+NXGLUE_DEBUG_LOG:shadow_slot_log	diag
+NXGLUE_DEBUG_TEST:shadow_targets	diag
+NXGLUE_DEBUG_FEATURE:shfl_segment	switch
+NXGLUE_DEBUG_SHOT:shot_at	diag
+NXGLUE_DEBUG_SHOT:shot_dir	diag
+NXGLUE_DEBUG_TEST:sim_heap_oom	diag
+NXGLUE_DEBUG_TEST:sim_slow_frame_ms	diag
+NXGLUE_DEBUG_FEATURE:sink_tex	switch
+NXGLUE_DEBUG_TEST:skip_cs	diag
+NXGLUE_DEBUG_LOG:skip_fshash	diag
+NXGLUE_DEBUG_TEST:slow_frame_ms	diag
+NXGLUE_DEBUG_TEST:slow_frame_until	diag
+NXGLUE_DEBUG_FEATURE:smaa_stencil	device
+NXGLUE_DEBUG_SHOT:snapshot_idle	switch
+NXGLUE_DEBUG_SHOT:snapshot_log	diag
+NXGLUE_DEBUG_SHOT:snapshot_shapes	switch
+NXGLUE_DEBUG_TUNE:snap_half_mb	tune
+NXGLUE_WRITE_TRACKING	device	since=2026-12-11	ref=proposals/multi/20261211-s2l-f1d.md
+NXGLUE_DEBUG_FEATURE:spirv_above_api	switch
+NXGLUE_DEBUG_TEST:spirv_max	diag
+NXGLUE_DEBUG_FEATURE:split_barrier	device
+NXGLUE_DEBUG_LOG:split_log	diag
+NXGLUE_DEBUG_FEATURE:srgb_twin_lazy	device
+NXGLUE_DEBUG_FEATURE:stack_arrays	device
+NXGLUE_DEBUG_TUNE:stack_states	switch
+NXGLUE_DEBUG_FEATURE:state_filter	switch
+NXGLUE_DEBUG_FEATURE:static_stacks	device
+NXGLUE_DEBUG_TUNE:stencil_ops	switch
+NXGLUE_DEBUG_FEATURE:stencil_sample	switch
+NXGLUE_STEREO	player	since=2026-12-02	ref=research/vr-v1-plan-20261202.md
+NXGLUE_STEREO_CONVERGENCE	player	since=2026-12-02	ref=research/vr-v1-plan-20261202.md
+NXGLUE_DEBUG_FACT:stereo_edid	diag	since=2026-12-03	ref=proposals/gfx-host/20261203-stereo-out.md	not-enum=an off switch of the EDID 3D hints (a read of the display, not a 3D setting)
+NXGLUE_STEREO_FORMAT	player	since=2026-12-02	ref=research/vr-v1-plan-20261202.md
+NXGLUE_DEBUG_FACT:stereo_output_fixed	diag	since=2026-12-03	ref=proposals/gfx-host/20261203-stereo-out.md	not-enum=a test override of the window-system fact the 3D rows are filtered by, not a 3D setting
+NXGLUE_DEBUG_FACT:stereo_output_mode	diag	since=2026-12-03	ref=proposals/gfx-host/20261203-stereo-out.md	not-enum=a test stand-in for the output mode read, not a 3D setting
+NXGLUE_STEREO_SEPARATION	player	since=2026-12-02	ref=research/vr-v1-plan-20261202.md
+NXGLUE_STEREO_SWAP	player	since=2026-12-02	ref=research/vr-v1-plan-20261202.md	not-enum=the eye order of every 3D mode (side by side, top and bottom, frame-sequential), not a mode of its own
+NXGLUE_DEBUG_FEATURE:structure	device
+NXGLUE_DEBUG_FEATURE:structure_brx	switch
+NXGLUE_DEBUG_FEATURE:sync_all	switch
+NXGLUE_DEBUG_TEST:sync_flush	diag
+NXGLUE_DEBUG_FEATURE:sync_shaders	switch
+NXGLUE_DEBUG_TEST:sync_submit	diag
+NXGLUE_DEBUG_TRACE:temporal_dump	diag
+NXGLUE_DEBUG_LOG:temporal_dump_count	diag
+NXGLUE_DEBUG_TRACE:temporal_dump_every	diag
+NXGLUE_DEBUG_TRACE:temporal_dump_from	diag
+NXGLUE_DEBUG_TRACE:temporal_dump_n	diag
+NXGLUE_DEBUG_TEST:temporal_jitter	diag
+NXGLUE_DEBUG_FEATURE:temporal_mv	switch
+NXGLUE_DEBUG_TEST:test_counter_delay_ms	diag
+NXGLUE_DEBUG_TEST:test_counter_scale	diag
+NXGLUE_DEBUG_TUNE:texdec_async	switch
+NXGLUE_DEBUG_TUNE:texdec_async_mb	switch
+NXGLUE_DEBUG_LOG:texdec_log	diag
+NXGLUE_DEBUG_TUNE:texdec_threads	switch
+NXGLUE_DEBUG_TUNE:texdec_wait_ms	switch
+NXGLUE_DEBUG_TEST:texref_check	diag	since=2026-12-05	ref=proposals/gfx-host/20261205-texchk-fast.md
+NXGLUE_DEBUG_SCRIPT:text_auto	diag
+NXGLUE_DEBUG_SCRIPT:text_auto_ms	diag
+NXGLUE_DEBUG_SHOT:text_shot	diag
+NXGLUE_DEBUG_TUNE:tex_compare	switch
+NXGLUE_DEBUG_TUNE:tex_direct	switch	since=2026-12-01	ref=proposals/gfx-host/20261201-tex-astc.md	until=v0.3.2
+NXGLUE_DEBUG_FEATURE:tex_end_at_present	switch
+NXGLUE_DEBUG_TEST:tex_end_check	diag
+NXGLUE_DEBUG_FEATURE:tex_fasthash	switch
+NXGLUE_DEBUG_TUNE:tex_free_delay	switch
+NXGLUE_DEBUG_LOG:tex_fullhash	diag
+NXGLUE_DEBUG_FEATURE:tex_heir	switch
+NXGLUE_DEBUG_FEATURE:tex_heir_overlap_drop	device
+NXGLUE_DEBUG_FEATURE:tex_size_alias	switch	since=2026-11-30	ref=proposals/gfx-host/20261130-drs-alias.md	until=v0.3.2	not-enum=an off switch of the shared-image rule, not a texture family option (a behaviour toggle, default on)
+NXGLUE_DEBUG_FEATURE:tex_slot_keep	switch
+NXGLUE_DEBUG_FEATURE:tex_slot_revive	switch
+NXGLUE_DEBUG_FEATURE:tex_twins	switch
+NXGLUE_DEBUG_FEATURE:tex_watch	switch
+NXGLUE_DEBUG_LOG:tile_census	diag
+NXGLUE_DEBUG_LOG:toast_log	diag
+NXGLUE_DEBUG_SCRIPT:toast_test	diag
+NXGLUE_DEBUG_SCRIPT:toast_test_at	diag
+NXGLUE_DEBUG_TRACE:trace	diag
+NXGLUE_DEBUG_LOG:trace_count	diag
+GFXHOST_UI_LINES	profile
+NXGLUE_UI_SHARPNESS	player	since=2026-12-01	ref=proposals/gfx-host/20261201-upscale-sharpness.md
+GFXHOST_UI_TARGETS	profile	since=2026-11-30	ref=proposals/gfx-host/20261129-scene-ui-split.md
+NXGLUE_DEBUG_FEATURE:upin_fuse	switch	since=2026-12-04	ref=proposals/gfx-host/20261204-upin-fuse.md	until=v0.3.2	not-enum=an off switch of the fused chain (pass count), not an upscaler choice
+NXGLUE_DEBUG_TEST:upin_upscaler	diag	since=2026-12-04	ref=proposals/gfx-host/20261204-easu-fp16.md
+NXGLUE_UPSCALER	player
+NXGLUE_UPSCALER_TEMPORAL	player
+NXGLUE_UPSCALER_TEMPORAL_RATIO	player
+NXGLUE_DEBUG_TEST:upscaler_temporal_force	diag
+NXGLUE_DEBUG_TEST:asr_general_layouts	diag
+NXGLUE_DEBUG_TEST:validation	diag	since=2026-12-11	ref=proposals/multi/20261211-s2l-f1d.md
+NXGLUE_DEBUG_FEATURE:varying_compact	device
+NXGLUE_DEBUG_FEATURE:vb_order	switch
+NXGLUE_DEBUG_LOG:vb_order_log	diag
+NXGLUE_DEBUG_FEATURE:vcache	device
+NXGLUE_DEBUG_TUNE:vcache_dead	tune
+NXGLUE_DEBUG_TUNE:vcache_entries	tune
+NXGLUE_DEBUG_TUNE:vcache_max_range_mb	tune
+NXGLUE_DEBUG_TUNE:vcache_mb	tune
+NXGLUE_DEBUG_FEATURE:video_import	switch
+NXGLUE_DEBUG_FACT:vk_hide	diag
+NXGLUE_DEBUG_TEST:vk_opt_path	diag
+NXGLUE_DEBUG_TUNE:vrr	switch
+NXGLUE_DEBUG_TEST:whole_heap	diag
+GFXHOST_WIDE	profile	since=2026-12-01	ref=proposals/gfx-host/20261201-wide-reshape.md	not-enum=a port profile switch (the port widened its camera: Hor+), while NXGLUE_DEBUG_TEST:wide_test is a diag float that forces a window shape for layout tests; one is not a value of the other
+NXGLUE_WIDESCREEN	player	since=2026-12-08	ref=research/gfx-ext-gaps-20261130.md	not-enum=the top screen shape of a 3DS renderer; the Aspect row fits an NVN game image to the window and never reaches the screens path
+NXGLUE_DEBUG_TEST:wide_test	diag
+NXGLUE_DEBUG_SHOT:window_shot	diag
+GFXHOST_ZCULL_STORAGE_SIZE	profile
+GFXHOST_TRACK_OUTSIDE	switch	since=2026-12-05	ref=proposals/gfx-host/20261205-wt-untracked.md	until=v0.3.2
+NXGLUE_MENU_LANGUAGE	player	since=2026-12-07	ref=proposals/multi/20261207-port-rebuild.md

@@ -1,0 +1,13 @@
+build/
+sdkbind.local/
+build-*/
+*.o
+*.a
+*.so
+*.so.*
+__pycache__/
+# private lists (never committed): the port word list of the rt-names check (NXGLUE_PORT_WORDS)
+deny-port-words.txt
+# zig-cc link artifacts (shared/zig-cc writes <out>.libcfwd.o[.S]; a bare link writes a.out.libcfwd.*)
+*.libcfwd.o
+*.libcfwd.o.S

@@ -1,0 +1,23 @@
+# audio-host settings: every setting audio-host reads, in the one settings format of the module tables (docs/SETTINGS-FORMAT.md
+# of the framework: 17 tab-separated columns; make settings-check: the vendored tools/gen_settings.sh + tools/settings.conf).
+# name	env	vk	type	port	default	range	audience	key	page	apply	label	choices	description	player_help	cost	section
+# The embedder's setting hook answers them (its own older names may stand in: CONTRACTS section 6); without a hook
+# they come from the environment: AUDIOHOST_<X> then <prefix>_<X>; a player setting is NXGLUE_<X> alone (one env prefix).
+# No port default sets them (port 0) and audio-host has no menu rows of its own.
+NXGLUE_DEBUG_LOG:audio_log	-	0	bool	0	0	-	-	-	-	-	-	-	audren / audout: log voices, effects, aux levels and audout buffers (bring-up)	-	-	-
+NXGLUE_DEBUG_TEST:no_aux	-	0	bool	0	0	-	-	-	-	-	-	-	audren: aux effects pass their input through instead of round-tripping through the game's ring buffers	-	-	-
+NXGLUE_DEBUG_TEST:no_delay	-	0	bool	0	0	-	-	-	-	-	-	-	audren: delay effects pass through	-	-	-
+NXGLUE_DEBUG_TEST:reverb_toggle	-	0	int	0	0	-	-	-	-	-	-	-	audren: reverb on and off every N frames (A/B listening); 0 = off	-	-	-
+NXGLUE_DEBUG_TEST:audio_solo	-	0	int	0	-1	-	-	-	-	-	-	-	audren: mix only this voice index (debugging); -1 = all	-	-	-
+NXGLUE_DEBUG_TEST:audio_lockstep	-	0	bool	0	0	-	-	-	-	-	-	-	audren: render one frame per RequestUpdate, right after it, instead of on the device clock (deterministic: hash compares between builds; not for play)	-	-	-
+NXGLUE_DEBUG_LOG:audio_hash	-	0	bool	0	0	-	-	-	-	-	-	-	audren: log a running FNV-1a 64 of the submitted frames every 256 frames ("[audren] hash f<N> <hex>")	-	-	-
+NXGLUE_AUDIO_RT	-	0	bool	0	1	-	-	-	-	-	-	-	audren / audout: the producer threads ask for real-time scheduling (Linux SCHED_FIFO 1, else nice -10; macOS time constraint); refused, they play on at normal priority (one log line); 0 = do not ask (A/B runs)	-	-	-
+AUDIOHOST_AUDREN_WORK_BUFFER	-	0	int	0	0x200000	-	-	-	-	-	-	-	audren:u GetWorkBufferSize bytes; wins over the embedder's profile value (AudiohostConfig.work_buffer)	-	-	-
+NXGLUE_DEBUG_TEST:hwopus	-	0	string	0		-	-	-	-	-	-	-	hwopus: "silence" = every packet decodes to zeros of its length (no libopus; debug switch); empty = decode	-	-	-
+NXGLUE_DEBUG_LOG:hwopus_log	-	0	bool	0	0	-	-	-	-	-	-	-	hwopus: log every DecodeInterleaved call (command, bytes consumed, samples, result; bring-up)	-	-	-
+NXGLUE_AUDIO_API	-	0	string	0		-	-	-	-	-	-	-	output: the back end and driver list, "sdl:pipewire,pulseaudio" / "sdl" / "null"; empty = the profile table's; "null" = no device stream at all (silent; real-time pacing): benches and gates, a WAV tee still writes	-	-	-
+NXGLUE_AUDIO_LATENCY	-	0	string	0	auto	-	-	-	-	-	-	-	output: auto (the calibration: a silent trial per device at start, cached; one period step up on runtime underruns), low (1 period + 1 block queued), safe (4 periods), fixed:<period>[/<target>] (a fixed device period in frames, no calibration; with /<target> a fixed queue target in frames, else the front's rule: 2 periods + 1 block)	-	-	-
+NXGLUE_AUDIO_CACHE	-	0	string	0		-	-	-	-	-	-	-	output: the calibration cache file; empty = <AudiohostOutConfig.cache_dir>/audio-latency.tsv (no folder: no cache)	-	-	-
+NXGLUE_DEBUG_TEST:audio_wav	-	0	string	0		-	-	-	-	-	-	-	output: a float WAV of what a stream plays; "%s" in the path = the stream's name, without it the first stream only	-	-	-
+NXGLUE_DEBUG_TEST:audio_test_switch	-	0	string	0		-	-	-	-	-	-	-	output: "<s>=<choice>;..." store an Audio output choice <s> seconds after the first stream opened (a name, "system", or "#k" = row entry k); headless gates	-	-	-
+NXGLUE_AUDIO_SURROUND	-	0	string	0	off	-	-	-	-	-	-	-	audren: output channels: off (stereo: the game's 5.1 final mix downmixed, as before), 5.1 (six channels FL FR FC LFE BL BR) or 7.1 (eight: the surround pair on both back and side at -3 dB); the OS / SDL converts when the device has fewer. Read when a renderer opens	-	-	-

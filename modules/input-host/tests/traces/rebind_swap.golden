@@ -1,0 +1,9 @@
+# T1 golden rebind_swap (tests/unit/t_traces.c: the player-1 state after each frame line)
+F1 t=16 c=1 b=00000002 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F2 t=33 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+  bind pad a north
+F3 t=50 c=1 b=00000002 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F4 t=66 c=1 b=00000008 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+  reset pad
+F5 t=83 c=1 b=00000008 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F6 t=100 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad

@@ -1,0 +1,26 @@
+# inputhost-trace 1
+# T1: the keyboard pad and a pad merged into player 1: buttons OR-ed, sticks summed and clamped to +-32767 (keyboard
+# W/S/A/D = left stick, full tilt), the pad's stick through the deadzone first.
+dev 1 1 1 17 045e:02ea Trace pad
+dev 2 2 0 0 0000:0000 Trace keyboard
+0 add 1
+0 add 2
+5 key 14 1
+6 btn 1 0 1
+16 frame 1
+20 key 26 1
+21 axis 1 1 -20000
+33 frame 2
+40 key 26 0
+41 key 22 1
+50 frame 3
+55 key 7 1
+56 axis 1 0 32767
+66 frame 4
+70 key 14 0
+71 btn 1 0 0
+72 key 22 0
+73 key 7 0
+74 axis 1 0 0
+75 axis 1 1 0
+83 frame 5

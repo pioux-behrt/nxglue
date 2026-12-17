@@ -1,0 +1,11 @@
+# Fur Ball game values (NxgluePort.values; the core/rt cheats format, top-level CONTRACTS 5; core/port CONTRACTS 6.6).
+# Hand-written; the write row is an offset into the main of build 891687f016a18f17 only (found in our own 1.2.0 dump; no
+# symbols). inf_lives is a hook row (runtime/hooks.tsv). field_of_view is a hook row read by runtime/furball_opts.c in the projection patch; stick_360
+# writes the stick's two snap angles (.rodata) and checks first that they hold the game's.
+#build_id	891687f016a18f17
+#section game
+#id	page	type	label	choices	default	persist	apply	help
+field_of_view	display	range	Field of view	50..150	100	yes	hook	the game cameras' own view angle times this percentage (100: the game's)
+wiiu_movement	controls	toggle	Wii U movement and physics	-	0	yes	write:module.main+0x1a11ee8:u8:1:0	the game's own switch for the Wii U release's movement and physics
+stick_360	controls	toggle	360-degree stick	-	0	yes	write:module.main+0xda65dc:f32:0:0.2042035:expect;module.main+0xda6838:f32:0:0.3141593:expect	no snap of the stick toward the 8 directions (off: the game's snap)
+inf_lives	cheats	toggle	Unlimited lives	-	0	yes	hook	Lives are topped up to 99 at every change (a lost life comes back at the next one)

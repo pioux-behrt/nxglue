@@ -1,0 +1,9 @@
+# Luigi's Mansion 3 1.4.0 main: hand-written instruction patches (guest-lifter patch data: build, address, expected word,
+# C statement); glgen --patches. Game render size (runtime/hooks.tsv scale_at_patch row): through the game's own dynamic resolution.
+# The frame's scale: ldr s0, [x22, #0xc88] reads the dynamic-resolution scale on every path of the update (the store
+# before it is skipped while the game's own DRS is frozen); cap it at the pick's fraction and store it back for the readers.
+79e5950ffa85acf6	0x700045df5c	0xbd4c8ac0	{ extern uint32_t nxrt_game_size_cap_f32(uint32_t); uint64_t ea_ = c->x[22] + 0xc88ull; uint32_t s_ = nxrt_game_size_cap_f32((uint32_t)LD32(ea_)); ST32(ea_, s_); c->v[0] = s_; }
+# The step count: ldr s1, [x9, #0x5a8] loads the step floor (5/6) that sizes the step-view array; the pick's floor.
+79e5950ffa85acf6	0x7000b81884	0xbd45a921	{ extern uint32_t nxrt_game_size_floor_f32(void); c->v[1] = nxrt_game_size_floor_f32(); }
+# The step builder: ldr s0, [x8, #0x5a8] loads the same floor for the smallest step; the pick's floor.
+79e5950ffa85acf6	0x7000b81bf8	0xbd45a900	{ extern uint32_t nxrt_game_size_floor_f32(void); c->v[0] = nxrt_game_size_floor_f32(); }

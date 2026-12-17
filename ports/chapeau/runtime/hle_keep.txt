@@ -1,0 +1,6 @@
+# runtime/hle_keep.txt (guestlifter.profile hle_keep): names of runtime/hle_symbols.txt whose lifted body is kept
+# (glgen --hle-keep); the skeleton entry gets one NXRT_HOOK_KEEP slot per name, which the runtime's hook row fills
+# (runtime/hooks.tsv cheats rows: these are reached by direct calls, which a dispatch hook never sees).
+_ZN18PlayerHitPointData6damageEv
+_ZN16GameDataFunction7subCoinE20GameDataHolderWriteri
+_ZN16GameDataFunction7addCoinE20GameDataHolderWriteri

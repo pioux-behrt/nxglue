@@ -1,0 +1,24 @@
+|
+| Display  [Graphics]  Audio  Controls  Gameplay
+| Accessibility  About
+| ------------------------------------------------------
+>   Quality preset               Ultra
+| -- Resolution
+|   Adaptive performance     Favor frame rate (inac
+|   Resolution                   Match display
+|   Upscaler                     FSR 1
+|   Sharpness                    Auto
+|   Scaling filter               Bilinear
+|   Render skip                  Off
+| -- Image
+|   Anti-aliasing                Off
+|   Dithering                    Off
+|   Ambient occlusion            Native
+| * Anisotropic filtering        16x
+|   Advanced >
+|
+| * applies after a restart
+| Restart to apply: *Anisotropic filtering, *Shadow m ...
+| Help: Sets several graphics settings at once. Game keep
+| L/R tabs  A apply  B close  hold Y peek
+|

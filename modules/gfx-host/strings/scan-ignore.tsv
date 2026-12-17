@@ -1,0 +1,53 @@
+# Texts tools/i18n_scan.sh finds in strings/SOURCES that are not shown to the player: key<TAB>reason.
+# A key here is left out of strings/en.tsv; the check fails on one that is in both.
+menu closed	log only (rv_end reason)
+timed out	log only (rv_end reason)
+not a value	log only
+Guide	log only (menu open reason)
+Start hold	log only (menu open reason)
+(R)	GPU name filter (drop[]), not text
+(TM)	GPU name filter (drop[]), not text
+GeForce	GPU name filter (drop[]), not text
+Intel	GPU name filter (drop[]), not text
+Intel(R)	GPU name filter (drop[]), not text
+Graphics	GPU name filter (drop[]), not text
+push constants	Vulkan object name (debug)
+the front-end (external)	log only
+the library,	log only
+(the build is left running until the process ends)	log only
+check (every 5 s)	log only
+check again	log only
+check after the build	log only
+Toast test: CPU-limited, frame rate lowered to 30	debug toast test (NXGLUE_DEBUG_SCRIPT:toast_test)
+Toast test: Controller {0} connected	debug toast test
+Toast test: a sixth error waits for a place	debug toast test
+Toast test: audio device lost	debug toast test
+Toast test: connection lost	debug toast test
+Toast test: out of disk space	debug toast test
+Toast test: queued until a place frees	debug toast test
+Toast test: save failed ({0})	debug toast test
+Toast test: second one waiting	debug toast test
+Toast test: shader build failed ({0})	debug toast test
+Toast test: this ONCE repeat must not show	debug toast test
+Shown once per session	debug toast test
+The fifth unique error	debug toast test
+ERROR ignores ONCE and the rate limit	debug toast test
+The game keeps running; the old save is kept	debug toast test
+disk full	debug toast test
+B, not saved	log line (hdr-cal close reason)
+menu closed, not saved	log line (hdr-cal close reason)
+save FAILED	log line (hdr-cal close reason)
+%1$s: a text leaves the frame (%2$s)	log only (overlay v3 layout fit check)
+%1$s: two texts overlap (%2$s)	log only (overlay v3 layout fit check)
+c-load: the meter runs into the number%1$s%2$s	log only (overlay v3 layout fit check)
+c-mem: the meter runs into the number%1$s%2$s	log only (overlay v3 layout fit check)
+frame: the fps row does not fit the table%1$s%2$s	log only (overlay v3 layout fit check)
+frame: the graph is over the share of the inner width%1$s%2$s	log only (overlay v3 layout fit check)
+frame: the table runs into the graph%1$s%2$s	log only (overlay v3 layout fit check)
+load: the row does not fill the panel%1$s%2$s	log only (overlay v3 layout fit check)
+lower row: the gap is wrong%1$s%2$s	log only (overlay v3 layout fit check)
+mem: the row does not fill the panel%1$s%2$s	log only (overlay v3 layout fit check)
+too many items	log only (overlay v3 layout fit check)
+5.9 GHz 100 C	width template (overlay v3 sizes, not drawn)
+Turnip Adreno 750	width template (overlay v3 sizes, not drawn)
+Mesa	driver-name word the overlay drops (not drawn)

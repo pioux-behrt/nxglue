@@ -1,0 +1,8 @@
+# fixture patches (f02_calls.nso)
+
+ad92f8234060104f	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+ad92f8234060104f	0x7000000020	-	{ c->x[30] = 0x7000000024ull; ${fname 0x7000000010}(c); }  /* patched bl */
+ad92f8234060104f	0x7000000024	0x97fffffb	{ c->x[30] = 0x7000000028ull; ${fname 0x7000000010}(c); }  /* patched bl */
+ad92f8234060104f	0x7000000028	-	/* 0x7000000028: patched out ($$) */
+ad92f8234060104f	0x7000000038	-	/* 0x7000000038: patched out ($$) */
+0000000000000000	0x10	-	not this build

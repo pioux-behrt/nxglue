@@ -1,0 +1,5 @@
+# keep list (fixture)
+f_7000000010  # by name
+0x7000000030
+not_an_address
+

@@ -1,0 +1,4 @@
+# a good table in the 17-column settings format
+GOOD_A	-	0	bool	1	0	-	player	movie_audio	game:10	live	Movie audio	-	Movie audio on or off.	Help text for the player.	-	-
+GOOD_B	-	0	choice	1	auto	-	player	language	game:20	restart,legacy	Language	auto|0|Auto;en-us|1|English (US)	The game language.	Help text for the player.	-	-
+GOOD_C	-	0	int	0	5	0..30	-	-	-	-	-	-	Environment only.	-	-	-

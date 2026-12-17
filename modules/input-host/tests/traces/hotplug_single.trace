@@ -1,0 +1,20 @@
+# inputhost-trace 1
+# T1: hotplug under policy single: every pad drives player 1, the last used owns family and output; a removal while
+# held releases the button; with no pad left the keyboard still drives player 1 (connected stays 1); a pad that
+# comes back takes over at once.
+dev 1 1 1 17 045e:02ea Pad one
+dev 2 1 2 17 054c:0ce6 Pad two
+0 add 1
+5 btn 1 0 1
+16 frame 1
+20 add 2
+33 frame 2
+40 btn 2 1 1
+50 frame 3
+55 remove 1
+66 frame 4
+70 btn 2 1 0
+71 remove 2
+83 frame 5
+90 add 1
+100 frame 6

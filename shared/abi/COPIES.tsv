@@ -1,0 +1,10 @@
+# shared/abi/COPIES.tsv: where tools/sync_shared.sh keeps byte-identical copies of nxglue_abi.h, the one library version
+# (lib-rename S2L F2): every public header directory that spells NXGLUE_ABI has one.
+# source (in shared/abi)	copy	state: synced | pending <sha256 of the copy as it is now>
+nxglue_abi.h	shared/settings/nxglue_abi.h	synced
+nxglue_abi.h	core/include/nxglue_abi.h	synced
+nxglue_abi.h	core/rt/include/nxglue_abi.h	synced
+nxglue_abi.h	modules/gfx-host/include/nxglue_abi.h	synced
+nxglue_abi.h	modules/sys-host/include/nxglue_abi.h	synced
+nxglue_abi.h	modules/audio-host/include/nxglue_abi.h	synced
+nxglue_abi.h	modules/input-host/include/nxglue_abi.h	synced

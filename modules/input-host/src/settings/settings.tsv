@@ -1,0 +1,51 @@
+# input-host settings (CONTRACTS 1.6), in the shared column layout of sys-host docs/SETTINGS-FORMAT.md (17 tab-separated columns, format 1.1):
+# name	env	vk	type	port	default	range	audience	key	page	apply	label	choices	description	player_help	cost	section
+# name = the ini key; env = NXGLUE_<NAME in upper case>, or for a test control its developer list key (NXGLUE_DEBUG_<FAMILY>:<id>); port 0 = environment-only (never in the ini);
+# audience / apply = the library's own menu hints; key, page (controls:<order>) and label = the standard menu rows
+# (inputhost_menu_rows, src/core/menu.c; other rows: the port's). Generated from src/core/settings.c by
+# tools/settings_dump.c (make settings-update); checked by make settings-check.
+vibration	NXGLUE_VIBRATION	0	bool	1	1	-	player	vibration	controls:101	live	Vibration	-	Controller vibration on / off	-	-	-
+vibration_strength	NXGLUE_VIBRATION_STRENGTH	0	int	1	100	0..200	player	vibration_strength	controls:102	live	Vibration strength	-	Vibration gain, percent (step 10)	-	-	-
+vibration_curve	NXGLUE_VIBRATION_CURVE	0	choice	1	boost	-	player	vibration_curve	controls:103	live	Vibration curve	linear;boost;strong;custom	linear (w 0), boost (w 0.5 p 0.4), strong (w 1 p 0.4), custom (vibration_curve_exp, vibration_curve_mix)	-	-	-
+vibration_curve_exp	NXGLUE_VIBRATION_CURVE_EXP	0	float	1	0.4	0.2..1	advanced	vibration_curve_exp	controls:301	live	Custom curve exponent	-	Custom curve exponent p	-	-	-
+vibration_curve_mix	NXGLUE_VIBRATION_CURVE_MIX	0	int	1	50	0..100	advanced	vibration_curve_mix	controls:302	live	Custom curve mix	-	Custom curve mix w, percent	-	-	-
+vibration_floor	NXGLUE_VIBRATION_FLOOR	0	float	1	0.015	0..0.5	advanced	vibration_floor	controls:303	live	Vibration floor	-	Amplitudes below this are 0	-	-	-
+stick_deadzone	NXGLUE_STICK_DEADZONE	0	int	1	10	0..40	player	stick_deadzone	controls:1	live	Stick deadzone	-	Percent of a stick's travel that counts as rest (radial, the rest rescaled)	-	-	-
+trigger_threshold	NXGLUE_TRIGGER_THRESHOLD	0	int	1	16000	0..32766	advanced	trigger_threshold	controls:304	live	Trigger threshold	-	An analog trigger above this counts as pressed	-	-	-
+axis_dpad	NXGLUE_AXIS_DPAD	0	choice	1	auto	-	advanced	-	-	live	-	auto;on;off	Pads whose D-pad is the left stick axes: auto (the back end says so, or the axes only ever sit at rest or at the end), on, off	-	-	-
+pointer_source	NXGLUE_POINTER_SOURCE	0	choice	1	auto	-	player	pointer_source	controls:201	live	Pointer source	auto;gyro;stick;off;touchpad;gyro_stick	What turns the controller for a gyro pointer: auto (the pad's touchpad if it has one, else its gyro, else a stick), gyro, stick, off, touchpad, gyro_stick (the pad's gyro and pointer_stick together, for aiming)	-	-	-
+pointer_stick	NXGLUE_POINTER_STICK	0	choice	1	none	-	player	pointer_stick	controls:202	live	Pointer stick	right;left;none	The stick that moves the pointer	-	-	-
+pointer_modifier	NXGLUE_POINTER_MODIFIER	0	control	1	zl	-	player	pointer_modifier	controls:203	live	Pointer modifier	-	A control (layout ini name, none): while held the right stick moves the pointer, the game does not see it	-	-	-
+pointer_recenter	NXGLUE_POINTER_RECENTER	0	control	1	none	-	player	pointer_recenter	controls:204	live	Pointer recenter button	-	A control that becomes the right stick press (the game's own recentre)	-	-	-
+pointer_speed	NXGLUE_POINTER_SPEED	0	float	1	1	0.05..5	player	pointer_speed	controls:205	live	Pointer speed	-	Pointer speed: stick 1 = 0.30 turns/s at full tilt, touchpad 1 = 0.15 turns per pad width	-	-	-
+pointer_accel	NXGLUE_POINTER_ACCEL	0	float	1	1	0..4	player	pointer_accel	controls:206	live	Pointer roll-on	-	Pointer roll-on ramp, 0 none	-	-	-
+pointer_hide	NXGLUE_POINTER_HIDE	0	float	1	0	0..60	advanced	pointer_hide	controls:209	live	Pointer hide	-	Seconds without pointer input before it hides	-	-	-
+pointer_touchpad	NXGLUE_POINTER_TOUCHPAD	0	choice	1	right	-	advanced	pointer_touchpad	controls:207	live	Pointer touchpad	right;left	The touchpad that moves the pointer on a pad with two (Steam Deck); a pad with one uses it	-	-	-
+pointer_touchpad_click	NXGLUE_POINTER_TOUCHPAD_CLICK	0	control	1	none	-	advanced	pointer_touchpad_click	controls:208	live	Touchpad click	-	A control (layout ini name, none) the touchpad click presses while the touchpad is the pointer	-	-	-
+players	NXGLUE_PLAYERS	0	choice	1	single	-	player	-	-	restart	-	single;auto;fixed;multi	single: every pad drives player 1, the last used owns output; multi: one pad per player, player 1 follows the controller in use; auto, fixed: M3	-	-	-
+assign_reclaim	NXGLUE_ASSIGN_RECLAIM	0	choice	1	if_idle	-	advanced	-	-	live	-	if_idle;always;never	A returning pad reclaims its slot (M3)	-	-	-
+reclaim_idle_s	NXGLUE_RECLAIM_IDLE_S	0	int	1	5	0..600	advanced	-	-	live	-	-	Idle seconds before a slot can be reclaimed (M3)	-	-	-
+player_leds	NXGLUE_PLAYER_LEDS	0	bool	1	1	-	player	player_leds	controls:2	live	Player lights	-	Pad player indicators follow the slot	-	-	-
+keyboard_player	NXGLUE_KEYBOARD_PLAYER	0	int	1	1	1..8	advanced	-	-	live	-	-	The player the keyboard drives (M3)	-	-	-
+pointer_rows	NXGLUE_POINTER_ROWS	0	choice	1	auto	-	advanced	-	-	restart	-	auto;on;off	Menu pointer rows: auto (shown when the game uses motion or touch), on, off; a port profile may set it	-	-	-
+script	NXGLUE_DEBUG_SCRIPT:input	0	string	0		-	-	-	-	-	-	-	Logical script: frame:NAME:frames,... (layout script names, STICK_UP.., RSTICK_.., STICK_<degrees>)	-	-	-
+host_script	NXGLUE_DEBUG_SCRIPT:host_input	0	string	0		-	-	-	-	-	-	-	Host script through bindings and menus: frame:key|pad|lstick|sdlkey|sdlpad|type:<arg>:frames	-	-	-
+bind_test	NXGLUE_DEBUG_SCRIPT:bind_test	0	string	0		-	-	-	-	-	-	-	Capture test: frame:pad|key:<control>:<host|esc|wait>, frame:reset:pad|key	-	-	-
+no_user_input	NXGLUE_DEBUG_SCRIPT:no_user_input	0	int	0	-1	-1..1	-	-	-	-	-	-	1: the user's keyboard, mouse and pads drive nothing; -1: on whenever a script is set	-	-	-
+log_rumble	NXGLUE_DEBUG_LOG:log_rumble	0	bool	0	0	-	-	-	-	-	-	-	Log each motor command	-	-	-
+log_assign	NXGLUE_DEBUG_LOG:log_assign	0	bool	0	0	-	-	-	-	-	-	-	Log the candidates of each assignment	-	-	-
+pad_type	NXGLUE_DEBUG_FACT:pad_type	0	string	0		-	-	-	-	-	-	-	Pretend family for prompts: xbox, playstation (ps), nintendo	-	-	-
+record	NXGLUE_DEBUG_SCRIPT:record	0	string	0		-	-	-	-	-	-	-	Write a trace of every back-end event to this file	-	-	-
+gyro_test	NXGLUE_DEBUG_TEST:gyro_test	0	string	0		-	-	-	-	-	-	-	Motion test: frame:x/y/z:frames,... adds a constant angular velocity (turns/s) for those frames	-	-	-
+script_log	NXGLUE_DEBUG_LOG:script_log	0	string	0		-	-	-	-	-	-	-	The log file that W:<timeout>:log:<regex> script waits read (empty: stderr when it is a regular file)	-	-	-
+motion_buttons	NXGLUE_MOTION_BUTTONS	0	bool	1	0	-	player	motion_buttons	controls:210	live	Motion on buttons	-	Motion gestures on buttons: the motion_* controls make the shakes, flicks and tilts the game reads from a gyro; 0 (default): they do nothing	-	-	-
+motion_shake	NXGLUE_MOTION_SHAKE	0	control	1	none	-	player	motion_shake	controls:211	live	Shake button	-	A control (layout ini name, none) that shakes the controller while held (with motion_buttons)	-	-	-
+motion_flick_up	NXGLUE_MOTION_FLICK_UP	0	control	1	none	-	player	motion_flick_up	controls:212	live	Flick up button	-	A control that flicks the controller up, once per press (with motion_buttons)	-	-	-
+motion_flick_down	NXGLUE_MOTION_FLICK_DOWN	0	control	1	none	-	player	motion_flick_down	controls:213	live	Flick down button	-	A control that flicks the controller down, once per press (with motion_buttons)	-	-	-
+motion_flick_forward	NXGLUE_MOTION_FLICK_FORWARD	0	control	1	none	-	player	motion_flick_forward	controls:214	live	Flick forward button	-	A control that flicks the controller forward (a throw), once per press (with motion_buttons)	-	-	-
+motion_tilt	NXGLUE_MOTION_TILT	0	choice	1	none	-	player	motion_tilt	controls:215	live	Tilt stick	none;left;right	A stick that tilts the controller (up to 30 degrees pitch and roll at full deflection, level on release; with motion_buttons)	-	-	-
+motion_strength	NXGLUE_MOTION_STRENGTH	0	float	1	1	0.25..4	advanced	motion_strength	controls:216	live	Gesture strength	-	Gesture strength: 1 = shake 2.5 G at 8 Hz, flick 3 turns/s and 3 G for 0.1 s	-	-	-
+motion_gestures	NXGLUE_MOTION_GESTURES	0	string	1		-	advanced	-	-	restart	-	-	The gestures this game reads (a port profile sets it): shake,flick_up,flick_down,flick_forward,tilt; their menu rows are shown, none when empty	-	-	-
+touch_stylus	NXGLUE_TOUCH_STYLUS	0	choice	1	off	-	player	touch_stylus	controls:217	live	Touch stylus	off;right_stick;left_stick;gyro;touchpad	A virtual stylus on the game's touch screen: off, right_stick or left_stick (moves a cursor, touch_stylus_button presses; the stick is the stylus's), gyro (the pad's gyro moves the cursor), touchpad (the pad's touchpad is the touch screen)	-	-	-
+touch_stylus_speed	NXGLUE_TOUCH_STYLUS_SPEED	0	float	1	1	0.1..5	player	touch_stylus_speed	controls:218	live	Stylus speed	-	Stylus speed: 1 = a stick at full tilt crosses the screen's width in 1 s; the gyro: a quarter turn crosses it	-	-	-
+touch_stylus_button	NXGLUE_TOUCH_STYLUS_BUTTON	0	choice	1	rstick	-	player	touch_stylus_button	controls:219	live	Stylus button	none;south;east;west;north;back;guide;start;lstick;rstick;lshoulder;rshoulder;dpad_up;dpad_down;dpad_left;dpad_right;misc1;rpaddle1;lpaddle1;rpaddle2;lpaddle2;touchpad;misc2;misc3;misc4;misc5;misc6;ltrigger;rtrigger	The pad control (host position name, none) that presses the stylus while it is a stick or the gyro; the game does not see it	-	-	-

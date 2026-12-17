@@ -1,0 +1,11 @@
+# Sample data-only mod for the G0 tests (synthetic: no game data). PROPOSED with modding API M0.
+api = 1
+id = "sample-text"
+name = "Sample text mod"
+version = "1.0.0"
+authors = ["nxglue contributors"]
+description = "Replaces Text/en/menu.txt, adds Extra/new.txt, serves the French menu at Text/en/menu-fr.txt."
+
+[[romfs.alias]]
+path = "Text/en/menu-fr.txt"
+from = "Text/fr/menu.txt"

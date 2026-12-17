@@ -1,0 +1,7 @@
+# C-named SDK rows (no Itanium mangling to demangle): the function as c++filt would print it, from the library's
+# public header (zlib.h, for the nnutilZlib_ prefix the SDK puts on zlib's names; uLong = unsigned long, uInt =
+# unsigned int, z_size_t = unsigned long, Bytef = unsigned char). tests/sdk_lint.sh reads this file.
+nnutilZlib_crc32	nnutilZlib_crc32(unsigned long, unsigned char const*, unsigned int)
+nnutilZlib_crc32_z	nnutilZlib_crc32_z(unsigned long, unsigned char const*, unsigned long)
+nnutilZlib_adler32	nnutilZlib_adler32(unsigned long, unsigned char const*, unsigned int)
+nnutilZlib_adler32_z	nnutilZlib_adler32_z(unsigned long, unsigned char const*, unsigned long)

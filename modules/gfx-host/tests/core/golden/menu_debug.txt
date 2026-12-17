@@ -1,0 +1,14 @@
+|
+| Display  Graphics  Audio  Controls  Gameplay
+| Accessibility  [About]
+| ------------------------------------------------------
+| -- Debug
+>   Performance overlay (HUD)    Off
+|   Overlay size                 Small
+| -- Session
+|   Quit game
+|
+| Restart to apply: *Language, #Frame skip
+| Help: Shows the frame rate and frame times in a corner
+| L/R tabs  A apply  B close  hold Y peek
+|

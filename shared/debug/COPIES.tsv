@@ -1,0 +1,11 @@
+# shared/debug/COPIES.tsv: where tools/sync_shared.sh keeps byte-identical copies of the developer-list parser (S2L F1b).
+# source (in shared/debug)	copy (in a module)	state: synced | pending <sha256 of the copy as it is now>
+nxglue_debug.h	modules/gfx-host/src/nvn/nxglue_debug.h	synced
+nxglue_debug.h	modules/sys-host/src/front/nxglue_debug.h	synced
+nxglue_debug.h	modules/input-host/src/core/nxglue_debug.h	synced
+nxglue_debug.h	modules/audio-host/src/front/nxglue_debug.h	synced
+nxglue_debug.h	modules/audio-host/src/back/nxglue_debug.h	synced
+nxglue_debug.h	modules/guest-lifter/tools/gamebuild/nxglue_debug.h	synced
+nxglue_debug.h	core/port/src/nxglue_debug.h	pending 1482c5e348405112eceb7c542908071f748f350bd19f4c7a1c4460b460d01f66
+nxglue_debug.h	core/rt/binders/nxglue_debug.h	synced
+nxglue_debug.h	core/rt/include/nxglue_debug.h	synced

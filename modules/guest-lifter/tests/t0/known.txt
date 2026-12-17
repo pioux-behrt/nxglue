@@ -1,0 +1,3 @@
+# tests/t0/known.txt: known lifted-vs-CPU differences of T0 (docs/oracle.md), one per line:
+#   <case-name prefix> <field>[,<field>...] <reason>
+# A listed field of a matching case is WAIVED (t0run counts it). Anything else that differs fails.

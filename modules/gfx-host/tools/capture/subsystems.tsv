@@ -1,0 +1,31 @@
+# Which capture subsystems a source path touches (tools/capture/capidx.py impact; docs/CAPTURE.md "Index").
+# path glob<TAB>subsystems: a comma list of the names in capture manifests (src/capture/capture.c subsys[] and the
+# fmt-* classes), "*" for every capture, "-" for none. First matching line wins; an unlisted path under src/,
+# include/, compat/ or third_party/ counts as "*", anything else as "-".
+src/nvn/shader_dump.c	-
+src/nvn/maxwell/*	shader,compute
+src/nvn/shader_*	shader,compute
+src/nvn/vulkan/shaders.c	shader,compute
+src/nvn/astc.*	fmt-astc
+src/nvn/vulkan/vtx_kind.h	vertex,shader
+src/nvn/formats.c	texture,rendertarget,vertex,fmt-bc,fmt-astc,fmt-depth
+src/nvn/tegra.*	texture,rendertarget,copy
+src/nvn/vulkan/textures.c	texture,rendertarget,copy,downsample,image
+src/nvn/cmdbuf.c	cmdbuf
+src/nvn/output_scale.*	present
+src/nvn/smaa_data.c	present
+src/nvn/screen_filter.h	present
+src/nvn/vulkan/device.c	device,present
+src/nvn/slowframe.*	present
+src/nvn/guest_mem_log.*	-
+src/device/*	device
+src/nvn/objects.c	*
+src/nvn/rqueue.*	*
+src/nvn/host.*	*
+src/nvn/vulkan/exec.c	*
+src/nvn/vulkan/record.c	*
+src/capture/*	*
+tools/replay/*	*
+tests/capture/*	-
+docs/*	-
+Makefile	*

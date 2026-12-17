@@ -1,0 +1,7 @@
+# Fur Ball 1.2.0 main (build 891687f016a18f17): instruction patches (guest-lifter patch data: build, address, expected
+# word, C statement in place of that instruction); glgen --patches.
+# The perspective projection's set (0x7000738620, first instruction stp d9, d8, [sp, #-48]!): call the game options'
+# field-of-view hook first (runtime/furball_opts.c furball_proj_set; the cameras reach the set by a direct BL), then
+# the instruction itself. The store reads c->v directly (low 64 bits = d9/d8): simd.h (VS64) is only included with
+# --simd c (x86); arm64 lifts with --simd asm.
+891687f016a18f17	0x7000738620	0x6dbd23e9	{ extern void furball_proj_set(Cpu *); furball_proj_set(c); } { uint64_t ea = c->sp - 48; ST64(ea, (uint64_t)c->v[9]); ST64(ea + 8, (uint64_t)c->v[8]); c->sp = ea; }

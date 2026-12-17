@@ -1,0 +1,8 @@
+# Fur Ball hook rows (NxgluePort.hook_table; core/rt CONTRACTS 16). Offsets into the main of build 891687f016a18f17
+# only (our own 1.2.0 dump, no symbol table; names are ours).
+#build	site	expect	kind	arg	name
+891687f016a18f17	0x418920	f81e0ff3,a9017bfd	catchup_tick	-	world step
+# Unlimited lives (values row inf_lives): the game's lives change (ours: main+0x411990, x0 = the player's play data, w1 = the
+# change; lives at +0x80, clamped to 1110 by the game) is reached only through indirect calls (no direct bl in the main),
+# so the dispatch hook sees every call. Found by memory diffs and a watchpoint on our own runs (2 deaths: 5 -> 4 -> 3).
+891687f016a18f17	0x411990	a9be4ff4,a9017bfd	write_while	when=inf_lives from=x0 field=u32@0x80 set=99 range=0..99	lives change (unlimited lives)

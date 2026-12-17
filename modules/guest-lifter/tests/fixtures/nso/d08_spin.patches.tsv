@@ -1,0 +1,8 @@
+# fixture patches (d08_spin.nso)
+
+818cc171dd3032a0	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+818cc171dd3032a0	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+818cc171dd3032a0	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+818cc171dd3032a0	0x7000000058	0x54fffde1	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+818cc171dd3032a0	0x70000000a4	0x54fffe61	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

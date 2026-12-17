@@ -1,0 +1,7 @@
+# tests/t0/known-c.txt: waivers for the arms on the portable C FP/SIMD path (--simd c: every x86 arm, a64c) only, same
+# format as known.txt. The C path keeps no FPSR cumulative flags (IOC/DZC/OFC/UFC/IXC/IDC, QC), as difftest's
+# a64-mem@x86 arm: the FPSR field, and a register an MRS FPSR of the block wrote ("fpsr-read"), are waived there.
+# The asm path (a64 arms) keeps FPSR in the host and is checked in full.
+a_ fpsr,fpsr-read C FP/SIMD path keeps no FPSR cumulative flags
+b_ fpsr,fpsr-read C FP/SIMD path keeps no FPSR cumulative flags
+e_ fpsr,fpsr-read C FP/SIMD path keeps no FPSR cumulative flags (hand-picked by-element cases, fp16-elem-rm)

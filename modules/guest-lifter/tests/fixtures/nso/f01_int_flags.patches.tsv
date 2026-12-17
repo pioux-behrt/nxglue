@@ -1,0 +1,8 @@
+# fixture patches (f01_int_flags.nso)
+
+9ac75aa78f19865d	0x7000000014	0x34000080	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+9ac75aa78f19865d	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+9ac75aa78f19865d	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+9ac75aa78f19865d	0x7000000024	-	/* 0x7000000024: patched out ($$) */
+9ac75aa78f19865d	0x7000000054	0x54000041	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+0000000000000000	0x10	-	not this build

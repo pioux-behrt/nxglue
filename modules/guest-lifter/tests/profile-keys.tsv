@@ -1,0 +1,2 @@
+# rev<TAB>sha256[:16] of the profile key names in order (tests/test_profile_rev.sh); add a line with every PROFILE_REV bump
+10	8738d5cc836a63f9

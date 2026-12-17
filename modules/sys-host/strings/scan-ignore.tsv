@@ -1,0 +1,8 @@
+# Texts ../gfx-host/tools/i18n_scan.sh finds in strings/SOURCES that are not shown to the player: key<TAB>reason.
+OS locale country	log only (the locale source)
+Player	the default nickname: the value the game sees, never translated
+control data	log only (the locale source)
+control data titles	log only (the locale source)
+game file names	log only (the locale source)
+zh-Hans	locale code, not text
+zh-Hant	locale code, not text

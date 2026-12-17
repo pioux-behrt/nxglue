@@ -1,0 +1,39 @@
+# gfx-host quality presets (menu redesign stage 1, design 3.1): the [video] list's Quality preset row sets these
+# member rows through the same path as a menu change (ORIGIN_MENU), so locks and restart marks behave as for hand edits.
+# Columns (tab-separated): preset (a quality_preset choice text), key (a [video] item key), value (one of its choice
+# texts). Game is every member's default. make settings turns this into src/nvn/presets.inc (gen_settings.sh presets);
+# make settings-check checks every key and value against settings.tsv. Which preset a device class starts on waits for
+# the remeasure (quality-remeasure-20261128.md): Game on every device until then.
+# ambient_occlusion (owner 12-01, generic-ao): every preset names it (off; ultra native) so that leaving Ultra turns it
+# off; settings_video.c leaves the member out where the port has no ao pass rule and on Mali / Adreno (device fact).
+# scene_drop (owner 12-04): low and balanced follow the game, game, high and ultra draw the chosen size everywhere.
+low	resolution	50%
+low	aniso	off
+low	lod_bias	0
+low	shadow_scale	0.5
+low	ambient_occlusion	off
+low	scene_drop	follow
+balanced	resolution	75%
+balanced	aniso	game
+balanced	lod_bias	0
+balanced	shadow_scale	1
+balanced	ambient_occlusion	off
+balanced	scene_drop	follow
+game	resolution	auto
+game	aniso	game
+game	lod_bias	0
+game	shadow_scale	1
+game	ambient_occlusion	off
+game	scene_drop	off
+high	resolution	display
+high	aniso	16x
+high	lod_bias	0
+high	shadow_scale	2
+high	ambient_occlusion	off
+high	scene_drop	off
+ultra	resolution	display
+ultra	aniso	16x
+ultra	lod_bias	0
+ultra	shadow_scale	2
+ultra	ambient_occlusion	native
+ultra	scene_drop	off

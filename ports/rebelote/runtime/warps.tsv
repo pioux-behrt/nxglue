@@ -1,0 +1,14 @@
+# Here We Go Again (rebelote) level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our
+# own labels, the backend's point (<world>-<course>, runtime/rebelote_warp.c: the title's, file select's and world map's
+# own steps) and the course file the backend reports on arrival. The game goes there from its title screen.
+#build_id	aee6dccc06d9c05b
+#id	label	point	scene	needs	help
+w1_1	World 1, first course	1-1	1-1	-	World 1, course 1: the world map starts it (from the title or in play)
+w2_1	World 2, first course	2-1	2-1	-	World 2, course 1: the world map starts it (from the title or in play)
+w3_1	World 3, first course	3-1	3-1	-	World 3, course 1: the world map starts it (from the title or in play)
+w4_1	World 4, first course	4-1	4-1	-	World 4, course 1: the world map starts it (from the title or in play)
+w5_1	World 5, first course	5-1	5-1	-	World 5, course 1: the world map starts it (from the title or in play)
+w6_1	World 6, first course	6-1	6-1	-	World 6, course 1: the world map starts it (from the title or in play)
+w7_1	World 7, first course	7-1	7-1	-	World 7, course 1: the world map starts it (from the title or in play)
+w8_1	World 8, first course	8-1	8-1	-	World 8, course 1: the world map starts it (from the title or in play)
+w9_1	World 9, first course	9-1	9-1	-	World 9, course 1: the world map starts it (from the title or in play)

@@ -1,0 +1,80 @@
+guest-lifter C++ generator (modules/guest-lifter/glgen): notices
+
+Three files and their interface header are vendored from LASRecomp (https://github.com/peiikai/LASRecomp),
+runtime/gen/ at commit 3dcde482 (PR #861 "Game code generator in C++"), by owner decision 11-20 (gen-language Q2):
+
+  cpp/lifter.cpp          <- runtime/gen/lifter.cpp   (modified: exclusive pairs + CAS, Rm by-element fix, namespace;
+                                                       since the glgen rewrite step 3 (11-21) derived from it: the
+                                                       FP/SIMD asm form and the dispatch stay here, the integer
+                                                       groups moved to the two files below)
+  cpp/a64/decode.cpp      <- runtime/gen/lifter.cpp   (derived: its integer decode, restructured into ir::Inst)
+  cpp/emit/int.cpp        <- runtime/gen/lifter.cpp   (derived: its integer C text, printed from ir::Inst)
+  cpp/emit/cwriter.cpp    <- runtime/gen/lifter.cpp   (derived: its register text helpers, in the memory and local forms)
+  cpp/simd_c.cpp          <- runtime/gen/simd_c.cpp   (modified: namespace; register text from emit/cwriter.cpp)
+  cpp/nso.cpp             <- runtime/gen/nso.cpp      (modified: DT_GNU_HASH, DT_RELR, eh_frame reader moved out; MOD0 bss/module fields and the dynamic table kept for glgen modalias)
+  cpp/glgen_internal.hpp  <- runtime/gen/gen_internal.hpp (the three files' interface; trimmed, see its header)
+
+Their licence (also the first copyright line of tools/guest-lifter/LICENSE):
+
+  MIT License
+  Copyright (c) 2026 Peiikai
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+Our own files (gen.cpp, jtemu.cpp/.hpp, analyze.cpp, ir/inst.hpp, the headers of a64/ and emit/) are ours; the
+first three began as ports of guestlifter/*.py (MIT, tools/guest-lifter/LICENSE).
+gen.cpp follows the layout of LASRecomp's runtime/gen/module.cpp, read for structure only; no text of it is copied.
+
+glgen a32 (glgen/a32/vfp32.cpp) decodes VFP/NEON words with Capstone 5.0.9 (https://github.com/capstone-engine/capstone,
+tag 5.0.9), compiled into glgen from glgen/third_party/capstone (the ARM disassembler and the core only,
+unmodified). Its licence:
+
+  This is the software license for Capstone disassembly framework.
+  Capstone has been designed & implemented by Nguyen Anh Quynh <aquynh@gmail.com>
+
+  See http://www.capstone-engine.org for further information.
+
+  Copyright (c) 2013, COSEINC.
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the name of the developer(s) nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+glgen's demangler (glgen/demangle.cpp) is LLVM's Itanium demangler, vendored in glgen/third_party/llvm-demangle from
+LLVM 21 libcxxabi/src/demangle as zig 0.17.0 ships it, with glgen's patches so it prints GNU c++filt text (each marked
+"glgen: GNU"; list in third_party/llvm-demangle/README.md). Its licence: Apache License v2.0 with LLVM Exceptions
+(third_party/llvm-demangle/LICENSE.TXT, https://llvm.org/LICENSE.txt), "Part of the LLVM Project". The glgen binaries
+(tools/gamebuild/glgen/build.sh, zig c++) also link LLVM's libc++, libc++abi and compiler_rt under the same licence.

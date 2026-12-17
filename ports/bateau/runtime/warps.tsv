@@ -1,0 +1,20 @@
+# Dreamboat level select (sys-host docs/WARP.md "Level select"; play-tables 12-15). Hand-written: our own labels, the
+# backend's point (a <Level>/Stage<N>/Step01 name of the game's own step table, runtime/bateau_warp.c, written by hand
+# one by one) and the scene the backend reports on arrival (the same name). A pick leaves the title through the game's
+# own title, world-map and level requests and starts that stage: play on a save you can spare.
+#build_id	fa24ea3c3a512c07
+#id	label	point	scene	needs	help
+level1_1	Level 1 stage 1	Level1/Stage1/Step01	Level1/Stage1/Step01	-	Level 1, first stage (the standard bench point)
+level1_5	Level 1 stage 5	Level1/Stage5/Step01	Level1/Stage5/Step01	-	Level 1, its last stage
+level2_1	Level 2 stage 1	Level2/Stage1/Step01	Level2/Stage1/Step01	-	Level 2, first stage
+level2_5	Level 2 stage 5	Level2/Stage5/Step01	Level2/Stage5/Step01	-	Level 2, its last stage
+level3_1	Level 3 stage 1	Level3/Stage1/Step01	Level3/Stage1/Step01	-	Level 3, first stage
+level3_5	Level 3 stage 5	Level3/Stage5/Step01	Level3/Stage5/Step01	-	Level 3, its last stage
+level4_1	Level 4 stage 1	Level4/Stage1/Step01	Level4/Stage1/Step01	-	Level 4, first stage
+level4_6	Level 4 stage 6	Level4/Stage6/Step01	Level4/Stage6/Step01	-	Level 4, its last stage
+level5_1	Level 5 stage 1	Level5/Stage1/Step01	Level5/Stage1/Step01	-	Level 5, first stage
+level5_6	Level 5 stage 6	Level5/Stage6/Step01	Level5/Stage6/Step01	-	Level 5, its last stage
+level6_1	Level 6 stage 1	Level6/Stage1/Step01	Level6/Stage1/Step01	-	Level 6, first stage
+level6_6	Level 6 stage 6	Level6/Stage6/Step01	Level6/Stage6/Step01	-	Level 6, its last stage
+level7_1	Level 7 stage 1	Level7/Stage1/Step01	Level7/Stage1/Step01	-	Level 7, first stage
+level7_6	Level 7 stage 6	Level7/Stage6/Step01	Level7/Stage6/Step01	-	Level 7, its last stage

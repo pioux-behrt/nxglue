@@ -1,0 +1,25 @@
+# ports/budget.tsv: each port's code line budget (the ratchet, research ports-in-monorepo section 2). tools/ports/ports-check.sh
+# rule budget counts the non-blank lines of the port's C/C++ sources (*.c *.h *.cc *.cpp *.mm *.inc, outside test/) and fails
+# above the row, or when a port has no row. A row only goes down; raising one needs a note naming the game-unique reason. This is
+# the cheap alarm for generic code creeping into a port. The import of a port (S4/S5) writes its first row.
+code	lines	since	note
+enchaine	174	2026-12-08	import S4 (enchaine-v2 22dd312)
+catch	196	2026-12-15	play-tables: the level select backend (runtime/catch_warp.c: the game-unique map-change call with its area reference and the x8 handle, the zone pointer path for the arrival, the control and field probes, build-id keyed) and the Cheats anchor (the status object path)
+monde	114	2026-12-14	ports-as-data M2a: hook rows as data (runtime/hooks.tsv: catchup_tick, skip_if, write_while; values write rows with expect), own settings rows as values rows; ratchet down (was 173)
+ctoad	413	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 498)
+froid	530	2026-12-14	ports-as-data M2a: hook rows as data (runtime/hooks.tsv: catchup_tick, skip_if, write_while; values write rows with expect), own settings rows as values rows; ratchet down (was 563)
+reves	369	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 408)
+rpg	50	2026-12-14	ports-as-data M1: the NVN default is a profile [nvn] row; was 53: import S5 (rpg-v2 462aa83); +3 baseline 12-10: the game's frame-rate timing declaration (.gfx timing_class/frame_rate_flags: a per-game fact the library cannot know) and its header include
+papier	256	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 306)
+chapeau	533	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 574)
+appetit	46	2026-12-14	ports-as-data M2a: hook rows as data (runtime/hooks.tsv: catchup_tick, skip_if, write_while; values write rows with expect), own settings rows as values rows; ratchet down (was 92)
+estoc	40	2026-12-09	import S5 (estoc master d9bc1cc)
+grelot	370	2026-12-14	ports-as-data M2a: hook rows as data (runtime/hooks.tsv: catchup_tick, skip_if, write_while; values write rows with expect), own settings rows as values rows; ratchet down (was 389)
+merveilles	154	2026-12-14	ports-as-data M2c: S3 wide (core/port nxglue_wide.h, hook row ortho_widen) + S5 al:: helpers (core/rt nxglue_rt_al.h); ratchet down (was 214)
+ombres	715	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 741)
+bloc	155	2026-12-09	import S5 (bloc-v2 88347d8)
+rebelote	229	2026-12-11	warp: a played file (save reload) is chosen with A: the game file select data (addresses, played byte) is game-unique (proposals/rebelote/20261210-reload-crash.md); was 210 import S5
+jetons	187	2026-12-09	import S5 (jetons-v2 567346a)
+flan	193	2026-12-14	ports-as-data M2b: game render size as hook rows (runtime/hooks.tsv: field_writer, scale_at_patch, level_table; core/rt CONTRACTS 16.1); ratchet down (was 256)
+bateau	215	2026-12-09	import S5 (bateau-v2 9126195)
+revenir	47	2026-12-15	import M0 (port.c values only, estoc shape)

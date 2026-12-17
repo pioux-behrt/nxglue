@@ -1,0 +1,14 @@
+# tools/sdkmap/bypass.tsv: "bypassed / not used" = present in the dump, but never runs, because the port replaces the whole
+# component at a higher level (e.g. the movie player -> host FFmpeg) or the module is never loaded. SPDX-License-Identifier: MIT
+# Hand-written, no game data, no addresses: patterns over SDK / middleware names only. Columns (tab-separated):
+#   kind  regex  reason  ports  evidence / owner date
+#   fn    regex (Python re, searched) on "<module>\t<demangled name>": a function that never runs
+#   nso   regex on a demangled name: an NSO (not main) holding any such name is a bypassed component, ALL of it
+#         (a subsdk that the port never lifts nor loads); the NSO file name is not used, so a port whose subsdk0 is a
+#         duplicate sdk is not caught
+#   ports "*" = every port in the map that has such an NSO, or a comma list of port codes
+# Applies only where a function would otherwise be gray or stays-lifted-by-design: never over green / pending / blue, never to game code (main).
+# The share counts bypassed as its own segment and leaves it out of "still lifted" (it is not lifted code); the unnamed internal code of a bypassed NSO is bypassed too.
+
+# the movie subsdk (the nn::movie middleware: Stagefright-lineage android:: / mm_internal:: / movie:: + libwebm mkvparser/mkvmuxer + its codecs: libvorbis, libopus, h264bsd, NvMM)
+nso	^(movie::|mkvparser::|mkvmuxer::|mm_internal::)	movie playback runs on host FFmpeg (port runtime movie:: binding); the movie subsdk is never lifted nor run	*	owner 11-20; evidence: unlifts.tsv 2026-11-11 movie:: binding, every port runtime has hle/movie.c, guestlifter.profile lifts sdk+main only

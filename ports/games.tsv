@@ -1,0 +1,102 @@
+# ports/games.tsv: the player-facing game list, hand-written (owner 12-13). One row per ports/<code>/ folder, same codes as ship.tsv, plus the planned folders.
+# title = the game real title, typed by hand (plain text, never extracted from a dump); title id and versions match the port own
+# runtime/port.c (title_id, build-id rows); a planned port (data-only folder, owner 12-14) takes them from its dump header. Status is not
+# here: it comes from ship.tsv, or reads planned for a planned folder. Read by tools/ports/games-doc.sh.
+code	port	game	title_id	versions
+enchaine	Chain Reaction	Astral Chain	01007300020FA000	1.0.1
+catch	Catch Phrase	Pokémon: Let's Go, Eevee!	0100187003A36000	1.0.0
+monde	Wanderlust	The Legend of Zelda: Breath of the Wild	01007EF00011E000	1.9.0
+ctoad	Valiant Fungus	Captain Toad: Treasure Tracker	01009BF0072D4000	1.4.0
+froid	Banana Split	Donkey Kong Country: Tropical Freeze	0100C1F0051B6000	1.0.2
+reves	Sleeper Hit	The Legend of Zelda: Link's Awakening	01006BB00C6F0000	1.0.0
+rpg	Itsa RPG	Super Mario RPG	0100BC0018138000	1.0.1
+papier	Paper Trail	Paper Mario: The Thousand-Year Door	0100ECD018EBE000	1.0.1
+chapeau	Hat Trick	Super Mario Odyssey	0100000000010000	1.0.0
+appetit	Big Appetite	Kirby and the Forgotten Land	01004D300C5AE000	1.0.0
+estoc	Cut and Thrust	The Legend of Zelda: Skyward Sword HD	01002DA013484000	1.0.0
+grelot	Fur Ball	Super Mario 3D World + Bowser's Fury	010028600EBDA000	1.2.0
+merveilles	Flower Power	Super Mario Bros. Wonder	010015100B514000	1.2.1
+ombres	Shadow Play	The Legend of Zelda: Echoes of Wisdom	01008CF01BAAC000	1.1.0
+bloc	Wound Up	Mario vs. Donkey Kong	0100B99019412000	1.0.0
+rebelote	Here We Go Again	New Super Mario Bros. U Deluxe	0100EA80032EA000	1.0.2
+jetons	Scared Stiff	Luigi's Mansion 2 HD	010048701995E000	1.0.0
+flan	Petrified Jelly	Luigi's Mansion 3	0100DCA0064A6000	1.4.0
+bateau	Dreamboat	Kirby's Return to Dream Land Deluxe	01006B601380E000	1.0.0
+flyboy	Flyboy	Kid Icarus: Uprising	0004000000030100	v0
+mecanique	Well-Oiled Machine	Kirby: Planet Robobot	0004000000183600	v16
+nuages	Head in the Clouds	Kirby: Triple Deluxe	000400000010BF00	v0
+fil	Spin a Yarn	Kirby's Extra Epic Yarn	00040000001D1E00	v0
+mur	Off the Wall	The Legend of Zelda: A Link Between Worlds	00040000000EC300	v0
+montre	Against the Clock	The Legend of Zelda: Majora's Mask 3D	0004000000125500	v2080
+dejavu	Familiar Tune	The Legend of Zelda: Ocarina of Time 3D	0004000000033500	v16
+trois	Three's Company	The Legend of Zelda: Tri Force Heroes	0004000000176F00	v0
+poule	Goosebumps	Luigi's Mansion	00040000001D1900	v32
+estomac	Gut Feeling	Mario & Luigi: Bowser's Inside Story + Bowser Jr.'s Journey	00040000001D1400	v0
+conseil	Sleep On It	Mario & Luigi: Dream Team	00040000000D5A00	v2080
+copie	Carbon Copy	Mario & Luigi: Paper Jam	0004000000132700	v0
+haricots	Full of Beans	Mario & Luigi: Superstar Saga + Bowser's Minions	00040000001B8F00	v1
+mille	Bullseye	Mario Golf: World Tour	00040000000DCD00	v32
+roues	Full Throttle	Mario Kart 7	0004000000030800	v2112
+volet	Greatest Hits	Mario Party: The Top 100	00040000001C4E00	v0
+touche	Jack of All Trades	Mario Sports Superstars	0004000000188C00	v0
+balle	Ball in Your Court	Mario Tennis Open	000400000007C700	v16
+petitpas	Small Steps	Mario and Donkey Kong: Minis on the Move (Japan: Minna de Mini-Land)	000400000012C900	v0
+sources	Back to the Source	Metroid: Samus Returns	00040000001BB200	v16
+pactole	Jackpot	New Super Mario Bros. 2	000400000007AE00	v16
+colle	Stick With It	Paper Mario: Sticker Star	00040000000A5E00	v0
+rubis	Cash on the Nail	Pokémon Omega Ruby	000400000011C400	v3120
+midi	Wild Goose Chase	Pokémon Super Mystery Dungeon	0004000000174600	v0
+fer	Crossed Swords	Pokémon X	0004000000055D00	v32
+mesure	Keep the Beat	Rhythm Paradise Megamix	000400000018A500	v0
+renard	Sly as a Fox	Star Fox 64 3D	0004000000049000	v2064
+feuille	New Leaf	Super Mario 3D Land	0004000000054000	v48
+barder	Things Get Rough	Super Smash Bros. for Nintendo 3DS	00040000000EDF00	v36336
+clin	In a Flash	WarioWare Gold	00040000001D1C00	v2096
+oeufs	Walking on Eggshells	Yoshi's New Island	0004000000111B00	v0
+branche	Plugged In	Chibi-Robo! Zip Lash	0004000000163000	v0
+singe	Monkey Business	Donkey Kong Country Returns 3D	00040000000CCE00	v48
+edged	Double-Edged	Pokémon Sword	0100ABF008968000	1.3.2
+lemon	Lemon Darkest	Pokémon Legends: Arceus	01001F5010DFA000	1.1.1
+bricbroc	Cobbled Together	The Legend of Zelda: Tears of the Kingdom	0100F2C0115B6000	1.4.3
+bord	Arts and Crafts	Yoshi's Crafted World	01006000040C2000	1.0.0
+paire	Conjoined	Mario & Luigi: Brothership	01006D0017F7A000	1.0.1
+legion	Legion	Pikmin 4	0100B7C00933A000	1.1.1
+empoigne	Battle Royale	Super Smash Bros. Ultimate	01006A800016E000	13.0.5
+peur	Blue Funk	Metroid Dread	010093801237C000	2.1.0
+peau	Second Skin	Metroid Prime Remastered	010012101468C000	1.0.0
+rouge	Seeing Red	Pokémon Scarlet	0100A3D008C5C000	4.0.0
+lumiere	Bright Lights	Pokémon Legends: Z-A	0100F43008C44000	2.0.2
+pate	Hands On	Super Mario Maker 2	01009B90006DC000	1.0.0
+auvert	Green Thumb	Animal Crossing: New Horizons	01006F8002326000	1.0.0
+gaz	Step on It	Mario Kart 8 Deluxe	0100152000022000	3.0.4
+revenir	Comeback	Donkey Kong Country Returns HD	01009D901BC56000	1.0.0
+deluge	Before the Flood	Hyrule Warriors: Age of Calamity	01002B00111A2000	v327680
+creneau	Hold the Line	Hyrule Warriors: Definitive Edition	0100AE00096EA000	v65536
+plier	Bend Over Backwards	Paper Mario: The Origami King	0100A3900C3E2000	v65536
+couleurs	True Colors	Splatoon 3	0100C2500FC20000	10.0.0
+rond	Full Circle	Super Mario Galaxy	010099C022B96000	1.2.0
+chandelles	Seeing Stars	Super Mario Galaxy 2	0100FD8022DAA000	1.2.0
+jetes	Die Is Cast	Super Mario Party	010036B0034E4000	1.0.0
+rampe	Limelight	Mario Party Superstars	01006FE013472000	v131072
+coups	Paint the Town Red	Super Mario Party Jamboree	0100965017338000	1.0.0
+hauteur	Rise Above	Xenoblade Chronicles 2	0100E95004038000	v983040
+marc	Tea Leaves	Xenoblade Chronicles: Definitive Edition	0100FF500E34A000	1.0.0
+nues	Out of the Blue	Xenoblade Chronicles X: Definitive Edition	0100453019AA8000	1.0.0
+mouvements	In a Jiffy	WarioWare: Get It Together!	0100563010E0C000	1.0.0
+tac	Quick Return	Mario Tennis Aces	0100BDE00862A000	3.1.0
+course	On the Double	Mario Golf: Super Rush	0100C9C00E25C000	4.0.0
+cheveux	Split Hairs	Snipperclips Plus: Cut It Out, Together!	01008E20047DC000	1.0.0
+peche	Raring to Go	Nintendo Switch Sports	0100D2F00D5C0000	1.0.0
+jambes	Leg It	Mario & Sonic at the Olympic Games Tokyo 2020	010003000E146000	1.0.0
+poupe	Breeze Conductor	The Legend of Zelda: The Wind Waker HD	0005000010143500	v0
+haut	Pigment Rush	Paper Mario: Color Splash	000500001F600A00	v16
+laine	Fabric Lizard	Yoshi's Woolly World	0005000010184D00	v32
+loup	Cry Wolf	The Legend of Zelda: Twilight Princess HD	000500001019E500	v81
+pieces	From Scratch	Super Mario Maker	000500001018DC00	v272
+foire	Fun Fair	Nintendo Land	0005000010102000	v32
+tour	Bag of Tricks	Game & Wario	000500001011F200	v0
+bouchon	Push Your Luck	Pushmo World	0005000010171F00	v0
+pilule	Bitter Pill	Dr. Luigi	0005000010152A00	v0
+etoiles	Starry-Eyed	Mario vs. Donkey Kong: Tipping Stars	0005000010149300	v0
+baraque	Bring the House Down	Super Smash Bros. for Wii U	0005000010144F00	v304
+lune	Moonshot	Xenoblade Chronicles X	00050000101C4D00	v48

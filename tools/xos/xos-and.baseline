@@ -1,0 +1,2 @@
+# tools/xos/xos-and.baseline: library sources that do not compile for aarch64-linux-android.30 yet (make xos-and, G0 row xos-and).
+# It may only shrink: a file that compiles must leave the list in the same change; nothing is ever added (windows-android plan 5.4).

@@ -1,0 +1,6 @@
+# sha256  path  origin (tools/vendor_check.sh)
+43c52e65583347e276bcf6608a355bd3c7acb933b9fc180952b0675cd2b33d14  tests/th.h  sys-host:tests/th.h
+069498da97c842ba8e03117bf890e7b3299721d0240818554fd04c4be3a16169  tools/gen_settings.sh  sys-host:tools/gen_settings.sh
+ddd6231c6f5e8966918b2d753877ed50a7bf7e6d4cce466c7d400da3fec83115  src/core/nxglue_profile.h  nxglue:shared/profile/nxglue_profile.h
+b3974bf24a5bd3c6292e4681b0e76d7a81152c63de8f78e5627b6a4030b817aa  include/nxglue_abi.h  nxglue:shared/abi/nxglue_abi.h
+04f43cb811a2e06911c0aa15727c80c00f8a5f944f7d5cdc8943bfb996bbc3ea  src/core/nxglue_debug.h  nxglue:shared/debug/nxglue_debug.h

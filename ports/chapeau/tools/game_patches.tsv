@@ -1,0 +1,25 @@
+# tools/game_patches.tsv: Hat Trick's instruction patches for the generator (guest-lifter patchdata: build, addr,
+# expect, text; tab separated). Super Mario Odyssey 1.0.0 main (build 3ca12dfaaf9c82da) only; other modules and builds
+# are lifted unpatched. Hand-written per-game rows (owner 11-12 / 11-15), the data form of the old tools/odyssey_patches.py.
+# The texts use only cpu.h (LD32, c->x, c->v), so one table serves --simd c and --simd asm (a patched function stays in
+# the struct form). A scalar FP write clears the rest of the register: c->v[r] = the 32-bit value.
+# Heap lock: sead::Heap::Heap + 0xe8 (`csel w8, w8, w9, ne`: flags | 1 if enableLock) keeps flags | 1: every guest
+# thread runs in parallel here, so heaps created without their lock (e.g. "StationedResourceHeap") need it.
+# Wide screen (runtime/hle/odyssey_wide.c): a 16:9 value times odyssey_wide() right after the instruction that makes it:
+# al::CameraPoseUpdater::init / ::update (the camera aspect), al::initDrawInfoDefault (the layouts' projection, left /
+# right), CounterLifeCtrl::calcLayoutTransByPlayer (left / right limit), HackCap::updateFrameOutLayout,
+# alEffectSystemFunction::drawEffect2D.
+3ca12dfaaf9c82da	0x7000743fa0	0x1a891108	c->x[8] = (uint32_t)c->x[8];  /* csel w8, w8, w9, ne -> heap lock always on */
+3ca12dfaaf9c82da	0x7000837914	0x2d580663	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; uint64_t ea = c->x[19] + 0xc0; uint32_t b_ = LD32(ea + 4); w_.u = LD32(ea); w_.f *= odyssey_wide(); c->v[3] = w_.u; c->v[1] = b_; }  /* ldp s3, s1, [x19, #0xc0]; s3 wide */
+3ca12dfaaf9c82da	0x7000837a54	0x2d578e61	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; uint64_t ea = c->x[19] + 0xbc; uint32_t a_ = LD32(ea); w_.u = LD32(ea + 4); w_.f *= odyssey_wide_camera(); c->v[1] = a_; c->v[3] = w_.u; }  /* ldp s1, s3, [x19, #0xbc]; s3 wide */
+3ca12dfaaf9c82da	0x7000a63c94	0x1e230000	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide_drawinfo(c->x[20]); c->v[0] = w_.u; }  /* ucvtf s0, w0; wide */
+3ca12dfaaf9c82da	0x7000a63cb4	0x1e230000	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide(); c->v[0] = w_.u; }  /* ucvtf s0, w0; wide */
+3ca12dfaaf9c82da	0x70001e813c	0x1e230000	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide(); c->v[0] = w_.u; }  /* ucvtf s0, w0; wide */
+3ca12dfaaf9c82da	0x70001e816c	0x1e230001	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide(); c->v[1] = w_.u; }  /* ucvtf s1, w0; wide */
+3ca12dfaaf9c82da	0x70003fb8b0	0x1e230000	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide(); c->v[0] = w_.u; }  /* ucvtf s0, w0; wide */
+3ca12dfaaf9c82da	0x7000883064	0x1e230008	{ extern float odyssey_wide(void), odyssey_wide_camera(void), odyssey_wide_drawinfo(uint64_t); union { float f; uint32_t u; } w_; w_.f = (float)(uint32_t)c->x[0]; w_.f *= odyssey_wide(); c->v[8] = w_.u; }  /* ucvtf s8, w0; wide */
+# Game render size (runtime/hooks.tsv scale_at_patch row): al::ViewRenderer::drawView's scene size for al::RenderVariables.
+# mov w7, w23 passes the width (w23 is used again after the call): scale w23 first.
+3ca12dfaaf9c82da	0x700087e734	0x2a1703e7	{ extern uint32_t nxrt_game_size_scale(uint32_t); c->x[23] = nxrt_game_size_scale((uint32_t)c->x[23]); c->x[7] = (uint32_t)c->x[23]; }
+# str w8, [sp] passes the height on the stack: scale it.
+3ca12dfaaf9c82da	0x700087e73c	0xb90003e8	{ extern uint32_t nxrt_game_size_scale(uint32_t); c->x[8] = nxrt_game_size_scale((uint32_t)c->x[8]); ST32(c->sp, (uint32_t)c->x[8]); }

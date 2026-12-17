@@ -1,0 +1,9 @@
+# nxglue SDK bundle: inputhost. SPDX-License-Identifier: MIT
+prefix=${pcfiledir}/../..
+includedir=${prefix}/include
+libdir=${prefix}/lib
+Name: nxglue-inputhost
+Description: nxglue SDK bundle part inputhost
+Version: @VERSION@
+Cflags: -I${includedir}/input-host -I${includedir}/settings
+Libs: ${libdir}/libinputhost.a

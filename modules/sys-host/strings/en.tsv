@@ -1,0 +1,56 @@
+#! lang=en status=source reviewer=- reviewed=-
+# The English master of this module's string table (UI i18n M1, proposals/gfx-host/20261122-ui-i18n.md). One line per
+# text the menu, HUD, toasts or the setup screen show; tools/i18n_scan.sh check (make i18n-check) fails when a source
+# text has no line here or a line here has no source text. Tab-separated columns:
+#   key     the English text itself (outer spaces trimmed; printf conversions positional: %1$s, %2$d; C escapes;
+#           a leading # written \#), optionally prefixed ctx| when one English text needs two translations
+#   text    the shown text; = : the key itself (this file); another language's file has the translation
+#   flags   r reviewed, d AI draft, s short form, x not translated (units, brand names); English is r
+#   budget  a translation's length budget in characters (i18n_gen -c warns past it, no error); blank: 26 or the English
+#           length + 50%, whichever is more, for a text whose English is at most 26 characters; none for longer (help) texts
+# Lines are sorted (LC_ALL=C sort) so a merge conflict stays small.
+Americas	=	r	
+Audio output	=	r	
+Australia	=	r	
+Auto	=	r	
+Build speed	=	r	
+Button prompts	=	r	
+China	=	r	
+Chinese (Simp.)	=	r	
+Chinese (Trad.)	=	r	
+Console font	=	r	
+Dutch	=	r	
+English	=	r	
+Europe	=	r	
+Fastest	=	r	
+French	=	r	
+German	=	r	
+How many compile jobs the game code build runs (auto: what free memory allows; quiet: half the cores)	=	r	
+Italian	=	r	
+Japan	=	r	
+Japanese	=	r	
+Keyboard	=	r	
+Korea	=	r	
+Korean	=	r	
+Language	=	r	
+Master volume (100% = the game's own level)	=	r	
+Movie audio	=	r	
+Nintendo	=	x	
+PlayStation	=	x	
+Player name	=	r	
+Positional	=	r	
+Quiet	=	r	
+Region	=	r	
+Reverb	=	r	
+Russian	=	r	
+Spanish	=	r	
+Taiwan	=	r	
+The audio renderer's reverb effect	=	r	
+The button pictures in the game's text (auto: they follow the pad in use; applies after restart)	=	r	
+The console region the game sees (auto: the game's release region; the OS locale breaks ties)	=	r	
+The name the game uses for you, as the console's user name. Some games show it in their text or save it with a new file.	=	r	
+The playback device by name; empty = the display that shows the game (its HDMI / DP audio; the OS default output when it has none); system = the OS default output (followed when it changes); a saved device that is gone uses the display rule	=	r	
+The sound of the game's movies (the port's movie player reads it)	=	r	
+The system language the game sees (auto: the OS language when the game has it, else English)	=	r	
+Volume	=	r	
+Xbox	=	x	

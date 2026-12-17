@@ -1,0 +1,10 @@
+# monde: instruction patches, data form (guest-lifter patchdata; never Python). Tab separated, one row per patch:
+#   build id (16 hex)	address (0x...)	-	C statement
+# Example (a native-call bridge ending in br x30, returned from the lifted function):
+#   0123456789abcdef	0x700017c38c	-	return;
+# No rows = no patches (or set `patches = none` in guestlifter.profile).
+# Hestu pouch slots (runtime/values.tsv, [game] hestu_slots): the tail b to the GameData s32 getter in the
+# Weapon/Bow/ShieldPorchStockNum getters becomes a call + the hestu_slots row (pouch kind 0/1/2) + return.
+cd57b23fa4bbad65	0x7000d38b3c	0x17ffefe9	{ void f_7000d34ae0(Cpu *); f_7000d34ae0(c); extern int32_t nxrt_cheat_handle(const char *); extern int32_t nxrt_cheat_get(int32_t); static int32_t h_ = -2; if (h_ == -2) h_ = nxrt_cheat_handle("hestu_slots"); int32_t k_ = nxrt_cheat_get(h_), r_ = (int32_t)(uint32_t)c->x[0]; if (k_ > 1 && r_ > 8 && r_ < 20) { r_ = 8 + k_ * (r_ - 8); if (r_ > 20) r_ = 20; } c->x[0] = (uint32_t)r_; return; }
+cd57b23fa4bbad65	0x7000d35adc	0x17fffc01	{ void f_7000d34ae0(Cpu *); f_7000d34ae0(c); extern int32_t nxrt_cheat_handle(const char *); extern int32_t nxrt_cheat_get(int32_t); static int32_t h_ = -2; if (h_ == -2) h_ = nxrt_cheat_handle("hestu_slots"); int32_t k_ = nxrt_cheat_get(h_), r_ = (int32_t)(uint32_t)c->x[0]; if (k_ > 1 && r_ > 5 && r_ < 14) { r_ = 5 + k_ * (r_ - 5); if (r_ > 14) r_ = 14; } c->x[0] = (uint32_t)r_; return; }
+cd57b23fa4bbad65	0x7000d3843c	0x17fff1a9	{ void f_7000d34ae0(Cpu *); f_7000d34ae0(c); extern int32_t nxrt_cheat_handle(const char *); extern int32_t nxrt_cheat_get(int32_t); static int32_t h_ = -2; if (h_ == -2) h_ = nxrt_cheat_handle("hestu_slots"); int32_t k_ = nxrt_cheat_get(h_), r_ = (int32_t)(uint32_t)c->x[0]; if (k_ > 1 && r_ > 4 && r_ < 20) { r_ = 4 + k_ * (r_ - 4); if (r_ > 20) r_ = 20; } c->x[0] = (uint32_t)r_; return; }

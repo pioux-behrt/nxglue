@@ -1,0 +1,25 @@
+# ports/ship.tsv: which ports the app holds (research ports-in-monorepo 9.3). status ship = compiled into the app and its
+# launcher generated; held = left out entirely, with the reason (a held port cannot break the build or the release). Every
+# ports/<code>/ folder has exactly one row (tools/ports/ports-check.sh rule ship). An import adds its port as held and flips it
+# to ship when its G1 on the app passes; flipping a row is a port:<code> landing.
+code	status	reason	since
+enchaine	ship	G1 x86+arm64 on the app passed (U2 gate pim-u2-g4, lib 58ec7c159)	2026-12-09
+catch	ship	G1 x86+arm64 and PKG on the app passed (gate shipflip-a-g1c, lib 0fe9c7389 + b2b8a02e0; launcher prefix CATCH/MONDE/BANANA)	2026-12-10
+monde	ship	G1 x86+arm64 and PKG on the app passed (gate shipflip-a-g1c, lib 0fe9c7389 + b2b8a02e0; launcher prefix CATCH/MONDE/BANANA)	2026-12-10
+ctoad	ship	G1 x86+arm64 on the app passed (U2 gate pim-u2-g4, lib 58ec7c159)	2026-12-09
+froid	ship	G1 x86+arm64 and PKG on the app passed (gate shipflip-a-g1c, lib 0fe9c7389 + b2b8a02e0; launcher prefix CATCH/MONDE/BANANA)	2026-12-10
+reves	ship	G1 x86+arm64 + PKG app passed (gate shipb2-g1, app nxglue, launcher-check OK, prefixes REVES/RPG/PAPIER)	2026-12-11
+rpg	ship	G1 x86+arm64 + PKG app passed (gate shipb2-g1, app nxglue, launcher-check OK, prefixes REVES/RPG/PAPIER)	2026-12-11
+papier	ship	G1 x86+arm64 + PKG app passed (gate shipb2-g1, app nxglue, launcher-check OK, prefixes REVES/RPG/PAPIER)	2026-12-11
+chapeau	ship	G1 x86+arm64 + PKG app passed (gate shipc-g1, app nxglue, launcher-check OK, prefix HATTRICK)	2026-12-09
+appetit	ship	G1 x86+arm64 + PKG app passed (gate shipc-g1, app nxglue, launcher-check OK, prefix APPETIT)	2026-12-09
+estoc	ship	G1 x86+arm64 + PKG app passed (gate shipc-g1, app nxglue, launcher-check OK, prefix ESTOC)	2026-12-09
+grelot	ship	G1 x86+arm64 + PKG app passed (gate shipd-g4, app nxglue, launcher-check OK)	2026-12-10
+merveilles	ship	G1 x86+arm64 + PKG app passed (gate shipd-g4, app nxglue, launcher-check OK)	2026-12-10
+ombres	ship	G1 x86+arm64 + PKG app passed (gate shipd-g4, app nxglue, launcher-check OK)	2026-12-10
+bloc	ship	G1 x86+arm64 + PKG app passed (gate shipe-g1, app nxglue, launcher-check OK, prefix BLOC)	2026-12-10
+rebelote	ship	G1 x86+arm64 on the app passed (U2 a32 gate pim-u2a32-g4, then in the A32 executable; one executable since 12-13, lib e70e4c752; launcher-check OK, prefix REBELOTE)	2026-12-09
+jetons	ship	G1 x86+arm64 + PKG app passed (gate shipf-g2, then in the A32 executable; one executable since 12-13, launcher-check OK, prefix SCARED)	2026-12-10
+flan	ship	G1 x86+arm64 + PKG app passed (gate shipe-g1, app nxglue, launcher-check OK, prefix FLAN)	2026-12-10
+bateau	ship	G1 x86+arm64 + PKG app passed (gate shipe-g1, app nxglue, launcher-check OK, prefix BATEAU)	2026-12-10
+revenir	held	M0 import, boots to title on x86; not gated for ship	2026-12-15

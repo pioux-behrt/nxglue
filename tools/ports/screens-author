@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# tools/ports/screens-author <cut|scan|preview|check|draw> ...: builds tools/ports/screens-author.c (+ gfx-host's pure
+# screen_layout.c, + sys-host's vendored stb) with cc into a temp dir and runs it. Outputs of cut / scan / preview go under
+# a scratch folder of your choice, in <code>/ subfolders (game pictures, never committed). See the C file's header and
+# research/screen-insets-design-20261215.md section 4. SCREENS_AUTHOR_ROOT = the source tree (default: this file's).
+L=${SCREENS_AUTHOR_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+B=${SCREENS_AUTHOR_BIN:-}
+if [ -z "$B" ] || [ ! -x "$B" ]; then
+  T=${SCREENS_AUTHOR_TMP:-$(mktemp -d "${TMPDIR:-/tmp}/screens-author.XXXXXX")}; mkdir -p "$T" || exit 2
+  B=$T/screens-author
+  ${CC:-cc} -std=gnu11 -O1 -Wall -Wextra -Wno-unused-function -Wno-misleading-indentation -Wno-format-truncation -I"$L/modules/sys-host/third_party/stb" \
+    -I"$L/modules/gfx-host/src/nvn" "$L/tools/ports/screens-author.c" "$L/modules/gfx-host/src/nvn/screen_layout.c" -lm -o "$B" || { echo "screens-author: build failed" >&2; exit 2; }
+  [ "${1:-}" = --build-only ] && { echo "$B"; exit 0; }
+  trap 'rm -rf "$T"' EXIT
+  "$B" "$@"; exit $?
+fi
+[ "${1:-}" = --build-only ] && { echo "$B"; exit 0; }
+exec "$B" "$@"

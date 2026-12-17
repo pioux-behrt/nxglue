@@ -1,0 +1,8 @@
+# fixture patches (d04_fp_abi.nso)
+
+88819dfc899a52f1	0x7000000014	-	/* 0x7000000014: patched out ($$) */
+88819dfc899a52f1	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+88819dfc899a52f1	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+88819dfc899a52f1	0x7000000034	-	{ c->x[30] = 0x7000000038ull; ${fname 0x7000000010}(c); }  /* patched bl */
+88819dfc899a52f1	0x700000006c	0x97fffff8	{ c->x[30] = 0x7000000070ull; ${fname 0x700000004c}(c); }  /* patched bl */
+0000000000000000	0x10	-	not this build

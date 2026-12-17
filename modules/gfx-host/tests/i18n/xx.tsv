@@ -1,0 +1,11 @@
+#! lang=xx status=draft reviewer=- reviewed=-
+# the pseudo-language of the tests: accents and longer texts
+On	Ön	d	
+vsync|On	Ön (vÿnc)	d	
+Auto (%1$s)	[Àütö «%1$s»]	d	
+Keep %1$s: %2$s?	%2$s ← %1$s é?	d	
+(%1$d-%2$d of %3$d)	(%3$d: %1$d-%2$d)	d	
+25% of display	25% dé l’écran	d	
+\# hash first	\# hâsh	d	
+Match the display (1080p)	[Àüx dé l’écran «1080p» très long]	d	
+Match the display (1080p)	Écran (1080p)	ds	

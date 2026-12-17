@@ -1,0 +1,7 @@
+# Wanderlust game values (NxgluePort.values; the core/rt cheats format, top-level CONTRACTS 5; owner 12-02,
+# research/monde-durability-20261202.md). Hand-written. hestu_slots is a hook row: the three pouch stock getters'
+# patches (tools/game_patches.tsv) read it with nxrt_cheat_get. Each Hestu expansion past the starting size (weapon 8,
+# bow 5, shield 4) counts 1, 2 or 3 slots, capped at the game's maximum (20, 14, 20); the save keeps the game's count.
+#section game
+#id	page	type	label	choices	default	persist	apply	help
+hestu_slots	gameplay	enum	Hestu pouch slots	1=Original,2=+2,3=+3	1	yes	hook	slots each Hestu expansion adds to the weapon, bow and shield pouches: the game's own +1, or +2 / +3. Seed costs, the 900-seed total and the 1000-seed reward stay the game's own; the pouches still stop at the game's maximum (20 weapons, 14 bows, 20 shields), so later expansions add nothing once full. The save keeps the game's own count, so turning it back down shows fewer slots again

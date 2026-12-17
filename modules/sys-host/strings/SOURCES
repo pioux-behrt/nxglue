@@ -1,0 +1,2 @@
+# the C files ../gfx-host/tools/i18n_scan.sh reads for menu text (relative to the module)
+src/front/menu.c

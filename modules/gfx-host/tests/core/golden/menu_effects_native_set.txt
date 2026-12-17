@@ -1,0 +1,11 @@
+|
+| Display  Controls  [Gameplay]  Accessibility  About
+| ------------------------------------------------------
+| -- Effects
+|   Effects                      Custom
+|   Bloom                        On
+|   Ambient occlusion            Game
+>   Game upscaling               Native
+|
+| L/R tabs  A apply  B close  hold Y peek
+|

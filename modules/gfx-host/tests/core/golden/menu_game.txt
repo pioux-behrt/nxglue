@@ -1,0 +1,26 @@
+|
+| Display  Graphics  Audio  Controls  [Gameplay]
+| Accessibility  About
+| ------------------------------------------------------
+| (1-16 of 48)
+| -- Example Game
+>   Movie audio                  Off
+| * Game's dynamic resolution    Off
+| * Language                     Auto
+| * Font file                    /usr/share/fonts   lock
+|   Reset camera
+| -- Many
+|   Row 01                       0
+|   Row 02                       0
+|   Row 03                       0
+|   Row 04                       0
+|   Row 05                       0
+|   Row 06                       0
+|   Row 07                       0
+|   Row 08                       0
+|   Row 09                       0
+|
+| * applies after a restart
+| Help: A test row
+| L/R tabs  A apply  B close  hold Y peek
+|

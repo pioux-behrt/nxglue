@@ -1,0 +1,13 @@
+# T1 golden deadzone_sweep (tests/unit/t_traces.c: the player-1 state after each frame line)
+F1 t=16 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F2 t=33 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F3 t=50 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F4 t=66 c=1 b=00000000 L=137,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F5 t=83 c=1 b=00000000 L=14564,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F6 t=100 c=1 b=00000000 L=32767,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F7 t=116 c=1 b=00000000 L=-32767,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F8 t=133 c=1 b=00000000 L=92,92 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F9 t=150 c=1 b=00000000 L=23170,23170 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad
+F10 t=166 c=1 b=00000000 L=23170,23170 R=-18690,-4673 T=0,0 fam=1 pads=1 owner=Trace pad
+F11 t=183 c=1 b=00020000 L=23170,23170 R=-18690,-4673 T=15000,20000 fam=1 pads=1 owner=Trace pad
+F12 t=200 c=1 b=00000000 L=0,0 R=0,0 T=0,0 fam=1 pads=1 owner=Trace pad

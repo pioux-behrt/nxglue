@@ -1,0 +1,8 @@
+# Shadow Play hook rows (core/rt CONTRACTS 16; Echoes of Wisdom 1.1.0 main, build 9f221e1afa65ba54).
+# Game render size (CONTRACTS 16.1 level_table; gfx-host CONTRACTS 1.29): the renderer's one table of scene widths per
+# resolution level (main rodata +0x2948260, int32: 1920 - 64 * level for levels 0..20, then the supersampled 3840,
+# 5760). Each level 1..20 takes the width of max(level, the picked level); entry 0 (it also sizes the game's final
+# 1920x1080 target) and levels 21 / 22 are never written; nothing is written at the Console pick (1600x900, level 5).
+# Applied at start (GAME_SIZE_APPLY = restart). (gamesize-B 11-29)
+#build	site	expect	kind	arg	name
+9f221e1afa65ba54	0x2948260	780,740,700,6c0	level_table	base=1600x900 axis=w size=1920-64 entries=21 holds=size write=1..20	scene width per level

@@ -1,0 +1,14 @@
+# Valiant Fungus hook rows (NxgluePort.hook_table; core/rt CONTRACTS 16). sead::GameFrameworkNx::procCalc_ (the task
+# manager's calc, the scenes' logic) is the catch-up tick: the 4 first words of 1.4.0 (main build 8f75c9b8b7ff69d9).
+#build	site	expect	kind	arg	name
+8f75c9b8b7ff69d9	_ZN4sead15GameFrameworkNx9procCalc_Ev	f81e0ff3,a9017bfd,910043fd,aa0003f3	catchup_tick	-	sead::GameFrameworkNx::procCalc_
+# Game render size (core/rt CONTRACTS 16.1 field_writer; gfx-host CONTRACTS 1.29): the 1.4.0 main sizes its scene from
+# ProjectGraphicsQualityController's nerve states exeForceResolution (a stage's own forced size) and
+# exeForceResolutionOff (the console size, 1920x1080 docked), which write the scene size in 8-pixel units to the
+# controller's resolution object every frame of the state. The game reaches each state's nerve execute (vtable slot 0,
+# no symbol) only through the nerve vtable, so the rows go on the two executes: after the body, x1 (the nerve keeper)
+# -> [+0] (the controller) -> [+0x78] (the resolution object): +0x148 width / 8, +0x168 height / 8, through the
+# Resolution pick (ladder GAME_SIZES = 1920x1080*: Heavy scene size follow keeps the stage's size, off the console's).
+# The state names are the retail executable's own symbols, written by hand.
+8f75c9b8b7ff69d9	0x26d1e0	-	field_writer	from=x1 chain=0,0x78 w=u32@0x148 h=u32@0x168 unit=8	forced stage (exeForceResolution nerve)
+8f75c9b8b7ff69d9	0x26d2c0	-	field_writer	from=x1 chain=0,0x78 w=u32@0x148 h=u32@0x168 unit=8	console (exeForceResolutionOff nerve)

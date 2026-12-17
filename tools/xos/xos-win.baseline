@@ -1,0 +1,33 @@
+# tools/xos/xos-win.baseline: library sources that do not compile for x86_64-windows-gnu yet (make xos-win, G0 row xos-win).
+# It may only shrink: a file that compiles must leave the list in the same change; nothing is ever added (windows-android plan 5.4).
+# gfx-host: VM / mmap / dlfcn / POSIX file calls and the FSR3 SDK shims, the Windows port is plan W2 (shared/plat P2).
+modules/gfx-host/src/capture/capture.c
+modules/gfx-host/src/nvn/cmdbuf.c
+modules/gfx-host/src/nvn/guest_mem_log.c
+modules/gfx-host/src/nvn/host.c
+modules/gfx-host/src/nvn/pass_rules.c
+modules/gfx-host/src/nvn/shader_dump.c
+modules/gfx-host/src/nvn/shader_guard.c
+modules/gfx-host/src/nvn/shader_prep.c
+modules/gfx-host/src/nvn/shader_seen.c
+modules/gfx-host/src/nvn/stereo_out.c
+modules/gfx-host/src/nvn/vulkan/cbstat.c
+modules/gfx-host/src/nvn/vulkan/device.c
+modules/gfx-host/src/nvn/vulkan/exec_mirror.c
+modules/gfx-host/src/nvn/vulkan/exec_prog.c
+modules/gfx-host/src/nvn/vulkan/exec_rt.c
+modules/gfx-host/src/nvn/vulkan/ext_services.c
+modules/gfx-host/src/nvn/vulkan/memtrace.c
+modules/gfx-host/src/nvn/vulkan/shaders.c
+modules/gfx-host/src/nvn/vulkan/textures.c
+modules/gfx-host/src/nvn/vulkan/upscaler_fsr3.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/backends/shared/blob_accessors/ffx_fsr3upscaler_shaderblobs.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/backends/shared/ffx_shader_blobs.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/backends/vk/ffx_vk.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/components/fsr3upscaler/ffx_fsr3upscaler.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/shared/ffx_assert.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/shared/ffx_breadcrumbs_list.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/shared/ffx_message.cpp
+modules/gfx-host/third_party/fidelityfx-fsr3/sdk/src/shared/ffx_object_management.cpp
+# gfx-host generated: gen/tables.c is made from every gfx-host core object (tools/gen_tables.sh), so it follows them
+modules/gfx-host/build/xos-x86_64-windows-gnu/gen/tables.c

@@ -1,0 +1,5 @@
+# tests/sdk/types.tsv: SDK parameter types (as c++filt prints them) that are not plain C types, and their sig letter
+# (include/nx_sdk_row.h). Hand-written, one per type a row uses; the lint refuses a type that is in neither list.
+# type	letter
+nn::TimeSpan	l
+std::__va_list	p

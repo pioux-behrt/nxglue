@@ -1,0 +1,2 @@
+# selftest port words (the real list is private: NXGLUE_PORT_WORDS)
+fakeport

@@ -1,0 +1,101 @@
+NXGLUE_ABI 3
+NxgluePortNames size 48
+NxgluePortNames.env_prefix 0
+NxgluePortNames.app_name 8
+NxgluePortNames.exe_label 16
+NxgluePortNames.data_dir_name 24
+NxgluePortNames.log_name 32
+NxgluePortNames.bundle_id 40
+NxgluePortSetup size 16
+NxgluePortSetup.romfs_marker 0
+NxgluePortSetup.build_seconds 8
+NxgluePortHooks size 8
+NxgluePortHooks.on_boot 0
+NxgluePort size 648
+NxgluePort.abi 4
+NxgluePort.names 8
+NxgluePort.rt 56
+NxgluePort.audren_work_buffer 312
+NxgluePort.mods_note 320
+NxgluePort.host_thread_prefix 328
+NxgluePort.stdalloc_cap_mb 336
+NxgluePort.reserved0 340
+NxgluePort.setup 344
+NxgluePort.hooks 360
+NxgluePort.services 368
+NxgluePort.input 376
+NxgluePortInput size 8
+NxgluePortInput.warp_knobs 0
+NxgluePort.gamedata 384
+NxgluePortGamedata size 32
+NxgluePortGamedata.romfs_files_min 0
+NxgluePortGamedata.reserved 4
+NxgluePortGamedata.romfs_expected 8
+NxgluePortGamedata.romfs_extract 16
+NxgluePortGamedata.romfs_file 24
+NxgluePort.reserved1 416
+NxgluePort.gfx 440
+NxgluePort.warp 480
+NxgluePort.on_game_tick 520
+NxgluePort.values 528
+NxgluePortValues size 48
+NxgluePortValues.table 0
+NxgluePortValues.ctx 8
+NxgluePortValues.anchor 16
+NxgluePortValues.value 24
+NxgluePortValues.apply 32
+NxgluePortValues.in_play 40
+NxgluePort.text_driver 576
+NxgluePort.text_layout 584
+NxgluePort.kernel 592
+NxgluePort.hook_table 600
+NxgluePort.catchup 608
+NxgluePort.warp_levels 640
+NxgluePortGfx size 40
+NxgluePortGfx.timing_class 0
+NxgluePortGfx.frame_rate_flags 4
+NxgluePortGfx.fps_max 8
+NxgluePortGfx.drs_lever_flags 12
+NxgluePortGfx.drs_apply 16
+NxgluePortGfx.drs_ctx 24
+NxgluePortGfx.pass_rules 32
+NxgluePortWarp size 40
+NxgluePortWarp.backend 0
+NxgluePortWarp.unlocks 8
+NxgluePortWarp.nunlocks 16
+NxgluePortWarp.arrive_hold 20
+NxgluePortWarp.arrive_timeout 24
+NxgluePortWarp.reserved 28
+NxgluePortWarp.files 32
+NxgluePortWarpFile size 24
+NxgluePortWarpFile.path 0
+NxgluePortWarpFile.data 8
+NxgluePortWarpFile.size 16
+NxgluePortCatchup size 32
+NxgluePortCatchup.max_steps 0
+NxgluePortCatchup.active 8
+NxgluePortCatchup.before_extra 16
+NxgluePortCatchup.game_clock 24
+NxgluePortLink size 184
+NxgluePortLink.cpu 8
+NxgluePortLink.preempt_word 16
+NxgluePortLink.hle_alloc 24
+NxgluePortLink.host_symbol 32
+NxgluePortLink.stub_symbol 40
+NxgluePortLink.entry_args 48
+NxgluePortLink.dispatch_init 56
+NxgluePortLink.guest_heap_prepare 64
+NxgluePortLink.fatal_trace 72
+NxgluePortLink.fault_watch 80
+NxgluePortLink.fault_report 88
+NxgluePortLink.host_fn_name 96
+NxgluePortLink.resets 104
+NxgluePortLink.nresets 112
+NxgluePortLink.guest_abi 116
+NxgluePortLink.paths_init 120
+NxgluePortLink.data_root 128
+NxgluePortLink.resource 136
+NxgluePortLink.gfxhost_default 144
+NxgluePortLink.text_install 168
+NxgluePortLink.hooks_install 176
+NxgluePortRtldPlan size 144

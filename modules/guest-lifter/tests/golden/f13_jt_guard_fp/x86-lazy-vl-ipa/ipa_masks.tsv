@@ -1,0 +1,1 @@
+# address	may-read before write	may-write	must-write (guest registers, through direct calls; * = all)

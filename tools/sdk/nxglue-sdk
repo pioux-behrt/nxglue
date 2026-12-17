@@ -1,0 +1,69 @@
+#!/bin/bash
+# nxglue-sdk: the host tool to build and check nxglue SDK bundles (source tools/sdk/nxglue-sdk in the nxglue monorepo;
+# installed by rename into ~/bin, never copied into a port). SPDX-License-Identifier: MIT
+# A port lives in the monorepo (ports/<code>) and links the bundle of its own tree (`make sdk`, build/sdk/<triple>); there is
+# no per-port pin and no bundle store (ports-in-monorepo S7, 12-09).
+#   nxglue-sdk dev <monorepo worktree> [--triple T] [--] [make vars]   `make sdk SDK_LOCAL=1` of that worktree into
+#                                   $CACHE/dev/<commit12>[-<diffhash8>]/<T> (through ~/buildslot.sh when there is one and
+#                                   we are not in a slot) and print the bundle dir: NXGLUE_SDK=$(nxglue-sdk dev ~/wt/my-prop) make ...
+#   nxglue-sdk verify <bundle dir>   every file against SDK.json; nxglue-sdk verify-build <B> [sdk-guard args]
+#   nxglue-sdk status               the cache entries
+# Places: NXGLUE_SDK_CACHE (default ~/nxglue-sdk): dev/. DEPS per triple for `dev`:
+# NXGLUE_SDK_DEPS_<triple with _> / NXGLUE_SDK_TOOLBIN_<...> / NXGLUE_SDK_SYSROOT_<...>, else ~/.config/nxglue/sdk-deps.tsv
+# ("triple deps toolbin sysroot", - = none).
+set -euo pipefail
+CACHE=${NXGLUE_SDK_CACHE:-$HOME/nxglue-sdk}
+die() { echo "nxglue-sdk: $*" >&2; exit 1; }
+
+verify() {      # <bundle dir>: every file of SDK.json's "files" matches
+    python3 -I - "$1" <<'EOF'
+import hashlib, json, os, sys
+d = sys.argv[1]; m = json.load(open(os.path.join(d, 'SDK.json'))); bad = 0
+for rel, sha in m['files'].items():
+    p = os.path.join(d, rel)
+    if not os.path.isfile(p) or hashlib.sha256(open(p, 'rb').read()).hexdigest() != sha:
+        print('nxglue-sdk: verify: %s differs or is missing' % rel, file=sys.stderr); bad += 1
+if bad: sys.exit(1)
+print('nxglue-sdk: verify ok %s %s (%d files)' % (m['version'], m['triple'], len(m['files'])))
+EOF
+}
+
+deps_of() {     # <triple> -> "deps toolbin sysroot"
+    local k=${1//-/_} d t s
+    d=$(eval echo "\${NXGLUE_SDK_DEPS_$k:-}"); t=$(eval echo "\${NXGLUE_SDK_TOOLBIN_$k:-}"); s=$(eval echo "\${NXGLUE_SDK_SYSROOT_$k:-}")
+    if [ -z "$d" ] && [ -f "$HOME/.config/nxglue/sdk-deps.tsv" ]; then
+        read -r _ d t s < <(awk -v t="$1" '$1 == t' "$HOME/.config/nxglue/sdk-deps.tsv") || true
+        d=${d/#\~/$HOME}; t=${t/#\~/$HOME}; s=${s/#\~/$HOME}
+    fi
+    [ -n "$d" ] && [ "$d" != - ] || die "no DEPS for $1: set NXGLUE_SDK_DEPS_$k or a row in ~/.config/nxglue/sdk-deps.tsv"
+    echo "$d ${t:--} ${s:--}"
+}
+
+cmd=${1:-}; [ $# -gt 0 ] && shift
+case $cmd in
+dev)
+    wt=${1:?nxglue-sdk dev <monorepo worktree> [--triple T] [-- make vars]}; shift; t=$(uname -m | sed 's/arm64/aarch64/')-linux
+    [ "${1:-}" = --triple ] && { t=$2; shift 2; }; [ "${1:-}" = -- ] && shift
+    wt=$(cd "$wt" && git rev-parse --show-toplevel) || die "$wt is not a git work tree"
+    [ -f "$wt/tools/sdk/mksdk.sh" ] || die "$wt has no tools/sdk/mksdk.sh (not an nxglue monorepo, or older than make sdk)"
+    [ "$(git -C "$wt" rev-parse --git-dir)" != "$(git -C "$wt" rev-parse --git-common-dir)" ] || \
+        [ "${NXGLUE_SDK_ALLOW_CHECKOUT:-0}" = 1 ] || die "$wt is a main checkout: use a worktree (git worktree add)"
+    c=$(git -C "$wt" rev-parse --short=12 HEAD); dh=$(git -C "$wt" diff HEAD | sha256sum | cut -c1-8)
+    [ -z "$(git -C "$wt" status --porcelain --untracked-files=no)" ] && key=$c || key=$c-$dh
+    out=$CACHE/dev/$key/$t; read -r deps tb sr < <(deps_of "$t")
+    vars="TRIPLE=$t OUT=$out DEPS=$deps SDK_LOCAL=1 $( [ "$tb" = - ] || echo TOOLBIN=$tb ) $( [ "$sr" = - ] || echo SYSROOT=$sr ) $*"
+    mkdir -p "$out"
+    sync="$deps $( [ "$tb" != - ] && echo "$tb" ) $( [ "$sr" != - ] && echo "$sr" ) $(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)"
+    if [ -z "${BUILDSLOT_SLOT:-}" ] && [ -x "$HOME/buildslot.sh" ] && [ "${NXGLUE_SDK_NO_SLOT:-0}" != 1 ]; then
+        (cd "$wt" && BUILDSLOT_SYNC="$sync" BUILDSLOT_OUT="$out" "$HOME/buildslot.sh" make --no-print-directory sdk $vars) >&2
+    else (cd "$wt" && make --no-print-directory sdk $vars) >&2; fi
+    n=$(cat "$out/latest-$t") || die "make sdk wrote no bundle into $out"; echo "$out/$n" ;;
+verify) verify "${1:?verify <bundle dir>}" ;;
+verify-build)
+    b=${1:?verify-build <B> --sdk <dir> --tree <port tree> ...}; shift; s=${NXGLUE_SDK:-}
+    [ -n "$s" ] || s=$(sed -n 's/.*--sdk \([^ ]*\).*/\1/p' <<<"$*"); [ -n "$s" ] || die "verify-build: NXGLUE_SDK or --sdk"
+    exec python3 -I "$s/tools/sdk-guard" "$b" "$@" ;;
+status)
+    echo "cache $CACHE:"; ls -d "$CACHE"/dev/*/* 2>/dev/null | sed 's/^/  /' || true ;;
+*) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$cmd" ] || [ "$cmd" = help ] || exit 2 ;;
+esac

@@ -1,0 +1,8 @@
+# guest-lifter src/a32 (arch = a32): the generic SDK functions whose body guestlifter/a32/gen32.py replaces with a call
+# to the host's hle_<symbol>(Cpu32 *) (src/a32/sjlj32.c, divide32.c): one mangled A32 name per line, for functions
+# called from inside the SDK (an import binding, HLE32_FUNC, never sees those). A port profile's hle = points here, or
+# at its own list that starts with these names. SPDX-License-Identifier: MIT
+longjmp
+__udivsi3
+__umodsi3
+__udivmodsi4

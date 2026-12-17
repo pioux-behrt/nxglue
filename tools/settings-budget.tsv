@@ -1,0 +1,26 @@
+# tools/settings-budget.tsv: per module, the most rows of each budgeted kind (tools/settings_kinds.py, make check row
+# settings-kinds; owner 11-21 profile-consolidation step 1). A ratchet: a new profile / device / player / tune row, or a
+# new <LIB>_NO_* name, raises its number here in the same commit, and the queue note says why it is not a value of an
+# existing row. Lower a number when rows go. switch and diag rows are not budgeted; new rows of every kind carry
+# since / ref fields and a switch an until date in kinds.tsv (tools/settings-legacy.tsv: the rows that predate the rule).
+# module	kind	max
+gfx-host	profile	55
+gfx-host	device	43
+gfx-host	player	53
+gfx-host	tune	10
+gfx-host	no_names	22
+sys-host	profile	9
+sys-host	device	0
+sys-host	player	23
+sys-host	tune	0
+sys-host	no_names	3
+input-host	profile	1
+input-host	device	0
+input-host	player	34
+input-host	tune	0
+input-host	no_names	1
+audio-host	profile	1
+audio-host	device	0
+audio-host	player	7
+audio-host	tune	0
+audio-host	no_names	4

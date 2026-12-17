@@ -1,0 +1,7 @@
+# ombres: the game's own option rows (core/rt cheats format, top-level CONTRACTS 5; NxgluePort.values). Both rows are
+# read by the port's hooks (runtime/ombres_game.c): the frame-mode limit loads and the tilt-shift band (its Off value is
+# 100, and Game puts back the band the game set last, which the table's off value cannot hold).
+#build_id	9f221e1afa65ba54
+#section game
+frame_mode	display	enum	Game frame mode	0=Auto,1=60,2=30,3=Game	0	yes	hook	the game's own 30 / 60 mode: Auto follows the shown frame rate (under 42 fps the 30 mode), 60, 30, or the game's own switch
+dof	display	enum	Depth of field	0=Game,1=Off	0	yes	hook	the game's tilt-shift blur at the top and bottom of the screen: Game, or Off (all in focus; cutscenes keep working)

@@ -1,0 +1,17 @@
+# ports/petitpas/port.profile: a planned port (owner 12-14). Data only: no code, not built, no ship.tsv row.
+# Values come from the header of the player's own dump (title id, product code, versions); the names are ours.
+[port]
+status = planned
+name = Small Steps
+name_fr = À petits pas
+guest = ctr
+title_id = 000400000012C900
+product = CTR-P-JYLJ
+
+[builds]
+# version = the card header's title version; remaster = the program header's remaster version
+version = 0
+remaster = 0
+
+[hos]
+personality = ctr

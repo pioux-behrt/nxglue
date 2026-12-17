@@ -1,0 +1,43 @@
+#! lang=it status=draft reviewer=- reviewed=-
+Americas	Americhe	d	
+Audio output	Uscita audio	d	
+Australia	Australia	d	
+Auto	Auto	d	
+Build speed	Velocità di build	d	
+Button prompts	Simboli dei pulsanti	d	
+China	Cina	d	
+Chinese (Simp.)	Cinese (semplif.)	d	
+Chinese (Trad.)	Cinese (trad.)	d	
+Console font	Font della console	d	
+Dutch	Olandese	d	
+English	Inglese	d	
+Europe	Europa	d	
+Fastest	Più veloce	d	
+French	Francese	d	
+German	Tedesco	d	
+How many compile jobs the game code build runs (auto: what free memory allows; quiet: half the cores)	Quanti processi di compilazione usa la build del codice di gioco (auto: quanti ne consente la memoria libera; silenziosa: metà dei core)	d	
+Italian	Italiano	d	
+Japan	Giappone	d	
+Japanese	Giapponese	d	
+Keyboard	Tastiera	d	
+Korea	Corea	d	
+Korean	Coreano	d	
+Language	Lingua	d	
+Master volume (100% = the game's own level)	Volume generale (100% = il livello del gioco stesso)	d	
+Movie audio	Audio dei filmati	d	
+Player name	Nome del giocatore	d	
+Positional	Posizionale	d	
+Quiet	Silenziosa	d	
+Region	Regione	d	
+Reverb	Riverbero	d	
+Russian	Russo	d	
+Spanish	Spagnolo	d	
+Taiwan	Taiwan	d	
+The audio renderer's reverb effect	L'effetto di riverbero del renderer audio	d	
+The button pictures in the game's text (auto: they follow the pad in use; applies after restart)	Le immagini dei pulsanti nei testi del gioco (auto: seguono il controller in uso; si applica dopo il riavvio)	d	
+The console region the game sees (auto: the game's release region; the OS locale breaks ties)	La regione della console vista dal gioco (auto: la regione di uscita del gioco; in caso di parità decide la lingua del sistema)	d	
+The name the game uses for you, as the console's user name. Some games show it in their text or save it with a new file.	Il nome che il gioco usa per te, come il nome utente della console. Alcuni giochi lo mostrano nei testi o lo salvano con un nuovo salvataggio.	d	
+The playback device by name; empty = the display that shows the game (its HDMI / DP audio; the OS default output when it has none); system = the OS default output (followed when it changes); a saved device that is gone uses the display rule	Il dispositivo di riproduzione per nome; vuoto = lo schermo che mostra il gioco (il suo audio HDMI / DP; l'uscita predefinita del sistema se non ne ha); system = l'uscita predefinita del sistema (seguita quando cambia); un dispositivo salvato non più presente torna alla regola dello schermo	d	
+The sound of the game's movies (the port's movie player reads it)	L'audio dei filmati del gioco (lo legge il lettore di filmati del port)	d	
+The system language the game sees (auto: the OS language when the game has it, else English)	La lingua di sistema vista dal gioco (auto: la lingua del sistema se il gioco la ha, altrimenti inglese)	d	
+Volume	Volume	d	

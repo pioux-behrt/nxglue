@@ -1,0 +1,6 @@
+addr	size	mangled	demangled	c_name	chosen	source
+400008	4	fx_main	fx_main	f_fx_main__400008	1	sym
+4001a8	8	fx_named	fx_named	f_fx_named__4001a8	1	sym
+4001b0	8	fx_hle	fx_hle	f_fx_hle__4001b0	1	sym
+4001c4	8	fx_thumb	fx_thumb	f_fx_thumb__4001c4	1	sym
+4001cc	8	setjmp	setjmp	f_setjmp__4001cc	1	sym

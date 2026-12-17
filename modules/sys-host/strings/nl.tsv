@@ -1,0 +1,43 @@
+#! lang=nl status=draft reviewer=- reviewed=-
+Americas	Amerika	d	
+Audio output	Audio-uitvoer	d	
+Australia	Australië	d	
+Auto	Auto	d	
+Build speed	Buildsnelheid	d	
+Button prompts	Knopaanwijzingen	d	
+China	China	d	
+Chinese (Simp.)	Chinees (vereenv.)	d	
+Chinese (Trad.)	Chinees (trad.)	d	
+Console font	Consolelettertype	d	
+Dutch	Nederlands	d	
+English	Engels	d	
+Europe	Europa	d	
+Fastest	Snelst	d	
+French	Frans	d	
+German	Duits	d	
+How many compile jobs the game code build runs (auto: what free memory allows; quiet: half the cores)	Hoeveel compile-taken de build van de gamecode draait (Auto: wat het vrije geheugen toelaat; Stil: de helft van de kernen)	d	
+Italian	Italiaans	d	
+Japan	Japan	d	
+Japanese	Japans	d	
+Keyboard	Toetsenbord	d	
+Korea	Korea	d	
+Korean	Koreaans	d	
+Language	Taal	d	
+Master volume (100% = the game's own level)	Hoofdvolume (100% = het eigen niveau van de game)	d	
+Movie audio	Filmgeluid	d	
+Player name	Spelersnaam	d	
+Positional	Positioneel	d	
+Quiet	Stil	d	
+Region	Regio	d	
+Reverb	Galm	d	
+Russian	Russisch	d	
+Spanish	Spaans	d	
+Taiwan	Taiwan	d	
+The audio renderer's reverb effect	Het galmeffect van de audiorenderer	d	
+The button pictures in the game's text (auto: they follow the pad in use; applies after restart)	De knopafbeeldingen in de tekst van de game (Auto: ze volgen de gebruikte controller; geldt na een herstart)	d	
+The console region the game sees (auto: the game's release region; the OS locale breaks ties)	De consoleregio die de game ziet (Auto: de uitgifteregio van de game; de OS-taal beslist bij gelijkspel)	d	
+The name the game uses for you, as the console's user name. Some games show it in their text or save it with a new file.	De naam die de game voor jou gebruikt, als de gebruikersnaam van de console. Sommige games tonen hem in hun tekst of slaan hem op bij een nieuw spel.	d	
+The playback device by name; empty = the display that shows the game (its HDMI / DP audio; the OS default output when it has none); system = the OS default output (followed when it changes); a saved device that is gone uses the display rule	Het afspeelapparaat op naam; leeg = het scherm dat het spel toont (zijn HDMI- / DP-geluid; de standaarduitvoer van het systeem als het er geen heeft); system = de standaarduitvoer van het systeem (gevolgd als die wijzigt); een opgeslagen apparaat dat weg is valt terug op de schermregel	d	
+The sound of the game's movies (the port's movie player reads it)	Het geluid van de films van de game (de filmspeler van de port leest het)	d	
+The system language the game sees (auto: the OS language when the game has it, else English)	De systeemtaal die de game ziet (Auto: de taal van het OS als de game die heeft, anders Engels)	d	
+Volume	Volume	d	

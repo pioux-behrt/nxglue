@@ -1,0 +1,9 @@
+# nxglue SDK bundle: gfxhost. SPDX-License-Identifier: MIT
+prefix=${pcfiledir}/../..
+includedir=${prefix}/include
+libdir=${prefix}/lib
+Name: nxglue-gfxhost
+Description: nxglue SDK bundle part gfxhost
+Version: @VERSION@
+Cflags: -I${includedir}/gfx-host -I${includedir}/settings
+Libs: ${libdir}/libgfxhost.a ${libdir}/libgfxhost_port.a

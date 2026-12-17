@@ -1,0 +1,12 @@
+ct_env
+kernel_current_cpu
+kernel_gate_reenter
+kernel_preempt_point
+loader_find_symbol
+loader_symbol_at
+nxrt_hook__keeps
+nxrt_hook__pool
+nxrt_hook__pool_used
+rt_svc
+rt_ticks
+rt_unwind_point

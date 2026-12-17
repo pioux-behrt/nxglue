@@ -1,0 +1,5 @@
+# tools/stage_a_allow.txt: library files (paths relative to modules/gfx-host) that may use the stage-A names (tools/stage_a_guard.sh).
+# The list only shrinks: step 2 (ports) and step 3 (deletion, v0.3.0) take files off it. A new file here needs a reason in its commit.
+# Step 3c (v0.3.0, CONTRACTS r69): the LAS Recomp plugin layer is gone; only the guard itself and one history comment remain.
+include/gfxhost_entry.h
+tools/stage_a_guard.sh

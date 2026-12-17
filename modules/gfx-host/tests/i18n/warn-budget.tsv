@@ -1,0 +1,5 @@
+#! lang=yy status=draft reviewer=- reviewed=-
+# fixture: two texts over their length budget (warnings, not errors), one reviewed line
+Auto (%1$s)	Auto (%1$s)	r	
+On	An: ein viel zu langer Text hier	d	
+vsync|On	An (vsync)	d	5

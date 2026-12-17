@@ -1,0 +1,9 @@
+# Valiant Fungus level select (sys-host docs/WARP.md "Level select"; ports-as-data play-tables 12-15). Hand-written: our
+# own labels, the backend's point (<course id>:0, runtime/ctoad_warp.c) and the stage name the backend reports on arrival
+# (a retail name, written by hand). The bench routes name these ids (SHROOM_WARP=<id>); the player's Gameplay > Level
+# select rows are the same rows. The game goes there at its next course start or title (the backend's safe points).
+#build_id	8f75c9b8b7ff69d9
+#id	label	point	scene	needs	help
+raft_ravine	Raft ravine	35:0	RaftRavineStage	-	Course 35 (the standard bench course)
+truck_cave	Mine cart cave	11:0	TruckCaveStage	-	Course 11 (the light bench course)
+spin_fortress	Spinning fortress	100:0	ToadBrigadeTouchRotateFortressStage	-	Course 100 (the heavy bench course)

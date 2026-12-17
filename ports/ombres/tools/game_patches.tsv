@@ -1,0 +1,28 @@
+# The Legend of Zelda: Echoes of Wisdom 1.1.0 main: hand-written instruction patches (guest-lifter patch data: build,
+# address, expected word, C statement); glgen --patches. A word that differs stops the generation (wrong build).
+# Frame mode (runtime/ombres_game.c): the frame controller's three loads of its slow-frame limit, 1/60 s
+# (`mov wD, #0x8889; movk wD, #0x3c88, lsl #16`): each movk gets the port's limit, om_fm_limit(site, controller, wD).
+# Sites from ReTri (MIT, Copyright (c) 2026 Peiikai): eow_v1_1_0.h FPS_LIMIT_30_SITE, FPS_LIMIT_60_SITE, FPS_LIMIT_FLAG_SITE.
+# The 30-mode window: movk w9, #0x3c88, lsl #16
+9f221e1afa65ba54	0x7000346c44	0x72a79109	{ extern uint32_t om_fm_limit(int, uint64_t, uint32_t); c->x[9] = om_fm_limit(30, c->x[25], (uint32_t)c->x[9]); }
+# The 60-mode check: movk w9, #0x3c88, lsl #16
+9f221e1afa65ba54	0x7000346e64	0x72a79109	{ extern uint32_t om_fm_limit(int, uint64_t, uint32_t); c->x[9] = om_fm_limit(60, c->x[25], (uint32_t)c->x[9]); }
+# The slow-frame flag: movk w8, #0x3c88, lsl #16
+9f221e1afa65ba54	0x7000346e14	0x72a79108	{ extern uint32_t om_fm_limit(int, uint64_t, uint32_t); c->x[8] = om_fm_limit(1, c->x[25], (uint32_t)c->x[8]); }
+# Tilt-shift (ReTri eow_v1_1_0.h TILT_SITE, runtime/gen/patches.cpp eow_tilt; re-implemented):
+# The renderer set-up making the tilt-shift object (renderer +0x600): the same add, then the object to runtime/hle/om_tilt.c
+# (the Effects page Depth of field row).
+9f221e1afa65ba54	0x70027d42f8	0x911802f3	{ extern void om_tilt_obj(uint64_t); c->x[19] = c->x[23] + 0x600ull; om_tilt_obj(c->x[19]); }  /* add x19, x23, #0x600: tilt-shift object (Depth of field row) */
+# Aspect row (the library: core/port nxglue_wide.h): ReTri (MIT, Copyright (c) 2026 Peiikai) eow_v1_1_0.h ASPECT_SITE_02,
+# runtime/gen/patches.cpp eow_aspect; re-implemented. The camera projection's `movk w9, #0x3fe3, lsl #16` (16:9 =
+# 0x3fe38e39) takes nxglue_wide_camera(): the window's shape under Fill, else 16:9. (ReTri's other 20 ASPECT_SITE rows
+# are not patched: they stay the game's 16:9.)
+9f221e1afa65ba54	0x7000348088	0x72a7fc69	{ extern float nxglue_wide_camera(void); union { float f; uint32_t u; } w_; w_.f = nxglue_wide_camera(); c->x[9] = w_.u; }  /* movk w9, #0x3fe3, lsl #16: 16:9 -> the camera shape (aspect site 2, the camera's projection) */
+# Spots (ReTri SPOT_SITE_0..5, eow_spot; re-implemented): a layout placed at a spot on screen (lock-on reticle, prompts)
+# stores its translation with `stp sA, sB, [xN, #0x30]`; nxglue_wide_spot rescales it to the shape the camera took first, then the store.
+9f221e1afa65ba54	0x70024e36b4	0x2d062508	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[8]; s_.u[1] = (uint32_t)c->v[9]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s8, s9, [x8, #0x30]: a layout at a spot on screen (spot site 0) */
+9f221e1afa65ba54	0x70024ff454	0x2d062508	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[8]; s_.u[1] = (uint32_t)c->v[9]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s8, s9, [x8, #0x30]: a layout at a spot on screen (spot site 1) */
+9f221e1afa65ba54	0x70024ff724	0x2d062508	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[8]; s_.u[1] = (uint32_t)c->v[9]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s8, s9, [x8, #0x30]: a layout at a spot on screen (spot site 2) */
+9f221e1afa65ba54	0x700251bd34	0x2d062909	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[9]; s_.u[1] = (uint32_t)c->v[10]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s9, s10, [x8, #0x30]: a layout at a spot on screen (spot site 3) */
+9f221e1afa65ba54	0x700259bd9c	0x2d062508	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[8]; s_.u[1] = (uint32_t)c->v[9]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s8, s9, [x8, #0x30]: a layout at a spot on screen (spot site 4) */
+9f221e1afa65ba54	0x7002639fd8	0x2d062508	{ extern void nxglue_wide_spot(float *); union { float f[2]; uint32_t u[2]; } s_; s_.u[0] = (uint32_t)c->v[8]; s_.u[1] = (uint32_t)c->v[9]; nxglue_wide_spot(s_.f); ST32(c->x[8] + 0x30, s_.u[0]); ST32(c->x[8] + 0x34, s_.u[1]); }  /* stp s8, s9, [x8, #0x30]: a layout at a spot on screen (spot site 5) */

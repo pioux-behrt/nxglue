@@ -1,0 +1,253 @@
+NXGLUE_ABI 3
+NxrtLayout size 120
+NxrtLayout.guest_lo 0
+NxrtLayout.hle_base 16
+NxrtLayout.tls_base 32
+NxrtLayout.hle_heap 48
+NxrtLayout.alias_base 64
+NxrtLayout.stack_base 80
+NxrtLayout.heap_base 96
+NxrtLayout.heap_max 104
+NxrtLayout.addr_bits 112
+NxrtBuildId size 24
+NxrtBuildId.version 8
+NxrtBuildId.flags 16
+NxrtBuildId.tag 20
+NxrtModuleSpec size 24
+NxrtModuleSpec.base 8
+NxrtModuleSpec.flags 16
+NxrtGame size 256
+NxrtGame.abi 4
+NxrtGame.title_id 8
+NxrtGame.builds 16
+NxrtGame.nbuilds 24
+NxrtGame.guest_bits 28
+NxrtGame.layout 32
+NxrtGame.modules 152
+NxrtGame.nmodules 160
+NxrtGame.entry_nargs 164
+NxrtGame.entry_symbol 168
+NxrtGame.flags 176
+NxrtGame.gate_cores 180
+NxrtGame.gate_give_up_ms 184
+NxrtGame.host_stack_bytes 192
+NxrtGame.fiber_host_stack_bytes 200
+NxrtGame.gamelib_name 208
+NxrtGame.gamelib_entry 216
+NxrtGame.gamelib_id 224
+NxrtGame.app_memory_bytes 232
+NxrtGame.thread_name_prefix 240
+NxrtGame.main_thread_name 248
+NxrtThreadStart size 72
+NxrtThreadStart.sp 8
+NxrtThreadStart.tls 16
+NxrtThreadStart.args 24
+NxrtThreadStart.nargs 64
+NxrtCtxInfo size 32
+NxrtCpuOps size 96
+NxrtCpuOps.abi 4
+NxrtCpuOps.ctx_size 8
+NxrtCpuOps.ctx_align 12
+NxrtCpuOps.ctx_init 16
+NxrtCpuOps.ctx_run 24
+NxrtCpuOps.ctx_inherit 32
+NxrtCpuOps.ctx_describe 40
+NxrtCpuOps.ctx_print_chain 48
+NxrtCpuOps.thread_enter 56
+NxrtCpuOps.thread_leave 64
+NxrtCpuOps.ctx_result 72
+NxrtCpuOps.preempt_changed 80
+NxrtCpuOps.ctx_regs 88
+NxrtCtxRegs size 800
+NxrtHost size 176
+NxrtHost.abi 4
+NxrtHost.ctx 8
+NxrtHost.log 16
+NxrtHost.fatal 24
+NxrtHost.env 32
+NxrtHost.now_ns 40
+NxrtHost.commit 48
+NxrtHost.reset_guest 56
+NxrtHost.thread_name 64
+NxrtHost.thread_class 72
+NxrtHost.quit 80
+NxrtHost.quitting 88
+NxrtHost.host_symbol 96
+NxrtHost.stub_symbol 104
+NxrtHost.module_lifted 112
+NxrtHost.resource_path 120
+NxrtHost.entry_args 128
+NxrtHost.on_boot 136
+NxrtHost.on_thread_start 144
+NxrtHost.mod_off 152
+NxrtHost.mod_set_off 160
+NxrtHost.hle_alloc 168
+NxrtSdkRow size 48
+NxrtSdkRow.name 8
+NxrtSdkRow.family 16
+NxrtSdkRow.tier 24
+NxrtSdkRow.sig 32
+NxrtSdkRow.fn 40
+NxrtSdkSlot size 24
+NxrtSdkSlot.env 8
+NxrtSdkSlot.skip 16
+NxrtSdkSlot.twin 20
+NxrtSdkPlanEntry size 32
+NxrtSdkPlanEntry.sig_hash 8
+NxrtSdkPlanEntry.tier 16
+NxrtSdkPlanEntry.family 24
+NxrtSdkPlan size 32
+NxrtSdkPlan.entries 8
+NxrtSdkPlan.slots 16
+NxrtSdkPlan.generator 24
+NxrtSvcOverride size 16
+NxrtSvcOverride.fn 8
+NxrtServiceDef size 16
+NxrtServiceDef.handler 8
+NxrtIpcBuf size 16
+NxrtIpcReq size 680
+NxrtIpcReq.type 4
+NxrtIpcReq.cmd 8
+NxrtIpcReq.data 16
+NxrtIpcReq.data_size 24
+NxrtIpcReq.pid 32
+NxrtIpcReq.copy_handles 40
+NxrtIpcReq.move_handles 72
+NxrtIpcReq.ncopy 104
+NxrtIpcReq.nmove 108
+NxrtIpcReq.x 112
+NxrtIpcReq.a 240
+NxrtIpcReq.b 368
+NxrtIpcReq.c 496
+NxrtIpcReq.nx 624
+NxrtIpcReq.nc 636
+NxrtIpcReq.domain_obj 640
+NxrtIpcReq.domain_in_objs 644
+NxrtIpcReq.ndomain_in 676
+NxrtIpcResp size 672
+NxrtIpcResp.result 4
+NxrtIpcResp.data 8
+NxrtIpcResp.data_size 520
+NxrtIpcResp.copy_handles 524
+NxrtIpcResp.move_handles 556
+NxrtIpcResp.ncopy 588
+NxrtIpcResp.nmove 592
+NxrtIpcResp.objects 600
+NxrtIpcResp.nobjects 664
+NxrtService size 56
+NxrtService.handler 8
+NxrtService.state 16
+NxrtService.refs 24
+NxrtService.on_close 32
+NxrtService.provider 40
+NxrtService.object 48
+NxrtService.flags 52
+NxrtProvider size 56
+NxrtProvider.ctx 8
+NxrtProvider.name 16
+NxrtProvider.open 24
+NxrtProvider.request 32
+NxrtProvider.release 40
+NxrtProvider.reset 48
+NxrtConfig size 104
+NxrtConfig.abi 4
+NxrtConfig.profile 8
+NxrtConfig.cpu 16
+NxrtConfig.host 24
+NxrtConfig.data_root 32
+NxrtConfig.preempt_word 40
+NxrtConfig.resets 48
+NxrtConfig.nresets 56
+NxrtConfig.svc_overrides 64
+NxrtConfig.nsvc_overrides 72
+NxrtConfig.services 80
+NxrtConfig.nservices 88
+NxrtConfig.idle 96
+NxrtModule size 168
+NxrtModule.name 8
+NxrtModule.build_id 16
+NxrtModule.base 24
+NxrtModule.bytes 32
+NxrtModule.text_off 40
+NxrtModule.ro_off 56
+NxrtModule.data_off 72
+NxrtModule.dynamic 88
+NxrtModule.init 96
+NxrtModule.init_array 112
+NxrtModule.fini_array 128
+NxrtModule.symtab 144
+NxrtModule.strtab 152
+NxrtModule.nsyms 160
+NxrtGamelibModule size 32
+NxrtGamelibTables size 152
+NxrtGamelibTables.id 8
+NxrtGamelibTables.nmodules 16
+NxrtGamelibTables.modules 24
+NxrtModInfo size 792
+NxrtModInfo.name 512
+NxrtModInfo.on 768
+NxrtModInfo.files 772
+NxrtModInfo.skipped 788
+NxrtModFile size 32
+NxrtModFile.host 8
+NxrtModFile.size 16
+NxrtModFile.mod 24
+NxrtModFile.used 28
+NxrtStats size 152
+NxrtStats.svcs 8
+NxrtStats.threads_created 16
+NxrtStats.threads_reaped 24
+NxrtStats.threads_freed 32
+NxrtStats.threads_live 40
+NxrtStats.gate_give_ups 48
+NxrtStats.handles_live 56
+NxrtStats.regions 64
+NxrtStats.tls_slots_live 72
+NxrtStats.hle_heap_bytes 80
+NxrtStats.perm_ignored 88
+NxrtStats.dead_signals 96
+NxrtStats.boots 104
+NxrtStats.ipc_requests 112
+NxrtStats.sessions_live 120
+NxrtStats.ipc_stubbed 128
+NxrtStats.ipc_limit_errors 136
+NxrtStats.fibers_live 144
+NxrtCheatPort size 72
+NxrtCheatPort.ctx 8
+NxrtCheatPort.build_id 16
+NxrtCheatPort.build_id_len 24
+NxrtCheatPort.main_base 32
+NxrtCheatPort.anchor 40
+NxrtCheatPort.value 48
+NxrtCheatPort.apply 56
+NxrtCheatPort.in_play 64
+NxrtKobjKind size 40
+NxrtKobjKind.name 8
+NxrtKobjKind.ready 16
+NxrtKobjKind.acquire 24
+NxrtKobjKind.destroy 32
+NxrtThreadSpec size 80
+NxrtThreadSpec.entry 8
+NxrtThreadSpec.stack_top 16
+NxrtThreadSpec.args 24
+NxrtThreadSpec.nargs 64
+NxrtThreadSpec.prio 68
+NxrtThreadSpec.core 72
+NxrtThreadInfo size 40
+NxrtThreadInfo.id 8
+NxrtThreadInfo.tls 16
+NxrtThreadInfo.prio 24
+NxrtThreadInfo.core 28
+NxrtThreadInfo.started 32
+NxrtThreadInfo.finished 33
+NxrtPersonality size 48
+NxrtPersonality.name 8
+NxrtPersonality.fns 16
+NxrtPersonality.nfns 24
+NxrtPersonality.gate_cores 28
+NxrtPersonality.unknown 32
+NxrtPersonality.gate_give_up_ms 40
+NxrtGateInfo size 16
+NxrtGateInfo.cores 4
+NxrtGateInfo.give_up_ms 8
+NxrtGateInfo.on 12

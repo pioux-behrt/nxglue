@@ -1,0 +1,23 @@
+|
+| Display  [Graphics]  Audio  Controls  Gameplay
+| Accessibility  About
+| ------------------------------------------------------
+>   Quality preset               Game
+| -- Resolution
+|   Adaptive performance     Favor frame rate (inac
+|   Resolution                   Auto (Console)
+|   Upscaler                     FSR 1
+|   Sharpness                    Auto
+|   Scaling filter               Bilinear
+|   Render skip                  Off
+| -- Image
+|   Anti-aliasing                Off
+|   Dithering                    Off
+| * Anisotropic filtering        Game
+|   Advanced >
+|
+| * applies after a restart
+| Restart to apply: *Language, #Frame skip
+| Help: Sets several graphics settings at once. Game keep
+| L/R tabs  A apply  B close  hold Y peek
+|

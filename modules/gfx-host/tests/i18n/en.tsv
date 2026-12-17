@@ -1,0 +1,12 @@
+#! lang=en status=source reviewer=- reviewed=-
+# test fixture (tests/core/t_core_i18n.c, tools/i18n_gen_selftest.sh)
+On	=	r	
+vsync|On	=	r	
+Auto (%1$s)	=	r	
+Keep %1$s: %2$s?	=	r	
+(%1$d-%2$d of %3$d)	=	r	
+%1$.1f fps	=	x	
+25% of display	=	r	
+Only English	=	r	
+\# hash first	=	r	
+Match the display (1080p)	=	r	

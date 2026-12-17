@@ -1,0 +1,4 @@
+# format 1.1 (17 columns): L11 player row without player_help, L12 cost above 1 without an evidence tag
+NEW_A	-	0	bool	1	0	-	player	new_a	game:10	live	New a	-	Dev text.	-	-	-
+NEW_B	-	0	bool	1	0	-	player	new_b	game:20	live	New b	-	Dev text.	Turns b on.	gpu:3,cpu:0,vram:1;sharper edges	image
+NEW_C	-	0	bool	1	0	-	player	new_c	game:30	live	New c	-	Dev text.	Turns c on.	gpu:2,cpu:0,vram:0;ev:20261128-menu-s1	image

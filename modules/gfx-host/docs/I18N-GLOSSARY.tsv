@@ -1,0 +1,251 @@
+# UI i18n M1 glossary (step 9, plan 8): the recurring terms as the AI drafts use them, per language, for consistency and
+# for native-speaker review (push back here, then fix the strings/<lang>.tsv lines). Columns: lang, term, translation, note.
+# Not read by the build (strings/*.tsv are).
+de	Vsync	V-Sync	Loanword kept
+de	fps	fps	unchanged
+de	upscaler	Upscaler	loanword
+de	shader	Shader	loanword
+de	restart	Neustart	noun; verb neu starten
+de	save/saved	speichern / Gespeichert	
+de	controller	Controller	pad in short labels
+de	tab	Tab	L/R tabs
+de	toast	Hinweis	notice stack
+de	frame rate	Bildrate	
+de	frame time	Frametime	
+de	resolution	Auflösung	
+de	display	Anzeige	the screen/monitor
+de	window	Fenster	
+de	fullscreen	Vollbild	
+de	game code	Spielcode	
+de	build	Build	loanword
+de	default	Standard	
+de	overlay	Overlay	
+de	anti-aliasing	Kantenglättung	
+de	anisotropic filtering	Anisotroper Filter	
+de	texture	Textur	
+de	sampler	Sampler	unchanged
+de	locked	Gesperrt	
+de	advanced	Erweitert	
+de	restore defaults	Standardwerte laden	
+de	revert	Zurücksetzen	
+de	unlocked	Unbegrenzt	fps cap off
+de	native	Nativ	
+de	adaptive	Adaptiv	
+de	volume	Lautstärke	
+de	reverb	Hall	
+de	region	Region	
+de	menu	Menü	
+de	port	Port	loanword
+de	thread	Thread	loanword
+es	Vsync	Vsync	se mantiene el término inglés
+es	fps	fps	sin cambios
+es	upscaler	reescalador	
+es	shader	shader	sin cambios
+es	restart	reinicio / reiniciar	"Hace falta reiniciar"
+es	save	guardar	"Guardado: ..."
+es	controller	mando	
+es	tab	pestaña	"L/R pestañas"
+es	toast	aviso	en textos de ayuda: avisos (toasts)
+es	frame rate	tasa de fotogramas	
+es	frame time	tiempo de fotograma	
+es	resolution	resolución	
+es	display	pantalla	página Pantalla
+es	window	ventana	
+es	fullscreen	pantalla completa	
+es	game code	código del juego	
+es	build	compilación	
+es	default	por defecto	
+es	port	port	se mantiene el anglicismo
+es	library	biblioteca	
+es	overlay	overlay	
+es	HUD	HUD	
+es	thread	hilo	
+es	sampler	muestreador	
+es	anti-aliasing	suavizado de bordes	
+es	anisotropic filtering	filtrado anisotrópico	
+es	dead zone	zona muerta	
+es	locked	bloqueado	
+es	unlocked (fps)	sin límite	valor de tasa de fotogramas; ambiguo
+es	revert	revertir	
+es	apply	aplicar	
+es	hold	mantener	
+es	off / on	No / Sí	
+es	language	idioma	
+es	scale	escala	
+es	log	log	
+fr	Vsync	Vsync	garde le terme anglais
+fr	fps	fps	inchangé
+fr	upscaler	Upscaler	terme gamer courant
+fr	shader	shader	inchangé
+fr	restart	redémarrage / redémarrer	"Redémarrage requis"
+fr	save	enregistrer	"Enregistré : ..."
+fr	controller	manette	
+fr	tab	onglet	"L/R onglets"
+fr	toast	notification	dans les textes d'aide: notifications (toasts)
+fr	frame rate	fréquence d'images	
+fr	frame time	temps d'image	
+fr	resolution	résolution	
+fr	display	écran / Affichage	page Affichage; "Taille de l'écran"
+fr	window	fenêtre	
+fr	fullscreen	plein écran	
+fr	game code	code du jeu	
+fr	build	compilation	
+fr	default	par défaut	
+fr	port	portage	
+fr	library	bibliothèque	
+fr	overlay	overlay	
+fr	HUD	HUD	
+fr	thread	thread	
+fr	sampler	échantillonneur	
+fr	anti-aliasing	anticrénelage	
+fr	anisotropic filtering	filtrage anisotrope	
+fr	dead zone	zone morte	
+fr	locked	verrouillé	
+fr	unlocked (fps)	illimité	valeur de fréquence d'images; ambigu
+fr	revert	annuler (Annulation dans N s)	
+fr	apply	appliquer / valider	"A valider" dans la barre
+fr	hold	maintenir	
+fr	off / on	Désactivé / Activé	
+fr	language	langue	
+fr	scale	échelle	
+fr	log	journal	
+it	Vsync	Vsync	invariato, termine usato dai giocatori
+it	fps	fps	invariato
+it	upscaler	Upscaler	prestito usato dai giocatori
+it	shader	shader	invariato
+it	restart	riavvio / riavviare	
+it	save	salvare (Salvato)	
+it	controller	controller / comandi	"Controls" = Comandi
+it	tab	scheda	
+it	toast	avviso	notifica a comparsa
+it	frame rate	frame rate	prestito usuale; "Frame time" = Tempo di frame
+it	resolution	risoluzione	
+it	display	schermo	
+it	window	finestra	
+it	fullscreen	schermo intero	
+it	game code	codice di gioco	
+it	build	build	prestito; "compilazione" nel testo di aiuto
+it	default	predefinito	
+it	overlay	overlay	prestito
+it	HUD	HUD	invariato
+it	anti-aliasing	anti-aliasing	invariato
+it	anisotropic filtering	filtro anisotropico	
+it	texture	texture	prestito
+it	sampler	sampler	invariato, termine tecnico
+it	thread	thread	invariato
+it	heap	heap	invariato
+it	locked	bloccato	
+it	unlocked	sbloccato	
+it	revert	ripristinare	"Restore defaults" = Ripristina predefiniti
+it	keep	mantenere	
+it	dead zone	zona morta	
+it	device	dispositivo	
+it	upload	upload	invariato
+it	guest	guest	invariato, termine tecnico
+it	port	port	invariato, nome del progetto
+it	hold	tieni premuto	
+nl	Vsync	V-Sync	loanword
+nl	fps	fps	unchanged
+nl	upscaler	Upscaler	loanword
+nl	shader	shader	loanword
+nl	restart	herstart	noun; verb herstarten
+nl	save/saved	opslaan / Opgeslagen	
+nl	controller	controller	
+nl	tab	tab	
+nl	toast	melding	notice stack
+nl	frame rate	beeldsnelheid	
+nl	frame time	frametijd	
+nl	resolution	resolutie	
+nl	display	scherm	
+nl	window	venster	
+nl	fullscreen	volledig scherm	
+nl	game code	gamecode	
+nl	build	build	loanword
+nl	default	standaard	
+nl	overlay	overlay	
+nl	anti-aliasing	anti-aliasing	
+nl	anisotropic filtering	anisotroop filteren	
+nl	texture	textuur	
+nl	sampler	sampler	
+nl	locked	vergrendeld	
+nl	advanced	geavanceerd	
+nl	restore defaults	standaard herstellen	
+nl	revert	terugdraaien	
+nl	unlocked	onbeperkt	
+nl	native	native	
+nl	adaptive	adaptief	
+nl	volume	volume	
+nl	reverb	galm	
+nl	region	regio	
+nl	menu	menu	
+nl	port	port	loanword
+nl	thread	thread	loanword
+pl	Vsync	V-Sync	loanword
+pl	fps	fps	unchanged
+pl	upscaler	upscaler	loanword
+pl	shader	shader	loanword
+pl	restart	restart	
+pl	save/saved	zapisz / Zapisano	
+pl	controller	pad / kontroler	pad in short labels
+pl	tab	karta	
+pl	toast	powiadomienie	
+pl	frame rate	liczba klatek	
+pl	frame time	czas klatki	
+pl	resolution	rozdzielczość	
+pl	display	ekran	
+pl	window	okno	
+pl	fullscreen	pełny ekran	
+pl	game code	kod gry	
+pl	build	kompilacja / budowanie	
+pl	default	domyślny	
+pl	overlay	nakładka	
+pl	anti-aliasing	antyaliasing	
+pl	anisotropic filtering	filtrowanie anizotropowe	
+pl	texture	tekstura	
+pl	sampler	sampler	
+pl	locked	zablokowane	
+pl	advanced	zaawansowane	
+pl	restore defaults	przywróć domyślne	
+pl	revert	cofnij	
+pl	unlocked	bez limitu	
+pl	native	natywnie	
+pl	adaptive	adaptacyjne	
+pl	volume	głośność	
+pl	reverb	pogłos	
+pl	region	region	
+pl	menu	menu	
+pl	port	port	loanword
+pl	thread	wątek	
+pt	Vsync	Vsync	invariável
+pt	fps	fps	invariável
+pt	upscaler	Upscaler	estrangeirismo usado por jogadores
+pt	shader	shader	invariável
+pt	restart	reiniciar	PT-PT
+pt	save	guardar (Guardado)	PT-PT; PT-BR: salvar
+pt	controller	comando	PT-PT; PT-BR: controle
+pt	tab	separador	PT-PT; PT-BR: aba
+pt	toast	aviso	notificação temporária
+pt	frame rate	taxa de fotogramas	PT-PT; PT-BR: taxa de quadros
+pt	frame	fotograma	PT-PT
+pt	resolution	resolução	
+pt	display	ecrã	PT-PT; PT-BR: tela
+pt	window	janela	
+pt	fullscreen	ecrã inteiro	PT-PT
+pt	game code	código do jogo	
+pt	build	compilação	
+pt	default	predefinição / predefinido	PT-PT
+pt	settings	definições	PT-PT; PT-BR: configurações
+pt	console	consola	PT-PT; PT-BR: console
+pt	overlay	sobreposição	
+pt	HUD	HUD	invariável
+pt	anti-aliasing	anti-aliasing	invariável
+pt	anisotropic filtering	filtragem anisotrópica	
+pt	texture	textura	
+pt	sampler	sampler	invariável
+pt	thread	thread	invariável
+pt	locked	bloqueado	
+pt	unlocked	desbloqueado	
+pt	revert	reverter	
+pt	restore	repor	PT-PT
+pt	press	premir	PT-PT; PT-BR: pressionar
+pt	deadzone	zona morta	

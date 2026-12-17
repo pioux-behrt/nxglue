@@ -1,0 +1,4 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# tools/sdkmap: the SDK re-implementation progress treemap (README.md). Example: tools/sdkmap --port game-a
+exec python3 -I "$(dirname "$0")/sdkmap.py" "$@"

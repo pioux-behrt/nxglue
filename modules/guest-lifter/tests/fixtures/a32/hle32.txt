@@ -1,0 +1,2 @@
+# a01_core: gen32.py --hle list (one name per line)
+fx_hle

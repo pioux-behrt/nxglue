@@ -1,0 +1,7 @@
+# fixture patches (f12_jt_far_suspect.nso)
+
+57b9e304ceb9ab68	0x7000000014	0x54000468	{ if (${cond}) goto L_${target}; }  /* patched bcond, $$1 */
+57b9e304ceb9ab68	0x7000000018	-	/* 0x7000000018: patched out ($$) */
+57b9e304ceb9ab68	0x700000001c	-	/* 0x700000001c: patched out ($$) */
+57b9e304ceb9ab68	0x7000000020	-	/* 0x7000000020: patched out ($$) */
+0000000000000000	0x10	-	not this build
